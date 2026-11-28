@@ -14,8 +14,8 @@ class CropPredictor:
         self.classifier = None
         self.scaler = None
         self.crop_data = None
-        self.model_path = Path("models_trained")
-        self.model_path.mkdir(exist_ok=True)
+        self.model_path = Path(__file__).resolve().parents[2] / "models_trained"
+        self.model_path.mkdir(parents=True, exist_ok=True)
         
         # Charger ou entraîner les modèles
         self._load_or_train()
@@ -26,12 +26,15 @@ class CropPredictor:
         classifier_path = self.model_path / "crop_type_model.pkl"
         scaler_path = self.model_path / "scaler.pkl"
         
-        if all(p.exists() for p in [regressor_path, classifier_path, scaler_path]):
-            self.regressor = joblib.load(regressor_path)
-            self.classifier = joblib.load(classifier_path)
-            self.scaler = joblib.load(scaler_path)
-        else:
-            self._train_models()
+        if all(p.is_file() and p.stat().st_size > 0 for p in [regressor_path, classifier_path, scaler_path]):
+            try:
+                self.regressor = joblib.load(regressor_path)
+                self.classifier = joblib.load(classifier_path)
+                self.scaler = joblib.load(scaler_path)
+                return
+            except Exception as e:
+                print(f"Modeles invalides ({e}), reentrainement...")
+        self._train_models()
             
     def _generate_training_data(self):
         """Génère des données d'entraînement réalistes pour le Mali"""
@@ -144,14 +147,14 @@ class CropPredictor:
         features: dict avec temperature, rainfall, soil_ph, soil_type, region
         """
         # Préparer les features
-        X = np.array([[
+        X = pd.DataFrame([[
             features['temperature'],
             features['rainfall'],
             features['soil_ph'],
             features['soil_type'],
             features['region']
-        ]])
-        
+        ]], columns=['temperature', 'rainfall', 'soil_ph', 'soil_type', 'region'])
+
         X_scaled = self.scaler.transform(X)
         
         # Prédiction

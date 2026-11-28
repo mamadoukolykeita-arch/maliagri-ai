@@ -64,6 +64,24 @@ class TestMaliAgriAPI(unittest.TestCase):
                   "/api/weather/{region}", "/api/ngrok/tunnel", "/api/ngrok/start"]:
             self.assertIn(p, paths)
 
+    def test_06_modele_entraine(self):
+        from app.models.crop_predictor import CropPredictor
+        from app.services.ml_engine import engine
+
+        self.assertIsNotNone(engine.predictor)
+        predictor = CropPredictor()
+        for name in ("crop_yield_model.pkl", "crop_type_model.pkl", "scaler.pkl"):
+            path = predictor.model_path / name
+            self.assertGreater(path.stat().st_size, 0, f"{name} est vide")
+
+        r = self.client.post("/api/prediction/predict", json={
+            "region": "Sikasso", "soil": "Argilo-limoneux", "area_ha": 2.0,
+            "budget_fcfa": 500000, "season": "Hivernage (Saison des pluies)",
+        })
+        data = r.json()
+        self.assertTrue(data["model"]["used"])
+        self.assertGreater(data["model"]["confidence_percent"], 0)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

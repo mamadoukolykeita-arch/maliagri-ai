@@ -30,4 +30,5 @@ Render redéploie automatiquement. Le lien ne change pas.
 - Plan gratuit : le service s'endort après inactivité ; première visite ~50 secondes.
 - Ton Mac peut rester éteint.
 - Les dépendances lourdes inutilisées (torch, transformers, OpenCV, GeoPandas) sont exclues de `backend/requirements-cloud.txt`.
-- Les fichiers `.pkl`/`.pth` ne sont pas encore branchés : démonstration fonctionnelle, pas de vrai modèle chargé.
+- Les modèles de culture (`.pkl`) sont entraînés et branchés dans l'API ; ils apprennent à partir de données agronomiques simulées, pas de relevés réels. Voir `backend/models_trained/README.md`.
+- La détection de maladies reste une base de connaissances (`disease_model.pth` est vide) : il faut des images étiquetées pour un vrai modèle.

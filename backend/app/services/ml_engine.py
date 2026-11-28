@@ -4,6 +4,26 @@ import numpy as np
 
 MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models_trained", "mali_agri_model.pkl")
 
+# Valeurs approximatives utilisees pour construire les features du modele entraine.
+REGION_CLIMATE = {
+    "Bamako": (28, 800), "Kayes": (32, 600), "Ségou": (30, 700), "Mopti": (33, 500),
+    "Tombouctou": (35, 200), "Gao": (34, 300), "Sikasso": (27, 900),
+    "Koulikoro": (29, 750), "Kidal": (35, 150), "Ménaka": (34, 250),
+}
+REGION_CODE = {
+    "Bamako": 0, "Kayes": 1, "Ségou": 2, "Mopti": 3,
+    "Tombouctou": 4, "Gao": 5, "Sikasso": 6,
+    "Koulikoro": 2, "Kidal": 5, "Ménaka": 3,
+}
+SOIL_PH = {
+    "Sablonneux": 6.0, "Argileux": 6.5, "Limoneux": 6.8,
+    "Argilo-limoneux": 7.0, "Ferrugineux": 5.8,
+}
+SOIL_CODE = {
+    "Sablonneux": 0, "Argileux": 1, "Limoneux": 2,
+    "Argilo-limoneux": 2, "Ferrugineux": 1,
+}
+
 # Crop database specs for fallback & enriched metadata
 CROP_DATA = {
     "Coton": {
@@ -91,12 +111,20 @@ CROP_DATA = {
 class MaliAgriMLEngine:
     def __init__(self):
         self.artifacts = None
-        if os.path.exists(MODEL_PATH):
+        if os.path.exists(MODEL_PATH) and os.path.getsize(MODEL_PATH) > 0:
             try:
                 with open(MODEL_PATH, "rb") as f:
                     self.artifacts = pickle.load(f)
             except Exception as e:
                 print(f"Warning: Could not load trained model: {e}")
+
+        # Modele de culture reelemment entraine (RandomForest + GradientBoosting).
+        self.predictor = None
+        try:
+            from app.models.crop_predictor import CropPredictor
+            self.predictor = CropPredictor()
+        except Exception as e:
+            print(f"Warning: modele de culture indisponible: {e}")
 
     def predict(self, region: str, soil: str, area_ha: float, budget_fcfa: float, season: str):
         # Determine recommended primary crop and secondary crops
@@ -114,6 +142,30 @@ class MaliAgriMLEngine:
         elif region == "Bamako":
             primary_crop = "Oignon" if season.startswith("Saison sèche") else "Maïs"
 
+        # Prediction du modele entraine (remplace la seule regle si disponible).
+        model_info = {"used": False}
+        if self.predictor is not None:
+            try:
+                temp, rain = REGION_CLIMATE.get(region, (28, 700))
+                raw = self.predictor.predict({
+                    "temperature": temp,
+                    "rainfall": rain,
+                    "soil_ph": SOIL_PH.get(soil, 6.8),
+                    "soil_type": SOIL_CODE.get(soil, 1),
+                    "region": REGION_CODE.get(region, 0),
+                })
+                if raw["crop_type"] in CROP_DATA:
+                    primary_crop = raw["crop_type"]
+                model_info = {
+                    "used": True,
+                    "confidence_percent": raw["confidence"],
+                    "predicted_yield_ton_ha": raw["yield_ton_ha"],
+                    "probabilities": raw["all_crops"],
+                    "source": "modele entraine (donnees agronomiques simulees)",
+                }
+            except Exception as e:
+                model_info = {"used": False, "error": str(e)}
+
         # Alternative crops
         all_crops = list(CROP_DATA.keys())
         secondary_crops = [c for c in all_crops if c != primary_crop][:3]
@@ -130,6 +182,8 @@ class MaliAgriMLEngine:
             budget_ratio = min(1.3, max(0.7, budget_fcfa / max(1, needed_budget)))
 
             estimated_yield_ha = round(info["base_yield_ha"] * soil_factor * (0.9 if rank > 0 else 1.05), 2)
+            if rank == 0 and model_info["used"]:
+                estimated_yield_ha = round(max(0.5, model_info["predicted_yield_ton_ha"]), 2)
             total_yield_tons = round(estimated_yield_ha * area_ha, 2)
             
             total_revenue = int(total_yield_tons * 1000 * info["price_per_kg_fcfa"])
@@ -165,6 +219,7 @@ class MaliAgriMLEngine:
             },
             "primary_recommendation": recommendations[0],
             "all_recommendations": recommendations,
+            "model": model_info,
             "regional_insight": f"La région de {region} présente un micro-climat favorable pour les cultures recommandées en saison '{season}' avec un sol {soil}."
         }
 
