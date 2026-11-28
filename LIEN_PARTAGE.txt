@@ -1,32 +1,27 @@
-MALIAGRI AI - TOUS LES LIENS
+MALIAGRI AI - LIEN PERMANENT (n'expire pas)
 
-1. Sur ce Mac (navigateur) :
-   http://localhost:5173
+https://maliagri-ai.onrender.com
 
-2. Sur ton téléphone / PC sur le MÊME Wi-Fi :
-   http://192.168.1.24:5173
-   (ne pas utiliser localhost sur le téléphone : pour lui, localhost = le téléphone)
+À envoyer à tes amis. Interface + API sont sur la même adresse.
+Ils peuvent l'ouvrir sur PC, Mac ou téléphone, n'importe où, même si ton Mac est éteint.
 
-3. Pour tes amis à distance (n'importe où) :
-   https://exhibits-each-tale-patrol.trycloudflare.com
+QR CODE A SCANNER :
+  /Users/mamadoukolykeita/Documents/MALIAGRI_AI-main/QR_CODE_MALIAGRI.png
+Il pointe vers le lien permanent. Ouvre l'image sur le Mac ou envoie-la sur le téléphone.
 
-L'API seule : http://localhost:8000/health et http://localhost:8000/docs
+LIENS LOCAUX (uniquement quand le Mac est allumé) :
+  Mac :              http://localhost:8000  (interface + API)
+  Téléphone Wi-Fi :  http://192.168.1.24:8000
+  API seule :        http://localhost:8000/docs
+  Lancer :           ./partager.sh (plus nécessaire pour tes amis)
 
-QR CODE (vrai fichier image, lisible par la caméra du téléphone) :
-   /Users/mamadoukolykeita/Documents/MALIAGRI_AI-main/QR_CODE_MALIAGRI.png
-Le QR code pointe vers le lien public n°3. Il a été testé : il se décode correctement.
-Pour le scanner : ouvre l'image sur le Mac et scanne l'écran, ou envoie l'image sur le téléphone.
+INSTALLER SUR LE TÉLÉPHONE (appli PWA) :
+  iPhone : Safari → Partager → Sur l'écran d'accueil
+  Android : Chrome → menu ⋮ → Installer l'application
+  L'icône verte "M" apparaît sur l'écran d'accueil.
 
-APRÈS AVOIR ÉTEINT LE MAC, une seule commande :
+Plan Render gratuit : le service peut s'endormir après inactivité ; la première visite
+peut prendre ~50 secondes. L'adresse, elle, ne change jamais.
 
-   cd "/Users/mamadoukolykeita/Documents/MALIAGRI_AI-main"
-   ./partager.sh
-
-Le script relance le backend (8000), le frontend (5173) et le tunnel public,
-puis affiche le NOUVEAU lien et régénère QR_CODE_MALIAGRI.png.
-L'ancien lien et l'ancien QR code ne fonctionnent plus.
-
-Garde le Mac allumé pendant les tests de tes amis.
-
-Vérifications faites : backend /health = 200, frontend = 200, lien public = 200,
-QR code décodé, test de prédiction dans le navigateur = OK.
+Mise à jour du site : git push sur https://github.com/mamadoukolykeita-arch/maliagri-ai
+Render redéploie automatiquement.

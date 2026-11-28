@@ -1,142 +1,791 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R
+/Producer (pypdf)
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Type /Pages
+/Count 3
+/Kids [ 4 0 R 10 0 R 12 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Type /Catalog
+/Pages 2 0 R
+/Outlines 14 0 R
 >>
 endobj
 4 0 obj
 <<
-/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+/Contents 18 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+/Annots [ 15 0 R 16 0 R 17 0 R ]
 >>
 endobj
 5 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (http://localhost:5173)
->> /Border [ 0 0 0 ] /Rect [ 216.1811 354.1383 292.2561 365.1383 ] /Subtype /Link /Type /Annot
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 2456
 >>
+stream
+GauHLCN%t;')eD/0j*A.m]J."H92pF^eN7mMmQ%hVu+Fu_8p`B7^#FKg\gqq-s;#<Nh("[`e\2g&il"/1M=eM`.q@M@8-<%8DT>cQpnn!0un6HGX5u[UE<!BrhO0E?I.mknibUo9f'S3Qo7(Xo5J1ndgZ?d=5<WQjnD8IP:a5JBc(=fMc`bn@9ImYXOK%/&7BrHVUkS1i:Mt'hq\bI(PA4VE,bW@3qTD$1$G6:&#_^;:W)WXr1,n701*r;phZ/EnQ'5/X$>=NDT_7oZ8/FJA[WA^FVSmB->=M/)YC"YT;P7!b9*RRECldI,\^j.-B21NH(k(9"8[YQ"V9/II3\D@@Trb8M0V:j?'a]X>^oTraRU`NB-P(5n_:F`"69Ia)L8bTi!&8C^s!0Kb?n_oKQDIr'7kK<%+n2][$X-la\9RCM24Tp81'&M;5D1g0<41</!?:Mo]Em31Yd\doZr6!54J&-,\&k^YpR=n4l2`<(fPPLW2=8q[Xn2J9SB4i;MbJ+/SH[j4N`klqV=]tC6lr[O&G,jZA#!$W?jmb<.sg.W_OgaT!Yb7*_tI3M<.LH[cq%m<u_SaD%\<T7dl<=XMMQ!@#^4$J?$la3?8LfHdPQn\FG?)+KN(Sk[$qtj`sbNAA1OB9jnrQ&lBl^\QOVW3Ka.f.N9uk<Ks1`Dq*4)j^gc&V2WD!l0J'@^&$Hpe/aioG=5SZ(Wd4LLJ_68-P=\DGbLEh(D(F1ncDu/,^r$lX_QNSKF6pIX1m-E;&VW3[i_?g>%2oRo/\4mcM&?tfM?7m"=[>:]MrSR%ht*cj$fZH%Hp+j752)t#X5'n.a,&:'ZZF\0q!hol.cJ3TQ(\\Q'039$(o=d,f;BmcZ2mIOlEBSoJ7uu:/[>Yd_121e#"*cWKq5HSOg[eL8%DoQ\31\m!@"@,1j-W//MIY[mkR:d6!q2^dSFa"/Id@'d:$EYBJBPh\l_ulVqDk/ElC/SKR9L`3c&r1=rrUVaVathPTRpTu^`3n;.(>CUe<(MhdF+]!rb`Y$G$N'IJYOL6oA:MJ?/jTL^8^c#GqQI/<oM42G+^m($0C@C1<6<>3$qEQQ%s5lcC=(_nn']ioTu&0AY^Pp'7H#b(mjZ9=@c?0=,Kg,.cUI]J-=F`.XU@5m='+/e3f)Eg7iWHe.o%Eg6N\d_O3efT!C/o.YuINtVWnQbU2OW2:3!6ng4+6:cVJZPHd9\%_G5&;uC6OX;):10N&>>I0QEh6%@8jo;#^h(5CpH"mDX/X775t$*P0UaW;%5._r*ReAuOa)GOrlrPmJ8d,-Nd(*+D!@ca,Vg&iE<lhdp[tK!=A]R5,`k_LWdXH@^1_$#,hGq*H2?j3f)D&J4Hn9oTD=\J8nH'!/eTUoVJ2`a[I"G9hV+/Qm,$JC%_F>-.SmIi&8oI)!Kei/*l?H>CF#qC3PO`$[-%8_JR^L6%P\WuRiDsXNd37"^nL'2>=E2DhouLcee@cFJf6`VBWJtUKrD*C>_QnX[Qrd;e:kH!iL%i9mHPLleBZ$q<31^QAK.\!i^e-mE4&S,_nm3N1qOVP$uZ4SeOB(JZPT!o-[&3iT3"cs)#%<ni@VscO842l2[;tS"RA)X4C]MWI[,J=RY=`E]?19+V5k9SBjqKRBQ3s:SW@g+_4'3;^gIF:k5)8>(t7r#J\_c<fk3,(<@7%P#jd]@R%Qj?L.L\:!:%hQ_ZJSs!r%t9.UXFiCF\eK.QSt6dgimik[Y[t.Pb!&\7E;X8Ga1Arke^0,K$,ik`%*g2&uJGjJdBlWGnb(9e&/)`m(o"F8=V6'AJiS86.'Vf1ai5l3-OD#pd]Z$/F&EbjfI%l(&SKo:<V^.Oqmk5$q8G]@p+;)q+4\c$WD2$W3W\C7`^nQW2&<W$VdSb@5ZFGbh4*hJ]#.VkNOc`cKS8`bo!>5P[HEdQt7q>%:,WU]rbh^.(QFKHu6MKM!O81b4r1`!.5a%^&rIE)iOCKV6M7[2"jOM#>O>8$]qfV4_>ceIX:ujRVr%DGL&#5PIBIS3`2hfAH5Q[t^e!=`WD+FB*CZYB9maqC\!u-YrQn%$\!F/E]omN)>r#ai\?+(SV:JVUIn%d7kI2W*&!AI=&:$8!q?NA2TsoO$QhrjDji,f49W)\$\W(Bfq(.;JDS`;'qOWmZC?M:Gf^e`'\XjQfqboH98Y)\Q\^$#/T)G`<IS99//1LYJrVYa'SN(,BJ5<<F->IfeD3#b4V0-JeguJEWL"dNWW+or*U$b*9YR+ULTrC5_"b']Vt`#!sH")T+UERn9At#Y]>bD]RTPLYf6(E\0nYc>s0@;s3FDJGHPl5*9n3OmN'<RqM;<g,FkRXmT=uE'gGB)5Zh[e-gJnc3(+4Aesb(Z5\nq,]K&.4k.ZjEQ1nH,k5/q`/@Y,XD=M'lj?/YApHu3!lGe;a3HG#KeQUeg`G-QoWB-j%$mAKtkB<jDECi<*eM/WjC%Oet3r0r_R6N_~>
+endstream
 endobj
 6 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (http://192.168.1.24:5173)
->> /Border [ 0 0 0 ] /Rect [ 216.1811 335.1383 308.3381 346.1383 ] /Subtype /Link /Type /Annot
+/F1 7 0 R
+/F2 8 0 R
+/F3 9 0 R
 >>
 endobj
 7 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://exhibits-each-tale-patrol.trycloudflare.com)
->> /Border [ 0 0 0 ] /Rect [ 216.1811 316.1383 399.4666 327.1383 ] /Subtype /Link /Type /Annot
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 8 0 obj
 <<
-/Annots [ 5 0 R 6 0 R 7 0 R ] /Contents 14 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 9 0 obj
 <<
-/Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 10 0 obj
 <<
-/Contents 16 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 13 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Contents 19 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
 >>
 endobj
 11 0 obj
 <<
-/PageMode /UseNone /Pages 13 0 R /Type /Catalog
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 2332
 >>
+stream
+GauHM?$"c/&q/*0f]g;UdjV"_l8*idSN,XI]1HhH:S,tL,UB&f5oLl:\A/"aJ>>RnG!\2dP8VOV#VL,jm+J^c5^iP@gs7r+qI<;"8O,R4o-FPBDa<nMH8g=nq]_uB*/36_)GUAQNsFOOhk+<6MgF-rm[AHsH;i^<d4;iaCk!JROQIu4>m99Y9:GlJoAAoBT3<DXO+k)loQGY?4Ej"/IVOAO@n/HVdDlcaGUf!e5M&"0E?R*fr(:$\R`AR"16jQ*@!Zq>'jlicpW1:@k#X5#pRULEoI(!_iP@fnL%kZ[&n*aUgh2MdqgUW24!'SoBeK3J,b<4!N=LEg<f"H8MVK,Q@SR4gUpIABb;T#VWY+IBB?lAlf>J%p/"PKm_N^`)3ENPJVd9TNK(8H)ni09`+W]eq.;>b;<H+5MRgsH8rDm0A3Xhp=J0)Ga8X.2B8:tpC9d\<qL%pn]ni(bs08SsZHMG'uJe<^n\2loD'/+AR#i#aGAGak+:J$n1Y"Kq%n"4!p_rVoS_J+^+"]Gf<#%'E[F&NWB[cEV.<(W9+k0^B_9;Y`&8\Nb*D*"6\-sgQ'#RqVO<X)5EI8f95UYl=MYKLI1I<d7M`DYKW+GVC'?%p1PNgYi!a`V[9,7.]DL+nF7MZGd8c*^X\lt<.L!h4>KD4](A'KnM93oq'hmEo-EE5tV`_@j\Y5j.nnU]8`H'IbOtcV;LP/AYV8cH9"pRD@@F0'F.q*I'XaCocml$\GTWY[B:*Kjt[i5FbD6o(pga0HGR1ok?jYd%tVO@H^fKoOt,^[BR\&[DTf8S)Pn9p/CthB,sbDcP)dUdTLG@0qPE*@.[DAT/8EE_&59@ikD/%EEr.%4OXHCK5lPknckpinIc_2Y;PM"5L?58oTG0!)a]'PCQPAq!ln?1j_ILYe(YFBc@l*H&G5bgZ:D3Z7D`DIqZ&djeZn4eHe3fX_nkF'#e+:0O745B^9I[10N16))dk&lIbt01C]&f+hqRC>ot+DulZ\WZs%^TV/hSS'ml9aHBn/]F(7-IO7AV&lT@msZl[b*CdfnI`R@S@?BS4]2;VE8i%4Pk6mMi=ti-1-PaotisTt$HH>?Dt\RkP$d6s$e]Bo0q3T?:&%:"r'[KrJ%AY(=7A!9(<(D`65lKj&lgiD(l](1]rlZA?rU_DnP_i%$t'HJ&>`_;q"2F:Y2%1%m!b%am3`(Pu)j9NQa'BT6CsfLf_P&?u8jc$c#s=_^5O1kW/;^^OM,9P1=7qU!meJP)RPmVjV\#8$-Y;6oFE[Y5W^U7l_o(k^5Pm;4r'hI^L-gq(KAo`l5?8Z!1,:oWc_Z0SJqpbl;[q1:6,4W#0o"h-ks(aMl?Fob`s!O_YQ8min.:T&qTdL$YLhDeI/$JS@4.n@t6TF3`qIo)0AO-HCgct!q&QO48Fm)X-O\!gB&C\qi_T;s1q0km4P6"a?EA@:crIO&Xbg5-CaZ6_WpRM/BbVi+8<3[A@)a/<5*Ma;jfD4_T'K:h;T7dt-&[^HTZntcmID?t4,ipT*I1`ZFHRH1WhURF)Ej2]W$Mjm:eWS3F5([-mN`_r+5j\7)jDn%3_s0h@\`]p)dS^-)!S1\EOY>ZcI[I4q&r#FL"B_J$#G;sjbrW!JT313m,]Dr9R"Ujt=2M!,$A\AC#8I?/??=$8:=*$ISlLOT24k#8")YkR(,u.#KAMG5@:>0*<MJWI8V:IH-<-/_a.#>U^`,Ij;BhTMA<M>\ga2?Sp6Hdgu7YNOBVW^E6B@1G6fRIj'_i\b50c(c!nf-h?H*OM!fNNRu'ZlSO@2lo>M,/(f#"h9D6X;2=N>.Y3O>%5Z>Kh8m8tOqe`kJi.`eR<afo/!><PO`_IB[m3CC_>!5\E0M%S[,^@iGZXbUT$2ro#kB(Tm+hAm6('g+n\>mV$i^+6cs]oP;NCd"R6`5<O0tBuel@T)V\:?mN&BV>uIJ^'i[ZA''D,ZMdf#@7UPKGnso.W7+r&C<oL'$(+#<"h<]s1,YKTi-[)^10I5($)gA67Y-'8$f8uj#F"AuG,?;>p/)XtXjYn]Tq)68-`;-#NX?E>/C[()G\fV)=uctS#`LVE!-aB-K!@pIV9h3?#MuZmG,'\>"5XNm[hV;lBm1'18^%a5Tg;1TN=JXa\5h9@_jN#.A=I+r_[jLl;M+E$R?WOu-]NSpg1C`c!El[7[@%NNqHWjK,>fK2j2j\H4TIk(S_r2/"O1jXABMFu%j(>^/%u_PA_5Sjc\4ra4]YB?I#VK5j*5l80\R]D#,<p2^-^RV+N\:f`j^'GXJ!*=5#fpXleLk<2,tY;o[N7>qu?1q/+>\_4+6kdioBB75(!=Tk5;7^dYn,-DA3Wt~>
+endstream
 endobj
 12 0 obj
 <<
-/Author (Guide projet) /CreationDate (D:20261126201741+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261126201741+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (GUIDE D'UTILISATION - MALIAGRI AI) /Trapped /False
+/Contents 13 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
 >>
 endobj
 13 0 obj
 <<
-/Count 3 /Kids [ 8 0 R 9 0 R 10 0 R ] /Type /Pages
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 324
 >>
+stream
+Gau0<_+oY;&A@ZMmj8t?;ASI/:E&c!LG_5@+])7k(1^YIIbOo1]A^>8d[A>'RlBe57.sLX<sj37fXt,/)#Oau+URo_$6Jg?SL1\1A9j\D0U<7c76?D8-J6V;Efs.ia?r]-f:Lq30iDtEn<5VN$[r5nF0k`I"^@bc=4]mn'#2c?k:X/TD]O<urcH]@@Ui%/UWHAWm60U#/;L\1^*m`)9[b'&=Zi8r[pO8#9s=!#JtcTe5,qo0T/dL4'MgCN"]7.W:Amdn"DU^LhMblV"gk4%A+cF;RT>nUb0mbP5qO2ue^t=W3'dl\AM(6N>hF_f+-O[*@K~>
+endstream
 endobj
 14 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2456
 >>
-stream
-GauHLCN%t;')eD/0j*A.m]J."H92pF^eN7mMmQ%hVu+Fu_8p`B7^#FKg\gqq-s;#<Nh("[`e\2g&il"/1M=eM`.q@M@8-<%8DT>cQpnn!0un6HGX5u[UE<!BrhO0E?I.mknibUo9f'S3Qo7(Xo5J1ndgZ?d=5<WQjnD8IP:a5JBc(=fMc`bn@9ImYXOK%/&7BrHVUkS1i:Mt'hq\bI(PA4VE,bW@3qTD$1$G6:&#_^;:W)WXr1,n701*r;phZ/EnQ'5/X$>=NDT_7oZ8/FJA[WA^FVSmB->=M/)YC"YT;P7!b9*RRECldI,\^j.-B21NH(k(9"8[YQ"V9/II3\D@@Trb8M0V:j?'a]X>^oTraRU`NB-P(5n_:F`"69Ia)L8bTi!&8C^s!0Kb?n_oKQDIr'7kK<%+n2][$X-la\9RCM24Tp81'&M;5D1g0<41</!?:Mo]Em31Yd\doZr6!54J&-,\&k^YpR=n4l2`<(fPPLW2=8q[Xn2J9SB4i;MbJ+/SH[j4N`klqV=]tC6lr[O&G,jZA#!$W?jmb<.sg.W_OgaT!Yb7*_tI3M<.LH[cq%m<u_SaD%\<T7dl<=XMMQ!@#^4$J?$la3?8LfHdPQn\FG?)+KN(Sk[$qtj`sbNAA1OB9jnrQ&lBl^\QOVW3Ka.f.N9uk<Ks1`Dq*4)j^gc&V2WD!l0J'@^&$Hpe/aioG=5SZ(Wd4LLJ_68-P=\DGbLEh(D(F1ncDu/,^r$lX_QNSKF6pIX1m-E;&VW3[i_?g>%2oRo/\4mcM&?tfM?7m"=[>:]MrSR%ht*cj$fZH%Hp+j752)t#X5'n.a,&:'ZZF\0q!hol.cJ3TQ(\\Q'039$(o=d,f;BmcZ2mIOlEBSoJ7uu:/[>Yd_121e#"*cWKq5HSOg[eL8%DoQ\31\m!@"@,1j-W//MIY[mkR:d6!q2^dSFa"/Id@'d:$EYBJBPh\l_ulVqDk/ElC/SKR9L`3c&r1=rrUVaVathPTRpTu^`3n;.(>CUe<(MhdF+]!rb`Y$G$N'IJYOL6oA:MJ?/jTL^8^c#GqQI/<oM42G+^m($0C@C1<6<>3$qEQQ%s5lcC=(_nn']ioTu&0AY^Pp'7H#b(mjZ9=@c?0=,Kg,.cUI]J-=F`.XU@5m='+/e3f)Eg7iWHe.o%Eg6N\d_O3efT!C/o.YuINtVWnQbU2OW2:3!6ng4+6:cVJZPHd9\%_G5&;uC6OX;):10N&>>I0QEh6%@8jo;#^h(5CpH"mDX/X775t$*P0UaW;%5._r*ReAuOa)GOrlrPmJ8d,-Nd(*+D!@ca,Vg&iE<lhdp[tK!=A]R5,`k_LWdXH@^1_$#,hGq*H2?j3f)D&J4Hn9oTD=\J8nH'!/eTUoVJ2`a[I"G9hV+/Qm,$JC%_F>-.SmIi&8oI)!Kei/*l?H>CF#qC3PO`$[-%8_JR^L6%P\WuRiDsXNd37"^nL'2>=E2DhouLcee@cFJf6`VBWJtUKrD*C>_QnX[Qrd;e:kH!iL%i9mHPLleBZ$q<31^QAK.\!i^e-mE4&S,_nm3N1qOVP$uZ4SeOB(JZPT!o-[&3iT3"cs)#%<ni@VscO842l2[;tS"RA)X4C]MWI[,J=RY=`E]?19+V5k9SBjqKRBQ3s:SW@g+_4'3;^gIF:k5)8>(t7r#J\_c<fk3,(<@7%P#jd]@R%Qj?L.L\:!:%hQ_ZJSs!r%t9.UXFiCF\eK.QSt6dgimik[Y[t.Pb!&\7E;X8Ga1Arke^0,K$,ik`%*g2&uJGjJdBlWGnb(9e&/)`m(o"F8=V6'AJiS86.'Vf1ai5l3-OD#pd]Z$/F&EbjfI%l(&SKo:<V^.Oqmk5$q8G]@p+;)q+4\c$WD2$W3W\C7`^nQW2&<W$VdSb@5ZFGbh4*hJ]#.VkNOc`cKS8`bo!>5P[HEdQt7q>%:,WU]rbh^.(QFKHu6MKM!O81b4r1`!.5a%^&rIE)iOCKV6M7[2"jOM#>O>8$]qfV4_>ceIX:ujRVr%DGL&#5PIBIS3`2hfAH5Q[t^e!=`WD+FB*CZYB9maqC\!u-YrQn%$\!F/E]omN)>r#ai\?+(SV:JVUIn%d7kI2W*&!AI=&:$8!q?NA2TsoO$QhrjDji,f49W)\$\W(Bfq(.;JDS`;'qOWmZC?M:Gf^e`'\XjQfqboH98Y)\Q\^$#/T)G`<IS99//1LYJrVYa'SN(,BJ5<<F->IfeD3#b4V0-JeguJEWL"dNWW+or*U$b*9YR+ULTrC5_"b']Vt`#!sH")T+UERn9At#Y]>bD]RTPLYf6(E\0nYc>s0@;s3FDJGHPl5*9n3OmN'<RqM;<g,FkRXmT=uE'gGB)5Zh[e-gJnc3(+4Aesb(Z5\nq,]K&.4k.ZjEQ1nH,k5/q`/@Y,XD=M'lj?/YApHu3!lGe;a3HG#KeQUeg`G-QoWB-j%$mAKtkB<jDECi<*eM/WjC%Oet3r0r_R6N_~>endstream
 endobj
 15 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2332
+/A <<
+/S /URI
+/Type /Action
+/URI (http\072\057\057localhost\0725173)
 >>
-stream
-GauHM?$"c/&q/*0f]g;UdjV"_l8*idSN,XI]1HhH:S,tL,UB&f5oLl:\A/"aJ>>RnG!\2dP8VOV#VL,jm+J^c5^iP@gs7r+qI<;"8O,R4o-FPBDa<nMH8g=nq]_uB*/36_)GUAQNsFOOhk+<6MgF-rm[AHsH;i^<d4;iaCk!JROQIu4>m99Y9:GlJoAAoBT3<DXO+k)loQGY?4Ej"/IVOAO@n/HVdDlcaGUf!e5M&"0E?R*fr(:$\R`AR"16jQ*@!Zq>'jlicpW1:@k#X5#pRULEoI(!_iP@fnL%kZ[&n*aUgh2MdqgUW24!'SoBeK3J,b<4!N=LEg<f"H8MVK,Q@SR4gUpIABb;T#VWY+IBB?lAlf>J%p/"PKm_N^`)3ENPJVd9TNK(8H)ni09`+W]eq.;>b;<H+5MRgsH8rDm0A3Xhp=J0)Ga8X.2B8:tpC9d\<qL%pn]ni(bs08SsZHMG'uJe<^n\2loD'/+AR#i#aGAGak+:J$n1Y"Kq%n"4!p_rVoS_J+^+"]Gf<#%'E[F&NWB[cEV.<(W9+k0^B_9;Y`&8\Nb*D*"6\-sgQ'#RqVO<X)5EI8f95UYl=MYKLI1I<d7M`DYKW+GVC'?%p1PNgYi!a`V[9,7.]DL+nF7MZGd8c*^X\lt<.L!h4>KD4](A'KnM93oq'hmEo-EE5tV`_@j\Y5j.nnU]8`H'IbOtcV;LP/AYV8cH9"pRD@@F0'F.q*I'XaCocml$\GTWY[B:*Kjt[i5FbD6o(pga0HGR1ok?jYd%tVO@H^fKoOt,^[BR\&[DTf8S)Pn9p/CthB,sbDcP)dUdTLG@0qPE*@.[DAT/8EE_&59@ikD/%EEr.%4OXHCK5lPknckpinIc_2Y;PM"5L?58oTG0!)a]'PCQPAq!ln?1j_ILYe(YFBc@l*H&G5bgZ:D3Z7D`DIqZ&djeZn4eHe3fX_nkF'#e+:0O745B^9I[10N16))dk&lIbt01C]&f+hqRC>ot+DulZ\WZs%^TV/hSS'ml9aHBn/]F(7-IO7AV&lT@msZl[b*CdfnI`R@S@?BS4]2;VE8i%4Pk6mMi=ti-1-PaotisTt$HH>?Dt\RkP$d6s$e]Bo0q3T?:&%:"r'[KrJ%AY(=7A!9(<(D`65lKj&lgiD(l](1]rlZA?rU_DnP_i%$t'HJ&>`_;q"2F:Y2%1%m!b%am3`(Pu)j9NQa'BT6CsfLf_P&?u8jc$c#s=_^5O1kW/;^^OM,9P1=7qU!meJP)RPmVjV\#8$-Y;6oFE[Y5W^U7l_o(k^5Pm;4r'hI^L-gq(KAo`l5?8Z!1,:oWc_Z0SJqpbl;[q1:6,4W#0o"h-ks(aMl?Fob`s!O_YQ8min.:T&qTdL$YLhDeI/$JS@4.n@t6TF3`qIo)0AO-HCgct!q&QO48Fm)X-O\!gB&C\qi_T;s1q0km4P6"a?EA@:crIO&Xbg5-CaZ6_WpRM/BbVi+8<3[A@)a/<5*Ma;jfD4_T'K:h;T7dt-&[^HTZntcmID?t4,ipT*I1`ZFHRH1WhURF)Ej2]W$Mjm:eWS3F5([-mN`_r+5j\7)jDn%3_s0h@\`]p)dS^-)!S1\EOY>ZcI[I4q&r#FL"B_J$#G;sjbrW!JT313m,]Dr9R"Ujt=2M!,$A\AC#8I?/??=$8:=*$ISlLOT24k#8")YkR(,u.#KAMG5@:>0*<MJWI8V:IH-<-/_a.#>U^`,Ij;BhTMA<M>\ga2?Sp6Hdgu7YNOBVW^E6B@1G6fRIj'_i\b50c(c!nf-h?H*OM!fNNRu'ZlSO@2lo>M,/(f#"h9D6X;2=N>.Y3O>%5Z>Kh8m8tOqe`kJi.`eR<afo/!><PO`_IB[m3CC_>!5\E0M%S[,^@iGZXbUT$2ro#kB(Tm+hAm6('g+n\>mV$i^+6cs]oP;NCd"R6`5<O0tBuel@T)V\:?mN&BV>uIJ^'i[ZA''D,ZMdf#@7UPKGnso.W7+r&C<oL'$(+#<"h<]s1,YKTi-[)^10I5($)gA67Y-'8$f8uj#F"AuG,?;>p/)XtXjYn]Tq)68-`;-#NX?E>/C[()G\fV)=uctS#`LVE!-aB-K!@pIV9h3?#MuZmG,'\>"5XNm[hV;lBm1'18^%a5Tg;1TN=JXa\5h9@_jN#.A=I+r_[jLl;M+E$R?WOu-]NSpg1C`c!El[7[@%NNqHWjK,>fK2j2j\H4TIk(S_r2/"O1jXABMFu%j(>^/%u_PA_5Sjc\4ra4]YB?I#VK5j*5l80\R]D#,<p2^-^RV+N\:f`j^'GXJ!*=5#fpXleLk<2,tY;o[N7>qu?1q/+>\_4+6kdioBB75(!=Tk5;7^dYn,-DA3Wt~>endstream
+/Border [ 0 0 0 ]
+/Rect [ 216.1811 354.1383 292.2561 365.1383 ]
+/Subtype /Link
+/Type /Annot
+>>
 endobj
 16 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 324
+/A <<
+/S /URI
+/Type /Action
+/URI (http\072\057\057192\056168\0561\05624\0725173)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 216.1811 335.1383 308.3381 346.1383 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057maliagri\055ai\056onrender\056com)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 216.1811 316.1383 399.4666 327.1383 ]
+/Subtype /Link
+/Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/Length 6317
 >>
 stream
-Gau0<_+oY;&A@ZMmj8t?;ASI/:E&c!LG_5@+])7k(1^YIIbOo1]A^>8d[A>'RlBe57.sLX<sj37fXt,/)#Oau+URo_$6Jg?SL1\1A9j\D0U<7c76?D8-J6V;Efs.ia?r]-f:Lq30iDtEn<5VN$[r5nF0k`I"^@bc=4]mn'#2c?k:X/TD]O<urcH]@@Ui%/UWHAWm60U#/;L\1^*m`)9[b'&=Zi8r[pO8#9s=!#JtcTe5,qo0T/dL4'MgCN"]7.W:Amdn"DU^LhMblV"gk4%A+cF;RT>nUb0mbP5qO2ue^t=W3'dl\AM(6N>hF_f+-O[*@K~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 62.69291 765.7008 cm
+q
+.619608 .105882 .196078 rg
+BT 1 0 0 1 0 3 Tm /F2 19 Tf 22 TL 65.90188 0 Td (GUIDE D'UTILISATION - MALIAGRI AI) Tj T* -65.90188 0 Td ET
+Q
+Q
+q
+1 0 0 1 62.69291 746.7008 cm
+q
+.333333 .333333 .333333 rg
+BT 1 0 0 1 0 4 Tm /F1 9 Tf 13 TL (Plateforme IA Agronomique du Mali v2.0 \(FastAPI + React\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 727.7008 cm
+q
+.333333 .333333 .333333 rg
+BT 1 0 0 1 0 4 Tm /F1 9 Tf 13 TL (G\351n\351r\351 le 26 novembre 2026) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 714.7008 cm
+Q
+q
+1 0 0 1 62.69291 680.7008 cm
+q
+.168627 .105882 .090196 rg
+BT 1 0 0 1 0 9 Tm /F2 13 Tf 22 TL (1. Environnement install\351) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 648.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (Backend : environnement backend/venv en Python 3.13 avec toutes les dependances de) Tj T* (backend/requirements.txt \(FastAPI, scikit-learn, torch, OpenCV, GeoPandas, etc.\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 616.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (Frontend : Node.js/npm installes, dependances React installees dans frontend/, compilation v\351rifi\351e avec) Tj T* (succes \(npm run build\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 597.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Tunnel public : cloudflared installe. Les versions exactes du backend sont dans backend/requirements.lock.txt.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 565.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL -0.097749 Tw (5 tests automatises passent tous et un test de prediction a ete effectue directement dans le navigateur \(resultats) Tj T* 0 Tw (Coton, 98 %, rendement, benefice, ROI\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 556.7008 cm
+Q
+q
+1 0 0 1 62.69291 522.7008 cm
+q
+.168627 .105882 .090196 rg
+BT 1 0 0 1 0 9 Tm /F2 13 Tf 22 TL (2. Lancer l'application) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 503.7008 cm
+q
+BT 1 0 0 1 0 3.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (Depuis VS Code : ouvrir le dossier, puis Terminal > Run Task\205 > \253 MaliAgri : TOUT lancer + lien public \273.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 486.7008 cm
+q
+.952941 .952941 .952941 rg
+n 1 -5 473.8898 21 re f*
+Q
+q
+BT 1 0 0 1 6 2.7 Tm 11 TL /F3 8.3 Tf .133333 .133333 .133333 rg (cd ") Tj (/Users/mamadoukolykeita/Documents/MALIAGRI_AI-main) Tj (" ./partager.sh) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 454.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (Le site est heberge sur Render : interface et API sur la meme adresse.) Tj T* (Le lien ci-dessus est permanent.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 435.7008 cm
+q
+BT 1 0 0 1 0 3.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (Le frontend appelle l) Tj (') Tj (API via le proxy Vite : /api -) Tj (> http://localhost:8000.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 426.7008 cm
+Q
+q
+1 0 0 1 62.69291 392.7008 cm
+q
+.168627 .105882 .090196 rg
+BT 1 0 0 1 0 9 Tm /F2 13 Tf 22 TL (3. Les trois liens) Tj T* ET
+Q
+Q
+q
+1 0 0 1 63.77953 310.7008 cm
+q
+.964706 .905882 .784314 rg
+n 0 76 467.7165 -19 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 61 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 8.5 Tf 11 TL (Usage) Tj T* ET
+Q
+Q
+q
+1 0 0 1 152.4016 61 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F2 8.5 Tf 11 TL (Lien) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 42 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (Mac \(ce navigateur\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 152.4016 42 cm
+q
+.043137 .431373 .309804 rg
+.043137 .431373 .309804 RG
+n 0 1.4375 m 76.075 1.4375 l S
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (http://localhost:5173) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 23 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (T\351l\351phone / PC du m\352me Wi-Fi) Tj T* ET
+Q
+Q
+q
+1 0 0 1 152.4016 23 cm
+q
+.043137 .431373 .309804 rg
+.043137 .431373 .309804 RG
+n 0 1.4375 m 92.157 1.4375 l S
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (http://192.168.1.24:5173) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 4 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (Lien permanent) Tj T* ET
+Q
+Q
+q
+1 0 0 1 152.4016 4 cm
+q
+.043137 .431373 .309804 rg
+.043137 .431373 .309804 RG
+n 0 1.4375 m 183.2855 1.4375 l S
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (https://maliagri-ai.onrender.com) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.733333 .733333 .733333 RG
+.4 w
+n 0 76 m 467.7165 76 l S
+n 0 0 m 467.7165 0 l S
+n 0 0 m 0 76 l S
+n 467.7165 0 m 467.7165 76 l S
+n 0 57 m 467.7165 57 l S
+n 0 38 m 467.7165 38 l S
+n 0 19 m 467.7165 19 l S
+n 147.4016 0 m 147.4016 76 l S
+Q
+Q
+Q
+q
+1 0 0 1 62.69291 305.7008 cm
+Q
+q
+1 0 0 1 62.69291 273.7008 cm
+q
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (L) Tj (') Tj (API seule est accessible sur http://localhost:8000/health et http://localhost:8000/docs \(documentation) Tj T* (Swagger\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 254.7008 cm
+q
+BT 1 0 0 1 0 3.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (Sur le telephone, ne pas utiliser localhost : utiliser l) Tj (') Tj (IP du Mac ou le lien public.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 245.7008 cm
+Q
+q
+1 0 0 1 62.69291 187.7008 cm
+q
+BT 1 0 0 1 0 42.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (QR CODE SCANNABLE : QR_CODE_MALIAGRI.png, dans le dossier du projet. C) Tj (') Tj (est une vraie image \(pas un) Tj T* -0.104937 Tw (QR ASCII\), v\351rifi\351e comme lisible par la cam\351ra. Le QR ASCII du terminal etait trop petit : il est remplace. Ouvre) Tj T* 0 Tw (l) Tj (') Tj (image sur le Mac ou sur le telephone pour scanner. Le QR code pointe deja vers le lien permanent.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 178.7008 cm
+Q
+q
+1 0 0 1 62.69291 144.7008 cm
+q
+.168627 .105882 .090196 rg
+BT 1 0 0 1 0 9 Tm /F2 13 Tf 22 TL (4. Faire des tests) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 125.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Tests automatises du backend :) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 97.70079 cm
+q
+.952941 .952941 .952941 rg
+n 1 -5 473.8898 32 re f*
+Q
+q
+BT 1 0 0 1 6 13.7 Tm 11 TL /F3 8.3 Tf .133333 .133333 .133333 rg (cd ") Tj (/Users/mamadoukolykeita/Documents/MALIAGRI_AI-main/backend) Tj (" venv/bin/python -m unittest) Tj T* (discover -s tests -v) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 78.70079 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 78.70079 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (racine / et /health ;) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 59.70079 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 59.70079 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (liste des 10 regions et des 5 types de sol ;) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+19 0 obj
+<<
+/Length 7078
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 62.69291 774.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 774.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (POST /api/prediction/predict \(recommandations, benefice, score\) ;) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 755.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 755.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (POST /api/disease/analyze avec sample_id ;) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 736.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 736.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (presence des routes prediction, disease, weather et ngrok dans OpenAPI.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 717.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Compilation du frontend :) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 700.7008 cm
+q
+.952941 .952941 .952941 rg
+n 1 -5 473.8898 21 re f*
+Q
+q
+.133333 .133333 .133333 rg
+BT 1 0 0 1 6 2.7 Tm /F3 8.3 Tf 11 TL (cd frontend npm run build) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 655.7008 cm
+q
+BT 1 0 0 1 0 29.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (Test manuel : dans l) Tj (') Tj (onglet Recommandation IA, choisir region/sol/superficie/budget puis cliquer sur \253 Calculer) Tj T* (les Recommandations IA \273. Verifier aussi Carte du Mali, Ferme 3D, Detection Maladies, Meteo & Climat et) Tj T* (Mode d) Tj (') Tj (emploi & QR Code.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 646.7008 cm
+Q
+q
+1 0 0 1 62.69291 612.7008 cm
+q
+.168627 .105882 .090196 rg
+BT 1 0 0 1 0 9 Tm /F2 13 Tf 22 TL (5. Architecture du syst\350me) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 580.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 18 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 580.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (Frontend React 18 + Vite \(port 5173\) : 6 onglets, Three.js pour la ferme 3D, Recharts pour les graphiques,) Tj T* (Tailwind CSS, lucide-react, qrcode.react.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 548.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 18 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 548.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (Backend FastAPI \(port 8000\) : routes /api/prediction, /api/disease, /api/weather, /api/ngrok ; CORS ouvert ;) Tj T* (documentation Swagger sur /docs.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 516.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 18 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 516.7008 cm
+q
+BT 1 0 0 1 0 16.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (app/services/ml_engine.py : recommandations issues de regles agronomiques et d) Tj (') Tj (une base de cultures) Tj T* (\(prix, rendement, couts, risques, maladies\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 484.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 18 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 484.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (app/services/disease_detector.py : base de 6 diagnostics \(symptomes, traitements biologiques et chimiques,) Tj T* (prevention\). La detection est simulee.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 465.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 465.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (app/services/weather_service.py : donnees meteo climatologiques pour les regions.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 446.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 446.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (app/services/ngrok_service.py : gestion du tunnel Ngrok et generation du QR code en base64.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 414.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 18 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 414.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (start_ngrok.py : lance backend + frontend + tunnel Ngrok \(avec repli Localtunnel/IP locale\) et affiche un QR) Tj T* (code ASCII.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 405.7008 cm
+Q
+q
+1 0 0 1 62.69291 371.7008 cm
+q
+.168627 .105882 .090196 rg
+BT 1 0 0 1 0 9 Tm /F2 13 Tf 22 TL (6. Apr\350s extinction du Mac) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 354.7008 cm
+q
+.952941 .952941 .952941 rg
+n 1 -5 473.8898 21 re f*
+Q
+q
+BT 1 0 0 1 6 2.7 Tm 11 TL /F3 8.3 Tf .133333 .133333 .133333 rg (cd ") Tj (/Users/mamadoukolykeita/Documents/MALIAGRI_AI-main) Tj (" ./partager.sh) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 322.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (Le site est heberge sur Render. Aucun script a lancer : le Mac peut rester eteint.) Tj T* (Le lien ci-dessus est permanent.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 313.7008 cm
+Q
+q
+1 0 0 1 62.69291 279.7008 cm
+q
+.168627 .105882 .090196 rg
+BT 1 0 0 1 0 9 Tm /F2 13 Tf 22 TL (7. Limites a connaitre) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 234.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 31 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 234.7008 cm
+q
+BT 1 0 0 1 0 29.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (Les fichiers .pkl/.pth dans backend/models_trained/ ne sont pas encore utilises par le code : ml_engine et) Tj T* (disease_detector utilisent des regles et une detection simulee. L) Tj (') Tj (application est fonctionnelle pour une demo,) Tj T* (mais les modeles ne sont pas branch\351s.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 202.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 18 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 202.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 16.5 Tm /F1 9.5 Tf 13 TL (Un token Ngrok est ecrit en clair dans start_ngrok.py : a remplacer par le tien ou a ignorer \(partager.sh utilise) Tj T* (Cloudflared, sans compte\).) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 183.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 183.7008 cm
+q
+BT 1 0 0 1 0 3.5 Tm 13 TL /F1 9.5 Tf 0 0 0 rg (L) Tj (') Tj (API meteo n) Tj (') Tj (utilise pas de service externe en direct : elle fournit des donnees climatologiques.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 164.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 164.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (Le lien public est permanent et ne change jamais.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 155.7008 cm
+Q
+q
+1 0 0 1 62.69291 121.7008 cm
+q
+.168627 .105882 .090196 rg
+BT 1 0 0 1 0 9 Tm /F2 13 Tf 22 TL (8. Fichiers crees ou modifies) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 102.7008 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 102.7008 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (backend/venv/, backend/requirements.lock.txt, backend/tests/test_smoke.py ;) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 83.70079 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 83.70079 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (frontend/node_modules/ et frontend/dist/ \(build\) ;) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 64.70079 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 -2 5 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 72.69291 64.70079 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL (partager.sh, LIEN_PARTAGE.txt ;) Tj T* ET
+Q
+Q
+ 
+
+endstream
 endobj
 xref
-0 17
+0 20
 0000000000 65535 f 
-0000000061 00000 n 
-0000000112 00000 n 
-0000000219 00000 n 
-0000000331 00000 n 
-0000000436 00000 n 
-0000000609 00000 n 
-0000000785 00000 n 
-0000000988 00000 n 
-0000001223 00000 n 
-0000001428 00000 n 
-0000001634 00000 n 
-0000001704 00000 n 
-0000002004 00000 n 
-0000002077 00000 n 
-0000004625 00000 n 
-0000007049 00000 n 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000127 00000 n 
+0000000193 00000 n 
+0000000426 00000 n 
+0000002974 00000 n 
+0000003025 00000 n 
+0000003132 00000 n 
+0000003244 00000 n 
+0000003349 00000 n 
+0000003550 00000 n 
+0000005975 00000 n 
+0000006176 00000 n 
+0000006592 00000 n 
+0000006614 00000 n 
+0000006800 00000 n 
+0000006998 00000 n 
+0000007201 00000 n 
+0000013571 00000 n 
 trailer
 <<
-/ID 
-[<df10a374bad285a1bca6fe5991773129><df10a374bad285a1bca6fe5991773129>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 12 0 R
-/Root 11 0 R
-/Size 17
+/Size 20
+/Root 3 0 R
+/Info 1 0 R
 >>
 startxref
-7464
+20702
 %%EOF

@@ -52,16 +52,17 @@ cd "/Users/mamadoukolykeita/Documents/MALIAGRI_AI-main"
 ./partager.sh
 ```
 
-Le script lance le backend (8000), le frontend (5173), puis affiche :
-- l'URL publique à envoyer à tes amis,
-- une vraie image QR code : `QR_CODE_MALIAGRI.png` (à scanner depuis le téléphone).
+**Lien permanent (n'expire pas) : https://maliagri-ai.onrender.com**
 
-Le QR code ASCII du terminal était trop petit pour les caméras : il est remplacé par cette image PNG, vérifiée comme lisible.
+C'est cette adresse qu'il faut envoyer à tes amis. Elle fonctionne même si ton Mac est éteint.
+Le QR code `QR_CODE_MALIAGRI.png` pointe vers ce lien permanent.
 
-Les liens utiles sont récapitulés dans `LIEN_PARTAGE.txt` :
-Mac `http://localhost:5173`, téléphone sur le même Wi-Fi `http://192.168.1.24:5173`, amis à distance `https://exhibits-each-tale-patrol.trycloudflare.com`.
+Le script `./partager.sh` reste utile seulement pour tester en local :
+- Mac : `http://localhost:8000` (interface + API sur le même port),
+- téléphone du même Wi-Fi : `http://192.168.1.24:8000`,
+- documentation API : `http://localhost:8000/docs`.
 
-Garde le Mac allumé pendant les tests. L'URL change à chaque redémarrage ; relance `./partager.sh` pour obtenir le nouveau lien **et** le nouveau QR code.
+Tous les détails sont dans `LIEN_PARTAGE.txt` et `DEPLOY_CLOUD.md`.
 
 ### Depuis VS Code
 
