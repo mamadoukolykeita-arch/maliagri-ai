@@ -3,6 +3,7 @@ services:
     name: maliagri-ai
     runtime: docker
     plan: free
+    autoDeploy: true
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
