@@ -111,14 +111,14 @@ export default function Farm3DViewer() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="glass-panel rounded-3xl p-6 border border-emerald-800/40 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="glass-panel rounded-3xl p-6 border border-emerald-300/40 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
-          <div className="p-3 rounded-2xl bg-emerald-900/60 text-emerald-400">
+          <div className="p-3 rounded-2xl bg-emerald-100 text-emerald-700">
             <Box className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-white">Visualiseur 3D de la Ferme 🌾</h2>
-            <p className="text-xs text-slate-300">Simulation 3D de la croissance des cultures et du climat de la parcelle</p>
+            <h2 className="text-xl font-bold text-[#10241a]">Visualiseur 3D de la Ferme 🌾</h2>
+            <p className="text-xs text-[#3f5648]">Simulation 3D de la croissance des cultures et du climat de la parcelle</p>
           </div>
         </div>
 
@@ -130,8 +130,8 @@ export default function Farm3DViewer() {
               onClick={() => setSelectedCrop(crop)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 selectedCrop === crop
-                  ? 'bg-emerald-600 text-white shadow-md glow-emerald'
-                  : 'bg-[#0c1c14] text-slate-300 border border-emerald-900/60 hover:border-emerald-700'
+                  ? 'bg-emerald-600 text-[#10241a] shadow-md glow-emerald'
+                  : 'bg-[#0c1c14] text-[#3f5648] border border-[#d9e5da]/60 hover:border-emerald-400'
               }`}
             >
               {crop}
@@ -140,7 +140,7 @@ export default function Farm3DViewer() {
 
           <button
             onClick={() => setIsNight(!isNight)}
-            className="p-2 rounded-xl bg-[#0c1c14] border border-emerald-900/60 text-amber-300 hover:border-emerald-700"
+            className="p-2 rounded-xl bg-[#0c1c14] border border-[#d9e5da]/60 text-amber-300 hover:border-emerald-400"
             title="Basculer Jour/Nuit"
           >
             {isNight ? <Moon className="w-4 h-4 text-indigo-400" /> : <Sun className="w-4 h-4 text-amber-400" />}
@@ -149,7 +149,7 @@ export default function Farm3DViewer() {
           <button
             onClick={() => setIsRaining(!isRaining)}
             className={`p-2 rounded-xl border ${
-              isRaining ? 'bg-sky-900/60 border-sky-500 text-sky-300' : 'bg-[#0c1c14] border-emerald-900/60 text-sky-400'
+              isRaining ? 'bg-sky-900/60 border-sky-500 text-sky-300' : 'bg-[#0c1c14] border-[#d9e5da]/60 text-sky-400'
             }`}
             title="Basculer la pluie"
           >
@@ -158,7 +158,7 @@ export default function Farm3DViewer() {
 
           <button
             onClick={() => setIsGrowing(!isGrowing)}
-            className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-emerald-900/80 border border-emerald-600 text-emerald-300 text-xs font-bold"
+            className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-emerald-100/80 border border-emerald-600 text-emerald-800 text-xs font-bold"
           >
             {isGrowing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             <span>{isGrowing ? 'Pause' : 'Simuler Croissance'}</span>
@@ -167,16 +167,16 @@ export default function Farm3DViewer() {
       </div>
 
       {/* 3D Canvas Container */}
-      <div className="relative h-[480px] w-full rounded-3xl overflow-hidden glass-panel border border-emerald-800/40 shadow-2xl">
+      <div className="relative h-[480px] w-full rounded-3xl overflow-hidden glass-panel border border-emerald-300/40 shadow-2xl">
         
         {/* Overlay Stats */}
         <div className="absolute top-4 left-4 z-10 space-y-2 pointer-events-none">
-          <div className="bg-[#09150e]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-emerald-800/60 text-xs text-white">
-            <span className="text-slate-400">Culture 3D: </span>
-            <span className="font-bold text-emerald-400">{selectedCrop}</span>
+          <div className="bg-[#09150e]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-emerald-300/60 text-xs text-[#10241a]">
+            <span className="text-[#63786a]">Culture 3D: </span>
+            <span className="font-bold text-emerald-700">{selectedCrop}</span>
           </div>
-          <div className="bg-[#09150e]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-emerald-800/60 text-xs text-white">
-            <span className="text-slate-400">Stade de Croissance: </span>
+          <div className="bg-[#09150e]/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-emerald-300/60 text-xs text-[#10241a]">
+            <span className="text-[#63786a]">Stade de Croissance: </span>
             <span className="font-bold text-amber-300">{growth}%</span>
           </div>
         </div>
@@ -194,7 +194,7 @@ export default function Farm3DViewer() {
         </Canvas>
 
         {/* Bottom Bar Info */}
-        <div className="absolute bottom-4 left-4 right-4 z-10 bg-[#09150e]/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-emerald-800/60 flex items-center justify-between text-xs text-slate-300">
+        <div className="absolute bottom-4 left-4 right-4 z-10 bg-[#09150e]/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-emerald-300/60 flex items-center justify-between text-xs text-[#3f5648]">
           <span>💡 <strong>Conseil 3D:</strong> Utilisez la souris pour faire pivoter, zoomer et observer la ferme.</span>
           <div className="flex items-center space-x-2">
             <span>Progression:</span>

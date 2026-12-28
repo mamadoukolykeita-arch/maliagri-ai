@@ -6,7 +6,7 @@ import { loadReference, saveReference, saveResult, loadResults } from '../lib/re
 const fmt = (v) => new Intl.NumberFormat('fr-FR').format(Math.round(v || 0)) + ' FCFA';
 const num = (v) => new Intl.NumberFormat('fr-FR').format(v || 0);
 
-export default function PredictionForm() {
+export default function PredictionForm({ embedded = false }) {
   const cachedRef = loadReference()?.data;
   const [ref, setRef] = useState(cachedRef || { regions: [], soils: [], seasons: [] });
   const [form, setForm] = useState({ region: 'Sikasso', soil: 'Argilo-limoneux', area_ha: 2, budget_fcfa: 500000, season: "Hivernage (Saison des pluies)" });
@@ -59,21 +59,19 @@ export default function PredictionForm() {
 
   return (
     <div className="space-y-6">
-      <div className="card p-6">
-        <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <p className="text-emerald-400 text-xs font-semibold uppercase tracking-wide mb-1">SENEKELA IA · Recommandation</p>
-            <h2 className="text-2xl font-bold text-white">Quelle culture pour ma parcelle ?</h2>
-            <p className="text-sm text-slate-400 mt-1 max-w-2xl">Calcul basé sur le référentiel agronomique local (région, sol, saison, budget). Les résultats sont indicatifs.</p>
-          </div>
+      {!embedded && (
+        <div className="card p-6">
+          <p className="text-emerald-700 text-xs font-semibold uppercase tracking-wide mb-1">SENEKELA IA · Recommandation</p>
+          <h2 className="text-2xl font-bold text-[#10241a]">Quelle culture pour ma parcelle ?</h2>
+          <p className="text-sm text-[#63786a] mt-1 max-w-2xl">Calcul basé sur le référentiel agronomique local (région, sol, saison, budget). Les résultats sont indicatifs.</p>
         </div>
-      </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-5 card p-5 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-emerald-900/50">
-            <Calculator className="w-4 h-4 text-emerald-400" />
-            <h3 className="font-semibold text-white">Paramètres</h3>
+          <div className="flex items-center gap-2 pb-3 border-b border-[#d9e5da]">
+            <Calculator className="w-4 h-4 text-emerald-700" />
+            <h3 className="font-semibold text-[#10241a]">Paramètres</h3>
           </div>
           <form onSubmit={analyze} className="space-y-4">
             <div>
@@ -104,7 +102,7 @@ export default function PredictionForm() {
                 {(ref.seasons.length ? ref.seasons : ["Hivernage (Saison des pluies)", "Saison sèche fraîche", "Saison sèche chaude"]).map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
-            {error && <div className="text-sm text-red-300 bg-red-950/40 border border-red-900/50 rounded-lg p-3">{error}</div>}
+            {error && <div className="text-sm text-red-300 bg-red-50 border border-red-300 rounded-lg p-3">{error}</div>}
             <button type="submit" disabled={loading} className="btn-primary">{loading ? 'Calcul en cours…' : 'Calculer la recommandation'}</button>
           </form>
         </div>
@@ -115,34 +113,34 @@ export default function PredictionForm() {
               <div className="card p-5">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
-                    <p className="text-xs text-emerald-400 font-semibold mb-1">Culture recommandée</p>
-                    <h3 className="text-2xl font-bold text-white flex items-center gap-2"><Sprout className="w-6 h-6 text-emerald-400" />{primary.crop}</h3>
-                    <p className="text-sm text-slate-400 mt-1">{primary.description}</p>
+                    <p className="text-xs text-emerald-700 font-semibold mb-1">Culture recommandée</p>
+                    <h3 className="text-2xl font-bold text-[#10241a] flex items-center gap-2"><Sprout className="w-6 h-6 text-emerald-700" />{primary.crop}</h3>
+                    <p className="text-sm text-[#63786a] mt-1">{primary.description}</p>
                   </div>
                   <div className="text-right">
-                    <div className="text-xs text-slate-400">Score d'adéquation</div>
-                    <div className="text-2xl font-bold text-emerald-300">{primary.compatibility_score}/100</div>
+                    <div className="text-xs text-[#63786a]">Score d'adéquation</div>
+                    <div className="text-2xl font-bold text-emerald-800">{primary.compatibility_score}/100</div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
-                  <div className="bg-[#0b1a13] rounded-lg p-3"><div className="text-[11px] text-slate-400">Rendement estimé</div><div className="font-semibold text-white mt-1">{primary.yield_per_ha_tons} t/ha</div><div className="text-[11px] text-slate-500">Total {primary.total_yield_tons} t</div></div>
-                  <div className="bg-[#0b1a13] rounded-lg p-3"><div className="text-[11px] text-slate-400">Revenu estimé</div><div className="font-semibold text-emerald-300 mt-1">{fmt(primary.estimated_revenue_fcfa)}</div><div className="text-[11px] text-slate-500">{num(primary.market_price_per_kg_fcfa)} FCFA/kg</div></div>
-                  <div className="bg-[#0b1a13] rounded-lg p-3"><div className="text-[11px] text-slate-400">Coût estimé</div><div className="font-semibold text-white mt-1">{fmt(primary.estimated_cost_fcfa)}</div><div className="text-[11px] text-slate-500">{primary.duration_days} jours</div></div>
-                  <div className="bg-[#0b1a13] rounded-lg p-3"><div className="text-[11px] text-slate-400">Bénéfice net</div><div className={`font-semibold mt-1 ${primary.estimated_net_profit_fcfa >= 0 ? 'text-amber-300' : 'text-red-300'}`}>{fmt(primary.estimated_net_profit_fcfa)}</div><div className="text-[11px] text-slate-500">ROI {primary.roi_percentage}%</div></div>
+                  <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a]">Rendement estimé</div><div className="font-semibold text-[#10241a] mt-1">{primary.yield_per_ha_tons} t/ha</div><div className="text-[11px] text-[#7b8e81]">Total {primary.total_yield_tons} t</div></div>
+                  <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a]">Revenu estimé</div><div className="font-semibold text-emerald-800 mt-1">{fmt(primary.estimated_revenue_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">{num(primary.market_price_per_kg_fcfa)} FCFA/kg</div></div>
+                  <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a]">Coût estimé</div><div className="font-semibold text-[#10241a] mt-1">{fmt(primary.estimated_cost_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">{primary.duration_days} jours</div></div>
+                  <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a]">Bénéfice net</div><div className={`font-semibold mt-1 ${primary.estimated_net_profit_fcfa >= 0 ? 'text-amber-300' : 'text-red-300'}`}>{fmt(primary.estimated_net_profit_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">ROI {primary.roi_percentage}%</div></div>
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <span className={`chip ${primary.budget_covered ? 'bg-emerald-950/60 border-emerald-800 text-emerald-300' : 'bg-red-950/40 border-red-800 text-red-300'}`}>
+                  <span className={`chip ${primary.budget_covered ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-red-50 border-red-300 text-red-900'}`}>
                     {primary.budget_covered ? <CheckCircle2 className="w-3 h-3 mr-1" /> : <AlertTriangle className="w-3 h-3 mr-1" />}
                     {primary.budget_covered ? 'Budget suffisant' : `Budget insuffisant (manque ${fmt(primary.budget_gap_fcfa)})`}
                   </span>
-                  {primary.irrigation_required && <span className="chip bg-sky-950/40 border-sky-800 text-sky-300">Irrigation requise</span>}
-                  <span className="chip bg-slate-900 border-slate-700 text-slate-300">Sécheresse : {primary.drought_tolerance}</span>
+                  {primary.irrigation_required && <span className="chip bg-sky-50 border-sky-300 text-sky-900">Irrigation requise</span>}
+                  <span className="chip bg-slate-100 border-slate-300 text-slate-700">Sécheresse : {primary.drought_tolerance}</span>
                 </div>
 
                 {primary.warnings?.length > 0 && (
-                  <div className="mt-4 bg-amber-950/20 border border-amber-900/40 rounded-lg p-3">
+                  <div className="mt-4 bg-amber-50 border border-amber-300 rounded-lg p-3">
                     <div className="text-xs font-semibold text-amber-300 mb-1">Points d'attention</div>
                     <ul className="text-xs text-amber-100/90 space-y-1 list-disc pl-4">{primary.warnings.map((w,i)=><li key={i}>{w}</li>)}</ul>
                   </div>
@@ -150,7 +148,7 @@ export default function PredictionForm() {
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <ConfidencePill confidence={primary.confidence} />
-                  {primary.source?.market_price && <span className="chip bg-slate-900 border-slate-700 text-slate-300">Prix marché {primary.source.market_price.region} : {num(primary.source.market_price.price_fcfa_kg)} FCFA/kg · relevé {primary.source.market_price.survey_date}</span>}
+                  {primary.source?.market_price && <span className="chip bg-slate-100 border-slate-300 text-slate-700">Prix marché {primary.source.market_price.region} : {num(primary.source.market_price.price_fcfa_kg)} FCFA/kg · relevé {primary.source.market_price.survey_date}</span>}
                 </div>
 
                 <div className="mt-3 space-y-2">
@@ -160,33 +158,33 @@ export default function PredictionForm() {
 
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <button onClick={save} className="btn-secondary inline-flex items-center gap-2"><Save className="w-3.5 h-3.5" />Enregistrer</button>
-                  {notice && <span className="text-xs text-emerald-300">{notice}</span>}
+                  {notice && <span className="text-xs text-emerald-800">{notice}</span>}
                 </div>
               </div>
 
               <div className="card p-5">
-                <h4 className="font-semibold text-white mb-3">Autres cultures adaptées</h4>
+                <h4 className="font-semibold text-[#10241a] mb-3">Autres cultures adaptées</h4>
                 <div className="space-y-2">
                   {result.all_recommendations.slice(1).map((c) => (
-                    <div key={c.crop} className="flex items-center justify-between gap-3 bg-[#0b1a13] rounded-lg p-3">
+                    <div key={c.crop} className="flex items-center justify-between gap-3 bg-[#f6f9f6] rounded-lg p-3">
                       <div>
-                        <div className="font-medium text-slate-100">{c.rank}. {c.crop} <span className="text-xs text-slate-500">· {c.category}</span></div>
-                        <div className="text-xs text-slate-400 mt-0.5">Rendement {c.yield_per_ha_tons} t/ha · Bénéfice {fmt(c.estimated_net_profit_fcfa)}{!c.budget_covered ? ' · budget insuffisant' : ''}</div>
+                        <div className="font-medium text-[#172b20]">{c.rank}. {c.crop} <span className="text-xs text-[#7b8e81]">· {c.category}</span></div>
+                        <div className="text-xs text-[#63786a] mt-0.5">Rendement {c.yield_per_ha_tons} t/ha · Bénéfice {fmt(c.estimated_net_profit_fcfa)}{!c.budget_covered ? ' · budget insuffisant' : ''}</div>
                       </div>
-                      <div className="text-sm font-semibold text-emerald-300">{c.compatibility_score}/100</div>
+                      <div className="text-sm font-semibold text-emerald-800">{c.compatibility_score}/100</div>
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 bg-[#0b1a13] rounded-lg p-3 text-xs text-slate-300">
-                  <span className="text-slate-400">Fenêtre de semis :</span> <span className="text-white font-medium">{result.sowing_window}</span>
+                <div className="mt-4 bg-[#f6f9f6] rounded-lg p-3 text-xs text-[#3f5648]">
+                  <span className="text-[#63786a]">Fenêtre de semis :</span> <span className="text-[#10241a] font-medium">{result.sowing_window}</span>
                 </div>
                 {result.cautions?.length > 0 && <div className="mt-2 text-xs text-amber-200/90">{result.cautions.join(' ')}</div>}
-                <p className="text-xs text-slate-500 mt-3">{result.regional_insight}</p>
-                <p className="text-[11px] text-slate-500 mt-1">Méthode : {result.method?.name} · Référentiel {result.method?.reference_version} ({result.method?.updated}).</p>
+                <p className="text-xs text-[#7b8e81] mt-3">{result.regional_insight}</p>
+                <p className="text-[11px] text-[#7b8e81] mt-1">Méthode : {result.method?.name} · Référentiel {result.method?.reference_version} ({result.method?.updated}).</p>
               </div>
             </>
           ) : (
-            <div className="card p-10 text-center text-slate-400">
+            <div className="card p-10 text-center text-[#63786a]">
               <Sprout className="w-10 h-10 text-emerald-500 mx-auto mb-3" />
               <p>Renseignez la parcelle puis lancez le calcul.</p>
             </div>
@@ -196,21 +194,21 @@ export default function PredictionForm() {
 
       <div className="card p-5">
         <div className="flex items-center justify-between gap-3 mb-3">
-          <h3 className="font-semibold text-white flex items-center gap-2"><Clock className="w-4 h-4 text-emerald-400" />Historique des analyses</h3>
+          <h3 className="font-semibold text-[#10241a] flex items-center gap-2"><Clock className="w-4 h-4 text-emerald-700" />Historique des analyses</h3>
           <a href="/api/analyses/export.csv" className="btn-secondary inline-flex items-center gap-2"><Download className="w-3.5 h-3.5" />Exporter CSV</a>
         </div>
-        {history.length === 0 ? <p className="text-sm text-slate-400">Aucune analyse enregistrée.</p> : (
+        {history.length === 0 ? <p className="text-sm text-[#63786a]">Aucune analyse enregistrée.</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="text-left text-slate-400 border-b border-emerald-900/40">
+              <thead><tr className="text-left text-[#63786a] border-b border-[#d9e5da]">
                 <th className="py-2 pr-3">Date</th><th className="py-2 pr-3">Région</th><th className="py-2 pr-3">Culture</th><th className="py-2 pr-3">Score</th><th className="py-2">Bénéfice net</th>
               </tr></thead>
               <tbody>
                 {history.map(h => (
-                  <tr key={h.id} className="border-b border-emerald-900/20">
-                    <td className="py-2 pr-3 text-slate-300">{(h.created_at||'').replace('T',' ').slice(0,16)}</td>
+                  <tr key={h.id} className="border-b border-[#e8efe9]">
+                    <td className="py-2 pr-3 text-[#3f5648]">{(h.created_at||'').replace('T',' ').slice(0,16)}</td>
                     <td className="py-2 pr-3">{h.region}</td>
-                    <td className="py-2 pr-3 text-emerald-300 font-medium">{h.recommended_crop}</td>
+                    <td className="py-2 pr-3 text-emerald-800 font-medium">{h.recommended_crop}</td>
                     <td className="py-2 pr-3">{h.compatibility_score}/100</td>
                     <td className="py-2">{fmt(h.estimated_net_profit_fcfa)}</td>
                   </tr>
