@@ -1,29 +1,16 @@
-# Modèles MaliAgri AI
+# Modèles SENEKELA IA
 
-## Modèles réellement entraînés et utilisés
+## Modèle utilisé : scan de feuille
 
-- `crop_yield_model.pkl` : RandomForest, prédit le rendement (t/ha).
-- `crop_type_model.pkl` : GradientBoosting, prédit la culture la plus adaptée.
-- `scaler.pkl` : normalisation des features.
+- `leaf_disease_model.pkl` : RandomForest entraîné sur **24 000 échantillons** (8 classes : chenille légionnaire, mildiou, rouille, virose du riz, anthracnose, alternariose, fusariose, plante saine).
+- Features extraites par OpenCV dans `app/services/leaf_scanner.py` : ratios vert/jaune/brun/sombre, lésions, nombre/aire des taches, bords, netteté, HSV.
+- Entraînement : `backend/scripts/train_leaf_model.py` (`venv/bin/python scripts/train_leaf_model.py`).
+- Rapport : `leaf_disease_model_report.json` (précision test ≈ 79 % sur le jeu synthétique calibré).
+- Utilisation : `POST /api/disease/analyze` avec photo + symptômes/culture optionnels. Fusion indicative.
 
-Ils sont chargés par `app/services/ml_engine.py` et utilisés par l'API `/api/prediction/predict`.
-La réponse contient un champ `model` indiquant la confiance et les probabilités.
+Important : jeu de données synthétique calibré par profils visuels, **pas encore de vraies photos de terrain étiquetées**. Pour une précision terrain, ajouter un dossier `dataset/feuilles/<classe>/*.jpg` et ré-entraîner sur les features OpenCV extraites de ces photos.
 
-Ils ont été entraînés par `app/models/crop_predictor.py` sur **1000 exemples générés à partir de
-règles agronomiques simulées** (pluie, température, pH, type de sol par région). Ce sont donc de
-vrais modèles mathématiques, mais **pas des modèles calibrés sur des relevés agricoles réels**.
+## Fichiers hérités (non utilisés)
 
-Pour les améliorer : remplacer `_generate_training_data()` par un vrai jeu de données (relevés de
-rendements par région, saison et sol), puis relancer :
-
-```bash
-cd backend
-venv/bin/python -c "from app.models.crop_predictor import CropPredictor; CropPredictor()"
-```
-
-## `disease_model.pth`
-
-Fichier vide (0 octet) hérité du projet initial. Aucun réseau de neurones n'est entraîné :
-la détection de maladies repose sur la base de connaissances de
-`app/services/disease_detector.py` (diagnostic par identifiant de symptôme).
-Pour une vraie détection par image, il faut un jeu d'images étiquetées et entraîner un modèle.
+- `disease_model.pth` (0 octet) : réseau vide du projet initial, non chargé par l'API.
+- `crop_yield_model.pkl`, `crop_type_model.pkl`, `scaler.pkl` : anciens modèles générés sur données simulées. Le moteur actuel de `/api/prediction/predict` est `app/services/ml_engine.py` (scoring déterministe sur la base SQLite `agro_reference.json` / `senekela.db`).

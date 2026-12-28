@@ -1,0 +1,13 @@
+culture,categorie,duree_jours,rendement_base_t_ha,rendement_min_t_ha,rendement_max_t_ha,cout_fcfa_ha,prix_fcfa_kg,pluie_opti_min_mm,pluie_opti_max_mm,temp_opti_min_c,temp_opti_max_c,sols_preferes,saisons,besoin_irrigation_saison_seche,tolerance_secheresse,besoin_azote_kg_ha
+Maïs,Céréale,110,3.5,2.0,5.0,180000,220,700,1200,23,32,Argilo-limoneux|Limoneux|Argileux,Hivernage (Saison des pluies)|Saison sèche fraîche,oui,Moyen,120
+Riz,Céréale,130,4.5,2.5,6.0,300000,350,600,1300,24,34,Argileux|Limoneux|Argilo-limoneux,Hivernage (Saison des pluies)|Saison sèche fraîche|Saison sèche chaude,oui,Faible,100
+Sorgho,Céréale,105,2.2,1.0,3.5,90000,200,400,800,25,36,Argilo-limoneux|Limoneux|Sablonneux,Hivernage (Saison des pluies),non,Bon,60
+Milet,Céréale,95,1.6,0.8,2.5,75000,210,200,600,26,39,Sablonneux|Argilo-limoneux,Hivernage (Saison des pluies),non,Très bon,40
+Coton,Culture de rente,160,2.1,1.2,3.2,220000,300,700,1200,24,33,Argilo-limoneux|Ferrugineux|Argileux,Hivernage (Saison des pluies),non,Moyen,90
+Niébé,Légumineuse,75,1.3,0.7,2.0,85000,450,300,800,25,36,Sablonneux|Argilo-limoneux|Limoneux,Hivernage (Saison des pluies),non,Bon,15
+Arachide,Oléagineux,110,1.8,1.0,2.6,140000,400,450,900,25,35,Sablonneux|Argilo-limoneux,Hivernage (Saison des pluies),non,Moyen,20
+Anacarde,Culture pérenne,365,2.2,1.0,3.5,160000,650,800,1400,24,34,Ferrugineux|Argilo-limoneux|Sablonneux,Hivernage (Saison des pluies),non,Bon,40
+Oignon,Maraîchage,120,16.0,10.0,25.0,450000,300,100,600,18,30,Limoneux|Argilo-limoneux,Saison sèche fraîche|Hivernage (Saison des pluies),oui,Faible,100
+Tomate,Maraîchage,85,20.0,12.0,30.0,500000,350,100,500,20,32,Limoneux|Argilo-limoneux,Saison sèche fraîche|Saison sèche chaude,oui,Faible,110
+Mangue,Arboriculture,365,12.0,6.0,18.0,350000,350,700,1300,24,36,Ferrugineux|Argilo-limoneux,Hivernage (Saison des pluies),non,Bon,50
+Igname,Tuberculaire,200,12.0,7.0,18.0,320000,250,900,1400,24,32,Argilo-limoneux|Ferrugineux|Limoneux,Hivernage (Saison des pluies),non,Faible,80

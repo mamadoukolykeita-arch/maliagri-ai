@@ -1,8 +1,4 @@
-"""Tests de fumée de l'API MaliAgri AI.
-
-Lancer depuis le dossier backend :
-    venv/bin/python -m unittest discover -s tests -v
-"""
+"""Tests de fumée de l'API SENEKELA IA (v3)."""
 import unittest
 
 from fastapi.testclient import TestClient
@@ -10,26 +6,34 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 
-class TestMaliAgriAPI(unittest.TestCase):
+class TestSENEKELAAPI(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.client = TestClient(app)
 
-    def test_01_root_et_health(self):
-        r = self.client.get("/")
-        self.assertEqual(r.status_code, 200)
+    def test_01_health(self):
         h = self.client.get("/health")
         self.assertEqual(h.status_code, 200)
-        self.assertEqual(h.json()["status"], "healthy")
+        data = h.json()
+        self.assertEqual(data["status"], "healthy")
+        self.assertIn("SENEKELA", data.get("service","SENEKELA"))
 
-    def test_02_regions_et_sols(self):
+    def test_02_reference_regions_soils(self):
+        ref = self.client.get("/api/reference")
+        self.assertEqual(ref.status_code, 200)
+        data = ref.json()
+        self.assertEqual(len(data["regions"]), 10)
+        self.assertEqual(len(data["soils"]), 5)
+        self.assertEqual(len(data["crops"]), 12)
+        self.assertTrue(any(r["name"] == "Sikasso" for r in data["regions"]))
+
         regions = self.client.get("/api/prediction/regions").json()
         self.assertEqual(len(regions), 10)
         self.assertIn("Sikasso", regions)
         soils = self.client.get("/api/prediction/soils").json()
         self.assertEqual(len(soils), 5)
 
-    def test_03_prediction(self):
+    def test_03_prediction_deterministe(self):
         payload = {
             "region": "Sikasso",
             "soil": "Argilo-limoneux",
@@ -37,50 +41,72 @@ class TestMaliAgriAPI(unittest.TestCase):
             "budget_fcfa": 500000,
             "season": "Hivernage (Saison des pluies)",
         }
-        r = self.client.post("/api/prediction/predict", json=payload)
+        r1 = self.client.post("/api/prediction/predict", json=payload)
+        r2 = self.client.post("/api/prediction/predict", json=payload)
+        self.assertEqual(r1.status_code, 200, r1.text)
+        self.assertEqual(r2.status_code, 200, r2.text)
+        d1 = r1.json()["primary_recommendation"]
+        d2 = r2.json()["primary_recommendation"]
+        self.assertEqual(d1["crop"], d2["crop"])
+        self.assertEqual(d1["compatibility_score"], d2["compatibility_score"])
+        self.assertGreater(d1["compatibility_score"], 0)
+        self.assertIn("estimated_net_profit_fcfa", d1)
+        self.assertIn("warnings", d1)
+
+    def test_04_weather(self):
+        r = self.client.get("/api/weather/Sikasso")
         self.assertEqual(r.status_code, 200, r.text)
         data = r.json()
-        self.assertIn("primary_recommendation", data)
-        self.assertIn("all_recommendations", data)
-        self.assertGreaterEqual(len(data["all_recommendations"]), 1)
-        first = data["primary_recommendation"]
-        self.assertIn("crop", first)
-        self.assertIn("estimated_net_profit_fcfa", first)
-        self.assertGreater(first["compatibility_score"], 0)
+        self.assertEqual(data["region"], "Sikasso")
+        self.assertIn("current", data)
+        self.assertIn("forecast_7days", data)
+        self.assertEqual(len(data["forecast_7days"]), 7)
+        self.assertIn("source", data)
 
-    def test_04_maladie(self):
-        r = self.client.post("/api/disease/analyze", data={"sample_id": "chenille_legionnaire"})
+    def test_05_disease_diagnose(self):
+        r = self.client.post("/api/disease/diagnose", json={"crop": "Maïs", "symptoms": ["trous_cornet"]})
         self.assertEqual(r.status_code, 200, r.text)
         data = r.json()
         self.assertEqual(data["status"], "success")
         diag = data["diagnosis"]
         self.assertIn("Chenille", diag["disease_name"])
         self.assertTrue(diag["organic_treatment"])
-        self.assertTrue(diag["chemical_treatment"])
+        self.assertTrue(diag["prevention"])
+        self.assertGreater(diag["confidence_score"], 0)
 
-    def test_05_routes_presentes(self):
+    def test_06_analyses_crud(self):
+        payload = {
+            "region": "Sikasso",
+            "soil": "Argilo-limoneux",
+            "area_ha": 2.0,
+            "budget_fcfa": 500000,
+            "season": "Hivernage (Saison des pluies)",
+            "recommended_crop": "Maïs",
+            "compatibility_score": 90,
+            "estimated_net_profit_fcfa": 100000,
+        }
+        s = self.client.post("/api/analyses", json=payload)
+        self.assertEqual(s.status_code, 201, s.text)
+        aid = s.json()["id"]
+
+        lst = self.client.get("/api/analyses?limit=10")
+        self.assertEqual(lst.status_code, 200)
+        self.assertTrue(any(a["id"] == aid for a in lst.json()))
+
+        ex = self.client.get("/api/analyses/export.csv")
+        self.assertEqual(ex.status_code, 200)
+        self.assertIn("text/csv", ex.headers.get("content-type", ""))
+        self.assertIn("recommended_crop", ex.text)
+
+        d = self.client.delete(f"/api/analyses/{aid}")
+        self.assertEqual(d.status_code, 200)
+        self.assertEqual(d.json()["status"], "deleted")
+
+    def test_07_routes_presentes(self):
         paths = set(app.openapi()["paths"])
-        for p in ["/api/prediction/predict", "/api/disease/analyze",
-                  "/api/weather/{region}", "/api/ngrok/tunnel", "/api/ngrok/start"]:
+        for p in ["/api/reference", "/api/prediction/predict", "/api/disease/analyze",
+                  "/api/disease/diagnose", "/api/weather/{region}", "/api/analyses"]:
             self.assertIn(p, paths)
-
-    def test_06_modele_entraine(self):
-        from app.models.crop_predictor import CropPredictor
-        from app.services.ml_engine import engine
-
-        self.assertIsNotNone(engine.predictor)
-        predictor = CropPredictor()
-        for name in ("crop_yield_model.pkl", "crop_type_model.pkl", "scaler.pkl"):
-            path = predictor.model_path / name
-            self.assertGreater(path.stat().st_size, 0, f"{name} est vide")
-
-        r = self.client.post("/api/prediction/predict", json={
-            "region": "Sikasso", "soil": "Argilo-limoneux", "area_ha": 2.0,
-            "budget_fcfa": 500000, "season": "Hivernage (Saison des pluies)",
-        })
-        data = r.json()
-        self.assertTrue(data["model"]["used"])
-        self.assertGreater(data["model"]["confidence_percent"], 0)
 
 
 if __name__ == "__main__":

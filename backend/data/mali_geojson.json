@@ -1,0 +1,146 @@
+{
+  "type": "FeatureCollection",
+  "name": "centroides_regions_mali",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sikasso",
+        "zone": "Soudano-Guinéenne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.67,
+          11.19
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ségou",
+        "zone": "Sahelo-Soudanienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.27,
+          13.43
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Koulikoro",
+        "zone": "Soudanienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.55,
+          12.86
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kayes",
+        "zone": "Sahelo-Soudanienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -11.44,
+          14.45
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mopti",
+        "zone": "Sahelienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.2,
+          14.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tombouctou",
+        "zone": "Saharo-Sahelienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.01,
+          16.77
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gao",
+        "zone": "Saharo-Sahelienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.05,
+          16.27
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kidal",
+        "zone": "Saharienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.41,
+          18.44
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bamako",
+        "zone": "Soudanienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.0,
+          12.64
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ménaka",
+        "zone": "Saharienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.4,
+          15.92
+        ]
+      }
+    }
+  ]
+}

@@ -1,121 +1,71 @@
-# MaliAgri AI 🌱 - Plateforme IA Agronomique du Mali v2.0
+# SENEKELA IA 🌱
 
-MaliAgri AI est une plateforme d'intelligence artificielle complète conçue pour aider les agriculteurs, coopératives et agronomes du Mali à optimiser le choix des cultures, la fertilisation, la prévention des maladies et la rentabilité financière, avec partage à distance par tunnel Ngrok et QR Code interactif.
+Assistant agronomique du Mali : **recommandation de cultures**, **scan de feuille**, **diagnostic par symptômes**, **repères par région**, **météo**, **historique des analyses**.
 
----
-
-## 🚀 Fonctionnalités Principales
-
-1. **Recommandation de Cultures par IA (Scikit-Learn ML)** :
-   - Analyse croisée de la **région du Mali**, du **type de sol**, de la **superficie (ha)**, du **budget (FCFA)** et de la **saison**.
-   - Calcul des rendements (t/ha & total), chiffre d'affaires estimé, coûts et bénéfices nets en FCFA.
-   - Graphique interactif de comparaison des cultures (Recharts).
-
-2. **Carte Agrométéorologique Interactive du Mali** :
-   - Visualisation interactive des 10 régions du Mali (Sikasso, Ségou, Koulikoro, Kayes, Mopti, Tombouctou, Gao, Kidal, Bamako, Ménaka).
-   - Informations sur la pluviosité, le type de sol dominant et les cultures adaptées.
-
-3. **Visualisation 3D de la Ferme (Three.js)** :
-   - Simulation 3D interactive d'une parcelle agricole malienne avec croissance animée des cultures, éclairage jour/nuit et effets météo.
-
-4. **Détection de Maladies de Plantes par IA (Computer Vision)** :
-   - Diagnostic automatique des maladies foliaires (Chenille Légionnaire, Mildiou, Rouille, Virose du riz, Anthracnose).
-   - Traitements biologiques (Neem, Purin) et chimiques recommandés.
-
-5. **Météo Animée & Climatologie** :
-   - Tableau de bord météo avec prévisions sur 7 jours, humidité du sol, vitesse du vent et fenêtre de semis idéale.
-
-6. **Mode d'Emploi & Partage Ngrok QR Code 📱** :
-   - Interface de partage interactif générant un **QR Code dynamique** et un **tunnel Ngrok sécurisé (HTTPS)**.
-   - Permet aux utilisateurs sur smartphone ou PC distant d'accéder à l'application et d'effectuer leurs propres requêtes **indépendamment** de l'écran principal.
-   - Affichage automatique du QR Code en version ASCII directement dans la console CLI au lancement.
+Lien public stable (compatible QR code existant) : **https://maliagri-ai.onrender.com**
 
 ---
 
-## 🛠️ Architecture Technique
+## Fonctionnalités
 
-- **Backend** : Python 3.12, FastAPI, Scikit-Learn, Pandas, NumPy, Uvicorn, Pillow, PyNgrok, QRCode.
-- **Frontend** : React 18, Vite, Three.js (@react-three/fiber), Recharts, Tailwind CSS, Lucide Icons, QRCode.react.
+- **Recommandation de culture** : moteur déterministe et explicable basé sur un référentiel vérifié (région, sol, saison, pluviométrie, température, budget). Affiche score, rendement estimé, coût, revenu, bénéfice net, ROI, budget insuffisant / irrigation requise, fenêtre de semis.
+- **Scan de feuille (OpenCV + modèle entraîné)** : extraction d'indicateurs visuels (vert/jaune/brun, lésions, taches, bords, netteté) + modèle `RandomForest` entraîné sur 24 000 échantillons (8 classes). Fusion avec symptômes/culture. **Indicatif** : à confirmer sur le terrain avec un agent agricole.
+- **Diagnostic par symptômes** : correspondance pondérée (8 maladies + "culture saine"), traitements biologiques/chimiques et prévention.
+- **Régions du Mali** : 10 régions avec pluviométrie, zone agro-écologique, sols dominants, cultures principales.
+- **Météo** : climatologie saisonnière déterministe par région + option `?live=true` (Open-Meteo si disponible).
+- **Historique** : enregistrer une analyse, lister, supprimer, exporter en CSV (`/api/analyses/export.csv`).
+- **Guide & partage** : mode d'emploi, QR code du lien public stable.
+
+Pas de `random.choice`, pas de valeurs météo aléatoires, pas de fallback JS qui recalcule à côté de l'API.
 
 ---
 
-## 💻 Démarrage sur cet ordinateur (installation faite)
+## Base de données (solution, vérifiée)
 
-- Backend Python : environnement `backend/venv` avec **Python 3.13** et toutes les dépendances de `backend/requirements.txt`.
-- Frontend : **Node.js/npm** installés et dépendances `npm install` faites dans `frontend/`.
-- Tunnel public : `cloudflared` installé (lien https + QR code sans compte).
+- Source de référence : `backend/data/agro_reference.json` (v3.0).
+- Base SQLite : `backend/data/senekela.db` générée et validée par `backend/scripts/build_database.py`.
+  - 10 régions, 5 sols, 12 cultures, 120 scores région/culture, 30 calendriers, 8 maladies, 10 profils météo, analyses historisées.
+- Exports : `backend/data/crop_data.csv`, `soil_data.csv`, `mali_geojson.json`.
 
-### Un seul commande pour tout lancer
+---
 
-```bash
-cd "/Users/mamadoukolykeita/Documents/MALIAGRI_AI-main"
-./partager.sh
-```
-
-**Lien permanent (n'expire pas) : https://maliagri-ai.onrender.com**
-
-C'est cette adresse qu'il faut envoyer à tes amis. Elle fonctionne même si ton Mac est éteint.
-Le QR code `QR_CODE_MALIAGRI.png` pointe vers ce lien permanent.
-
-Le script `./partager.sh` reste utile seulement pour tester en local :
-- Mac : `http://localhost:8000` (interface + API sur le même port),
-- téléphone du même Wi-Fi : `http://192.168.1.24:8000`,
-- documentation API : `http://localhost:8000/docs`.
-
-Tous les détails sont dans `LIEN_PARTAGE.txt` et `DEPLOY_CLOUD.md`.
-
-### Depuis VS Code
-
-Ouvre le dossier, puis **Terminal → Run Task…** :
-- `MaliAgri : TOUT lancer + lien public`
-- `MaliAgri : backend FastAPI`
-- `MaliAgri : frontend React`
-- `MaliAgri : tests`
-
-Interpréteur Python configuré : `backend/venv/bin/python`.
-
-### Tests automatisés
+## Entraînement du modèle de scan
 
 ```bash
 cd backend
-venv/bin/python -m unittest discover -s tests -v
+venv/bin/python scripts/train_leaf_model.py
 ```
 
-### Important pour la présentation
+- Features OpenCV : `backend/app/services/leaf_scanner.py`
+- Script : `backend/scripts/train_leaf_model.py`
+- Modèle : `backend/models_trained/leaf_disease_model.pkl` + `leaf_disease_model_report.json`
 
-Les fichiers `.pkl`/`.pth` dans `backend/models_trained/` ne sont **pas encore exploités** par le code : `app/services/ml_engine.py` et `app/services/disease_detector.py` utilisent des règles et une détection **simulée**. L'application est donc fonctionnelle pour une démo, mais les « IA » ne sont pas réellement entraînées sur ces modèles.
-
-Le token Ngrok écrit dans `start_ngrok.py` doit être remplacé par le tien (ou ignoré : `partager.sh` utilise Cloudflared, sans token).
-
-## ⚡ Démarrage Rapide
-
-### Option A : Lancement Tout-en-Un (Backend + Frontend + Ngrok + QR Code CLI) 🚀
-
-```bash
-# Lancer le script de démarrage interactif
-python3 start_ngrok.py
-```
-Le terminal affichera un **QR Code ASCII** et l'**URL Ngrok**. Scannez simplement le code avec un téléphone !
+Le modèle actuel est entraîné sur des **données synthétiques calibrées** par profil visuel de maladies (24 000 échantillons, 8 classes). Pour une précision terrain maximale, remplacer par un jeu de **vraies photos étiquetées** (dossier par classe) puis relancer l'entraînement.
 
 ---
 
-### Option B : Lancement Manuel Local
-
-#### 1. Démarrer le Backend Python FastAPI
+## Démarrage local
 
 ```bash
 cd backend
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+venv/bin/python -m uvicorn app.main:app --reload --port 8000
+# ouvrir http://localhost:8000
 ```
 
-#### 2. Démarrer le Frontend React Vite
-
+Développement frontend :
 ```bash
-cd frontend
-npm install
-npm run dev
+cd frontend && npm run dev
 ```
 
-Accédez à la plateforme sur `http://localhost:5173`.
+Tests :
+```bash
+cd backend && venv/bin/python -m unittest discover -s tests -v
+```
+
+---
+
+## Déploiement
+
+Le déploiement (Render) construit l'image Docker (`Dockerfile`) à partir de ce dépôt et sert l'API + le frontend sur le même port. Le service conserve le nom `maliagri-ai` et l'URL stable `https://maliagri-ai.onrender.com`.
+
+Détails : `DEPLOY_CLOUD.md`, `LIEN_PARTAGE.txt`.

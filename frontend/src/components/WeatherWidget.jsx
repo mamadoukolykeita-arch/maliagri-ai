@@ -1,174 +1,89 @@
-import React, { useState, useEffect } from 'react';
-import { CloudSun, Sun, CloudRain, Wind, Droplets, Thermometer, Calendar } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { CloudSun, Droplets, Wind, Thermometer, Calendar } from 'lucide-react';
 
-const REGIONS = ["Sikasso", "Ségou", "Koulikoro", "Kayes", "Mopti", "Tombouctou", "Gao", "Kidal", "Bamako", "Ménaka"];
+const REGIONS = ["Sikasso","Ségou","Koulikoro","Kayes","Mopti","Tombouctou","Gao","Kidal","Bamako","Ménaka"];
 
 export default function WeatherWidget() {
-  const [region, setRegion] = useState("Sikasso");
+  const [region, setRegion] = useState('Sikasso');
   const [weather, setWeather] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  useEffect(() => {
-    fetchWeather(region);
-  }, [region]);
-
-  const fetchWeather = async (reg) => {
+  const load = async (r) => {
+    setLoading(true); setError('');
     try {
-      const res = await fetch(`/api/weather/${reg}`);
-      if (res.ok) {
-        const data = await res.json();
-        setWeather(data);
-      } else {
-        generateLocalWeather(reg);
-      }
-    } catch {
-      generateLocalWeather(reg);
-    }
+      const res = await fetch(`/api/weather/${encodeURIComponent(r)}`);
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.detail || 'Erreur météo');
+      setWeather(d);
+    } catch (e) { setError(e.message); }
+    finally { setLoading(false); }
   };
 
-  const generateLocalWeather = (reg) => {
-    const isSouth = ["Sikasso", "Koulikoro", "Bamako"].includes(reg);
-    const temp = isSouth ? 29 : (reg === 'Ségou' ? 32 : 38);
-    const rain = isSouth ? 65 : 20;
+  useEffect(() => { load(region); }, [region]);
 
-    setWeather({
-      region: reg,
-      current: {
-        temperature_celsius: temp,
-        humidity_percentage: isSouth ? 75 : 35,
-        rain_probability_pct: rain,
-        wind_speed_kmh: 14.5,
-        condition: isSouth ? "Nuageux avec averses" : "Ensoleillé & Chaud",
-        soil_moisture_level: isSouth ? "Excellente" : "Faible",
-        planting_condition: isSouth ? "Très Favorable" : "Irrigation Requise",
-        uv_index: 9
-      },
-      forecast_7days: [
-        { day: "Aujourd'hui", temp_max: temp, temp_min: temp - 8, rain_prob: rain, condition: "Averses" },
-        { day: "Demain", temp_max: temp + 1, temp_min: temp - 7, rain_prob: rain - 10, condition: "Partiellement Nuageux" },
-        { day: "J+2", temp_max: temp, temp_min: temp - 8, rain_prob: rain + 5, condition: "Orage localisé" },
-        { day: "J+3", temp_max: temp - 1, temp_min: temp - 9, rain_prob: rain - 20, condition: "Éclaircies" },
-        { day: "J+4", temp_max: temp + 2, temp_min: temp - 7, rain_prob: 15, condition: "Ensoleillé" },
-        { day: "J+5", temp_max: temp + 1, temp_min: temp - 8, rain_prob: 20, condition: "Ensoleillé" },
-        { day: "J+6", temp_max: temp, temp_min: temp - 8, rain_prob: 30, condition: "Passages nuageux" }
-      ]
-    });
-  };
+  const c = weather?.current;
 
   return (
-    <div className="space-y-8">
-      {/* Header & Region Switcher */}
-      <div className="glass-panel rounded-3xl p-6 border border-emerald-800/40 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center space-x-3">
-          <div className="p-3 rounded-2xl bg-emerald-900/60 text-emerald-400">
-            <CloudSun className="w-6 h-6 animate-pulse" />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold text-white">Météo & Climat Agricole du Mali ☀️🌧️</h2>
-            <p className="text-xs text-slate-300">Surveillance agrométéorologique en direct et prévisions 7 jours par région</p>
-          </div>
+    <div className="space-y-6">
+      <div className="card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p className="text-emerald-400 text-xs font-semibold uppercase tracking-wide mb-1">SENEKELA IA · Météo</p>
+          <h2 className="text-2xl font-bold text-white">Climat et prévisions</h2>
+          <p className="text-sm text-slate-400 mt-1">Climatologie saisonnière par région (indicative), avec option de données en direct quand disponible.</p>
         </div>
-
-        <select
-          value={region}
-          onChange={(e) => setRegion(e.target.value)}
-          className="bg-[#0c1c14] border border-emerald-700/60 rounded-xl px-4 py-2 text-xs font-bold text-emerald-300 focus:outline-none"
-        >
-          {REGIONS.map((r) => (
-            <option key={r} value={r}>Région: {r}</option>
-          ))}
+        <select className="input md:w-56" value={region} onChange={e => setRegion(e.target.value)}>
+          {REGIONS.map(r => <option key={r} value={r}>{r}</option>)}
         </select>
       </div>
 
-      {weather && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Main Weather Card (5 cols) */}
-          <div className="lg:col-span-5 glass-panel rounded-3xl p-8 border border-emerald-800/40 relative overflow-hidden shadow-2xl space-y-6">
-            <div className="absolute top-0 right-0 -mt-8 -mr-8 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl"></div>
+      {error && <div className="text-sm text-red-300 bg-red-950/40 border border-red-900/50 rounded-lg p-3">{error}</div>}
 
+      {c && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 card p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-950 px-2.5 py-0.5 rounded-full border border-emerald-800">
-                  En Direct: {weather.region}
-                </span>
-                <h3 className="text-3xl font-black text-white mt-1">{weather.current.temperature_celsius}°C</h3>
-                <p className="text-xs text-slate-300">{weather.current.condition}</p>
+                <div className="text-sm text-slate-400">{weather.region}</div>
+                <div className="text-4xl font-bold text-white mt-1">{c.temperature_celsius}°C</div>
+                <div className="text-sm text-emerald-300 mt-1">{c.condition}</div>
               </div>
-
-              <div className="relative">
-                <Sun className="w-16 h-16 text-amber-400 animate-sun" />
-              </div>
+              <CloudSun className="w-14 h-14 text-amber-300" />
             </div>
-
-            {/* Metrics Grid */}
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="bg-[#0c1c14] p-3 rounded-2xl border border-emerald-900/60 flex items-center space-x-2.5">
-                <Droplets className="w-4 h-4 text-sky-400" />
-                <div>
-                  <div className="text-[10px] text-slate-400">Humidité de l'Air</div>
-                  <div className="text-sm font-bold text-white">{weather.current.humidity_percentage}%</div>
-                </div>
-              </div>
-
-              <div className="bg-[#0c1c14] p-3 rounded-2xl border border-emerald-900/60 flex items-center space-x-2.5">
-                <CloudRain className="w-4 h-4 text-emerald-400" />
-                <div>
-                  <div className="text-[10px] text-slate-400">Probabilité Pluie</div>
-                  <div className="text-sm font-bold text-emerald-400">{weather.current.rain_probability_pct}%</div>
-                </div>
-              </div>
-
-              <div className="bg-[#0c1c14] p-3 rounded-2xl border border-emerald-900/60 flex items-center space-x-2.5">
-                <Wind className="w-4 h-4 text-teal-400" />
-                <div>
-                  <div className="text-[10px] text-slate-400">Vitesse du Vent</div>
-                  <div className="text-sm font-bold text-white">{weather.current.wind_speed_kmh} km/h</div>
-                </div>
-              </div>
-
-              <div className="bg-[#0c1c14] p-3 rounded-2xl border border-emerald-900/60 flex items-center space-x-2.5">
-                <Thermometer className="w-4 h-4 text-amber-400" />
-                <div>
-                  <div className="text-[10px] text-slate-400">Humidité du Sol</div>
-                  <div className="text-sm font-bold text-amber-300">{weather.current.soil_moisture_level}</div>
-                </div>
-              </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-[#0b1a13] rounded-lg p-3"><div className="text-[11px] text-slate-400 flex items-center gap-1"><Droplets className="w-3 h-3"/>Humidité</div><div className="font-semibold mt-1">{c.humidity_percentage}%</div></div>
+              <div className="bg-[#0b1a13] rounded-lg p-3"><div className="text-[11px] text-slate-400 flex items-center gap-1"><CloudSun className="w-3 h-3"/>Pluie</div><div className="font-semibold mt-1">{c.rain_probability_pct}%</div></div>
+              <div className="bg-[#0b1a13] rounded-lg p-3"><div className="text-[11px] text-slate-400 flex items-center gap-1"><Wind className="w-3 h-3"/>Vent</div><div className="font-semibold mt-1">{c.wind_speed_kmh} km/h</div></div>
+              <div className="bg-[#0b1a13] rounded-lg p-3"><div className="text-[11px] text-slate-400 flex items-center gap-1"><Thermometer className="w-3 h-3"/>UV</div><div className="font-semibold mt-1">{c.uv_index}</div></div>
             </div>
-
-            {/* Planting Condition Badge */}
-            <div className="bg-emerald-950/80 p-3.5 rounded-2xl border border-emerald-700/60 flex items-center justify-between text-xs">
-              <span className="text-slate-300 font-medium">Condition de Semis:</span>
-              <span className="font-bold text-emerald-300 bg-emerald-900 px-3 py-1 rounded-xl">
-                {weather.current.planting_condition}
-              </span>
+            <div className="bg-[#0b1a13] rounded-lg p-3 text-sm">
+              <div className="text-[11px] text-slate-400 mb-1">Humidité du sol (repère)</div>
+              <div className="text-slate-200">{c.soil_moisture_level}</div>
             </div>
-
+            <div className="bg-[#0b1a13] rounded-lg p-3 text-sm">
+              <div className="text-[11px] text-slate-400 mb-1 flex items-center gap-1"><Calendar className="w-3 h-3"/>Fenêtre de semis (hivernage)</div>
+              <div className="text-slate-200">{c.planting_window}</div>
+            </div>
+            <p className="text-[11px] text-slate-500">Source : {weather.source}.{weather.live_unavailable ? ' (Direct indisponible, normale affichée.)' : ''}</p>
           </div>
 
-          {/* 7-day Forecast Cards (7 cols) */}
-          <div className="lg:col-span-7 glass-panel rounded-3xl p-6 border border-emerald-800/40 space-y-4">
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-1.5">
-              <Calendar className="w-4 h-4 text-emerald-400" />
-              <span>Prévisions Agrométéo sur 7 Jours ({weather.region})</span>
-            </h4>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              {weather.forecast_7days.map((day, idx) => (
-                <div
-                  key={idx}
-                  className="bg-[#0c1c14] p-3.5 rounded-2xl border border-emerald-900/60 hover:border-emerald-700 transition-all text-center space-y-2"
-                >
-                  <div className="text-xs font-bold text-slate-200">{day.day}</div>
-                  <CloudSun className="w-6 h-6 text-amber-400 mx-auto" />
-                  <div className="text-sm font-extrabold text-white">{day.temp_max}°C / {day.temp_min}°C</div>
-                  <div className="text-[10px] text-emerald-400 font-semibold">{day.rain_prob}% Pluie</div>
+          <div className="lg:col-span-7 card p-5">
+            <h3 className="font-semibold text-white mb-4">Prévisions 7 jours</h3>
+            <div className="space-y-2">
+              {(weather.forecast_7days || []).map((d, i) => (
+                <div key={i} className="flex items-center justify-between gap-3 bg-[#0b1a13] rounded-lg px-3 py-2.5 text-sm">
+                  <div className="w-28 text-slate-300">{d.label || d.day}</div>
+                  <div className="flex-1 text-slate-400">{d.condition}</div>
+                  <div className="w-20 text-right text-sky-300">{d.rain_prob}% pluie</div>
+                  <div className="w-24 text-right text-white font-medium">{d.temp_min}° / {d.temp_max}°</div>
                 </div>
               ))}
             </div>
+            <p className="text-[11px] text-slate-500 mt-4">{weather.advisory}</p>
           </div>
-
         </div>
       )}
+      {loading && !weather && <div className="card p-8 text-center text-slate-400">Chargement…</div>}
     </div>
   );
 }

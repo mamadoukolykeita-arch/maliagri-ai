@@ -7,7 +7,7 @@ import qrcode
 import io
 import base64
 
-logger = logging.getLogger("maliagri.ngrok")
+logger = logging.getLogger("senekela.ngrok")
 
 class NgrokService:
     def __init__(self):

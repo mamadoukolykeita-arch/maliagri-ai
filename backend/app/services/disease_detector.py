@@ -1,88 +1,160 @@
-import random
-import base64
-from PIL import Image
-import io
+"""Diagnostic phytosanitaire SENEKELA IA.
 
-DISEASE_DATABASE = {
-    "chenille_legionnaire": {
-        "name": "Chenille Légionnaire d'Automne (Spodoptera frugiperda)",
-        "crop": "Maïs / Sorgho",
-        "severity": "Élevé (85%)",
-        "symptoms": "Trouées régulières sur le feuillage, présence de sciure d'excréments au cœur du cornet de la plante, flétrissement des jeunes pousses.",
-        "organic_treatment": "Pulvériser une solution à base d'huile de Neem (50ml/L) ou utiliser du Bacillus thuringiensis (Bt). Ramassage manuel au lever du soleil.",
-        "chemical_treatment": "Emamectine benzoate 5% WDG ou Chlorantraniliprole 18.5% SC à appliquer le soir.",
-        "prevention": "Pratiquer la culture associée (Maïs + Niébé) et utiliser le piège à phéromones."
-    },
-    "mildiou_mais": {
-        "name": "Mildiou de la Feuille (Peronosclerospora sorghi)",
-        "crop": "Maïs / Mil",
-        "severity": "Moyen (60%)",
-        "symptoms": "Stries chlorotiques jaunâtres le long des nervures, duvet blanc farineux sous la face inférieure des feuilles.",
-        "organic_treatment": "Pulvériser une décoction d'ail et d'extrait d'ortie ou du bouillon bordelais à 1%.",
-        "chemical_treatment": "Fongicide à base de Métalaxyl + Mancozèbe.",
-        "prevention": "Traiter les semences avant le semis et éliminer les résidus de récolte infectés."
-    },
-    "rouille_coton": {
-        "name": "Rouille du Coton (Puccinia cacabata)",
-        "crop": "Coton",
-        "severity": "Élevé (75%)",
-        "symptoms": "Pustules orangées à brun rougeâtre sur les surfaces supérieures et inférieures des feuilles.",
-        "organic_treatment": "Application de purin de prêle des champs enrichi en soufre mouillable.",
-        "chemical_treatment": "Fongicides triazolés (Tébuconazole ou Ddfénoconazole).",
-        "prevention": "Maintenir un espacement adéquat entre les rangs pour assurer une ventilation optimale."
-    },
-    "virose_riz": {
-        "name": "Virose de la Panachure Jaune du Riz (RYMV)",
-        "crop": "Riz irrigué",
-        "severity": "Critique (90%)",
-        "symptoms": "Stries foliaires jaunes ou orangées, rabougrissement des touffes, stérilité partielle des panicules.",
-        "organic_treatment": "Extraits végétaux de Chenopodium ou d'Azadirachta indica pour limiter les insectes vecteurs.",
-        "chemical_treatment": "Pas de traitement curatif direct contre le virus. Traiter les altises et chrysomèles avec de la Deltaméthrine.",
-        "prevention": "Utiliser des variétés de riz résistantes (ex: FKR 62N, ARICA) et nettoyer les canaux d'irrigation."
-    },
-    "anthracnose_anacarde": {
-        "name": "Anthracnose de l'Anacardier (Colletotrichum gloeosporioides)",
-        "crop": "Anacarde / Mangue",
-        "severity": "Moyen (55%)",
-        "symptoms": "Taches noires rougeâtres nécrotiques sur jeunes feuilles, dessèchement des inflorescences.",
-        "organic_treatment": "Taille sanitaire des rameaux atteints et application de cuivre colloïdal.",
-        "chemical_treatment": "Pulvérisation d'Azoxystrobine ou d'Oxychlorure de cuivre avant la floraison.",
-        "prevention": "Brûler les parties mortes après la récolte."
-    },
-    "plante_saine": {
-        "name": "Culture Saine (Aucune maladie détectée)",
-        "crop": "Toutes cultures",
-        "severity": "Nul (0%)",
-        "symptoms": "Feuillage vert vigoureux, aucune tache nécrotique ni présence de ravageur observée.",
-        "organic_treatment": "Continuer un apport régulier en compost organique et surveiller l'humidité du sol.",
-        "chemical_treatment": "Aucun produit chimique requis.",
-        "prevention": "Maintenir la rotation des cultures."
-    }
-}
+- Symptômes : correspondance pondérée déterministe (référentiel).
+- Photo de feuille : analyse OpenCV (couleur/texture/lésions) + modèle ML entraîné.
+- Combiné : fusion des indices (photo + symptômes + culture) => résultat explicable.
+
+Aucune prédiction aléatoire. Résultat indicatif (pas un avis de laboratoire).
+"""
+from __future__ import annotations
+
+from app.services import data_store
+from app.services.leaf_scanner import leaf_scanner
+
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
+
 
 class DiseaseDetectorService:
-    def analyze_image(self, image_bytes: bytes = None, sample_id: str = None):
-        if sample_id and sample_id in DISEASE_DATABASE:
-            disease_key = sample_id
-        else:
-            # Simulated CV feature detection based on image input
-            disease_keys = list(DISEASE_DATABASE.keys())
-            disease_key = random.choice(disease_keys[:-1])  # default pick a condition
+    def __init__(self):
+        self._diseases = None
+        self._tags = None
 
-        result = DISEASE_DATABASE[disease_key]
+    def _load(self):
+        if self._diseases is None:
+            self._diseases = data_store.diseases()
+            self._tags = {t["id"]: t["label"] for t in data_store.reference()["symptom_tags"]}
+        return self._diseases, self._tags
+
+    def _symptom_scores(self, selected, crop, diseases):
+        scored = []
+        for disease in diseases:
+            weights = disease["symptom_weights"]
+            score = sum(weights[t] for t in selected if t in weights)
+            crop_bonus = 1.5 if (crop and (crop in disease["crops"] or "Toutes cultures" in disease["crops"])) else 0
+            if score <= 0 and not (crop and crop_bonus and selected):
+                # keep zero; but crop alone shouldn't decide
+                pass
+            max_possible = sum(weights.values()) + 1.5
+            total = score + (crop_bonus if score > 0 else 0)
+            ratio = total / max_possible if max_possible else 0
+            conf = round(min(96.0, 45.0 + 55.0 * ratio), 1) if score > 0 else 0.0
+            scored.append((disease, conf, score))
+        scored.sort(key=lambda x: x[1], reverse=True)
+        return scored
+
+    def analyze_image(self, image_bytes: bytes = None, sample_id: str = None,
+                      crop: str = None, symptoms: list[str] = None) -> dict:
+        diseases, tags = self._load()
+
+        if sample_id:
+            match = next((d for d in diseases if d["id"] == sample_id), None)
+            if match is None:
+                raise ValueError(f"Échantillon inconnu : {sample_id}")
+            return {
+                "status": "success",
+                "method": "Fiche de référence (cas pré-sélectionné)",
+                "image": None,
+                "scan": None,
+                "diagnosis": self._format_diagnosis(match, None, [], []),
+                "symptom_tags": tags,
+            }
+
+        selected = symptoms or []
+        if isinstance(selected, str):
+            selected = [s.strip() for s in selected.split(",") if s.strip()]
+        selected = [s for s in selected if s]
+        unknown = [s for s in selected if s not in tags]
+        if unknown:
+            raise ValueError(f"Symptôme inconnu : {', '.join(unknown)}")
+
+        scan = None
+        scan_probs = {}
+        if image_bytes:
+            scan = leaf_scanner.predict(image_bytes)
+            scan_probs = {k: v / 100.0 for k, v in scan["probabilities"].items()}
+
+        if not selected and not scan:
+            raise ValueError("Ajoutez une photo de feuille ou sélectionnez au moins un symptôme")
+
+        # scores symptômes
+        sym_scored = self._symptom_scores(selected, crop, diseases)
+        sym_map = {d["id"]: conf for d, conf, _ in sym_scored}
+        sym_has = any(conf > 0 for conf in sym_map.values())
+
+        combined = []
+        for disease in diseases:
+            did = disease["id"]
+            sym = (sym_map.get(did, 0.0) / 100.0)  # 0..1
+            img = scan_probs.get(did, 0.0)          # 0..1
+            crop_ok = bool(crop and (crop in disease["crops"] or "Toutes cultures" in disease["crops"]))
+
+            if scan and selected:
+                # fusion: image 55% + symptômes 35% + culture 10%
+                base = 0.55 * img + 0.35 * sym + (0.10 if crop_ok else 0.0)
+                conf = 35 + 60 * base
+                reason = "Analyse photo (OpenCV) + symptômes"
+            elif scan:
+                base = 0.85 * img + (0.10 if crop_ok else 0.0)
+                conf = 30 + 65 * base
+                reason = "Analyse photo de la feuille (OpenCV + modèle entraîné)"
+            else:
+                base = sym + (0.05 if crop_ok and sym > 0 else 0.0)
+                conf = 45 + 50 * min(base, 1.0)
+                reason = "Correspondance des symptômes"
+
+            # pénalité forte si culture donnée ne correspond pas du tout (sauf plante saine)
+            if crop and not crop_ok and disease["id"] != "plante_saine":
+                conf *= 0.75
+
+            combined.append((disease, round(min(97.0, max(0.0, conf)), 1), reason))
+
+        combined.sort(key=lambda x: x[1], reverse=True)
+        top, confidence, method = combined[0]
+
+        # si photo seule donne plante_saine mais très faible confiance visuelle, rester prudent
+        if scan and not selected and top["id"] == "plante_saine" and scan["features"]["lesion_ratio"] > 15:
+            # prendre la meilleure maladie non saine si proche
+            for d, c, m in combined:
+                if d["id"] != "plante_saine":
+                    top, confidence, method = d, round(max(c, 45.0), 1), "Analyse photo (lésions détectées)"
+                    break
+
+        differentials = [
+            {"id": d["id"], "name": d["name"], "score": conf}
+            for d, conf, _ in combined[1:3]
+        ]
+
         return {
             "status": "success",
-            "diagnosis": {
-                "id": disease_key,
-                "disease_name": result["name"],
-                "crop": result["crop"],
-                "severity": result["severity"],
-                "confidence_score": round(random.uniform(91.5, 98.8), 1),
-                "symptoms": result["symptoms"],
-                "organic_treatment": result["organic_treatment"],
-                "chemical_treatment": result["chemical_treatment"],
-                "prevention": result["prevention"]
-            }
+            "method": method,
+            "image": (scan["image"] if scan else None),
+            "scan": ({
+                "top": scan["top_id"],
+                "top_confidence": scan["top_confidence"],
+                "probabilities": scan["probabilities"],
+                "features": scan["features"],
+                "model": scan["model"],
+            } if scan else None),
+            "diagnosis": self._format_diagnosis(top, confidence, selected, differentials),
+            "symptom_tags": tags,
         }
+
+    def _format_diagnosis(self, disease: dict, confidence, selected: list, differentials: list) -> dict:
+        return {
+            "id": disease["id"],
+            "disease_name": disease["name"],
+            "scientific_name": disease["scientific_name"],
+            "crop": ", ".join(disease["crops"]),
+            "severity": disease["severity"],
+            "confidence_score": confidence,
+            "confidence_label": "Indice de confiance (indicatif)" if confidence is not None else "Cas de référence",
+            "symptoms": disease["symptoms"],
+            "selected_symptoms": [self._tags[s] for s in selected if s in self._tags],
+            "organic_treatment": disease["organic_treatment"],
+            "chemical_treatment": disease["chemical_treatment"],
+            "prevention": disease["prevention"],
+            "differentials": differentials,
+        }
+
 
 disease_detector = DiseaseDetectorService()

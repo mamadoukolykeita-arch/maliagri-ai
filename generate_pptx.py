@@ -1,4 +1,4 @@
-# generate_pptx.py - Script de génération de la présentation PowerPoint de MaliAgri AI
+# generate_pptx.py - Script de génération de la présentation PowerPoint de SENEKELA IA
 import os
 import sys
 
@@ -15,7 +15,7 @@ prs = Presentation()
 prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
 
-# Couleurs du thème MaliAgri AI
+# Couleurs du thème SENEKELA IA
 EMERALD_DARK = RGBColor(9, 21, 14)       # #09150E
 EMERALD_PRIMARY = RGBColor(16, 185, 129) # #10B981
 TEAL_ACCENT = RGBColor(20, 184, 166)     # #14B8A6
@@ -28,10 +28,10 @@ blank_slide_layout = prs.slide_layouts[6]
 
 slides_data = [
     {
-        "title": "MaliAgri AI 🌱",
+        "title": "SENEKELA IA 🌱",
         "subtitle": "Plateforme Décisionnelle et d'Intelligence Artificielle Agronomique du Mali",
         "bullets": [
-            "Auteur / Présentateur : Projet MaliAgri AI",
+            "Auteur / Présentateur : Projet SENEKELA IA",
             "Stack Technique : Python FastAPI (Backend) + React Vite 18 (Frontend)",
             "Intelligence Artificielle : Scikit-Learn (Machine Learning) & Vision Informatique",
             "Accessibilité : Partage Réseau Universel par Tunnel Ngrok & QR Code Interactif"
@@ -44,7 +44,7 @@ slides_data = [
             "Variabilité Climatique : Précipitations irrégulières entre Sikasso, Ségou, Mopti et le Nord.",
             "Optimisation des Intrants : Risques financiers liés au choix des semences et engrais en FCFA.",
             "Maladies et Ravageurs : Menaces récurrentes (Chenille légionnaire, Mildiou, Rouille).",
-            "Solution MaliAgri AI : Un outil centralisé, intuitif, accessible sur PC et Smartphone."
+            "Solution SENEKELA IA : Un outil centralisé, intuitif, accessible sur PC et Smartphone."
         ]
     },
     {
@@ -136,6 +136,6 @@ for slide_info in slides_data:
         cp.font.color.rgb = TEXT_WHITE
         cp.space_after = Pt(18)
 
-output_path = "/home/lex_luthor/Documents/A-projets puissants/MaliAgri_AI/MaliAgri_AI_Presentation.pptx"
+output_path = "/home/lex_luthor/Documents/A-projets puissants/SENEKELA_AI/SENEKELA_AI_Presentation.pptx"
 prs.save(output_path)
 print(f"Presentation PowerPoint generee avec succes : {output_path}")

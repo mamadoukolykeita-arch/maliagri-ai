@@ -1,5 +1,5 @@
 // Service worker PWA : installable sur téléphone sans casser l'API ou les mises à jour.
-const CACHE = 'maliagri-v2';
+const CACHE = 'senekela-v2';
 const SHELL = ['/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {

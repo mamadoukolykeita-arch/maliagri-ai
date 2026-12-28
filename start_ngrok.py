@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# start_ngrok.py - Lancement de MaliAgri AI (Backend + Frontend + Ngrok / Localtunnel + QR Code CLI)
+# start_ngrok.py - Lancement de SENEKELA IA (Backend + Frontend + Ngrok / Localtunnel + QR Code CLI)
 
 import os
 import sys
@@ -12,7 +12,7 @@ from pyngrok import ngrok, conf
 
 def print_banner():
     print("\033[92m" + "="*70)
-    print("      🌱 MALIAGRI AI v2.0 - Lancement & Partage QR Code 🌱")
+    print("      🌱 SENEKELA AI v2.0 - Lancement & Partage QR Code 🌱")
     print("="*70 + "\033[0m")
 
 def get_local_ip():
@@ -142,7 +142,7 @@ def main():
     print_qr_code(public_url)
     
     def signal_handler(sig, frame):
-        print("\n\033[91mFermeture des services MaliAgri AI...\033[0m")
+        print("\n\033[91mFermeture des services SENEKELA IA...\033[0m")
         b_proc.terminate()
         f_proc.terminate()
         if lt_proc:

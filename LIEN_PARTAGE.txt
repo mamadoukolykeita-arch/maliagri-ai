@@ -1,4 +1,4 @@
-MALIAGRI AI - LIEN PERMANENT (n'expire pas)
+SENEKELA AI - LIEN PERMANENT (n'expire pas)
 
 https://maliagri-ai.onrender.com
 
@@ -6,7 +6,7 @@ https://maliagri-ai.onrender.com
 Ils peuvent l'ouvrir sur PC, Mac ou téléphone, n'importe où, même si ton Mac est éteint.
 
 QR CODE A SCANNER :
-  /Users/mamadoukolykeita/Documents/MALIAGRI_AI-main/QR_CODE_MALIAGRI.png
+  /Users/mamadoukolykeita/Documents/SENEKELA_AI-main/QR_CODE_MALIAGRI.png
 Il pointe vers le lien permanent. Ouvre l'image sur le Mac ou envoie-la sur le téléphone.
 
 LIENS LOCAUX (uniquement quand le Mac est allumé) :

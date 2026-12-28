@@ -6,7 +6,7 @@ import uvicorn
 from dotenv import load_dotenv
 import os
 
-from app.api.routes import prediction, disease, weather, ngrok
+from app.api.routes import prediction, disease, weather, agro
 from app.api.middleware.cors import setup_cors
 
 load_dotenv()
@@ -15,34 +15,34 @@ STATIC_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file
 INDEX_HTML = os.path.join(STATIC_DIR, "index.html")
 
 app = FastAPI(
-    title="MaliAgri AI",
-    description="Plateforme IA Agronomique du Mali - Mode d'emploi & Partage Ngrok QR Code",
-    version="2.0.0"
+    title="SENEKELA IA",
+    description="Décision agronomique pour le Mali : référentiel vérifié, recommandations de cultures, climatologie et diagnostic phytosanitaire.",
+    version="3.0.0"
 )
 
 # Configuration CORS
 setup_cors(app)
 
 # Inclusion des routes
-app.include_router(prediction.router, prefix="/api/prediction", tags=["Prediction"])
-app.include_router(disease.router, prefix="/api/disease", tags=["Disease Detection"])
-app.include_router(weather.router, prefix="/api/weather", tags=["Weather"])
-app.include_router(ngrok.router, prefix="/api/ngrok", tags=["Ngrok & QR Code"])
+app.include_router(agro.router, prefix="/api", tags=["Référentiel & Historique"])
+app.include_router(prediction.router, prefix="/api/prediction", tags=["Recommandation"])
+app.include_router(disease.router, prefix="/api/disease", tags=["Diagnostic phytosanitaire"])
+app.include_router(weather.router, prefix="/api/weather", tags=["Climatologie"])
 
 @app.get("/")
 async def root():
     if os.path.isfile(INDEX_HTML):
         return FileResponse(INDEX_HTML)
     return {
-        "message": "Bienvenue sur MaliAgri AI API",
-        "version": "2.0.0",
+        "message": "Bienvenue sur SENEKELA IA",
+        "version": "3.0.0",
         "status": "online",
-        "ngrok_tunnel": "/api/ngrok/tunnel"
+        "reference": "/api/reference"
     }
 
 @app.get("/health")
 async def health_check():
-    return {"status": "healthy"}
+    return {"status": "healthy", "service": "SENEKELA IA", "version": "3.0.0"}
 
 
 @app.get("/{full_path:path}", include_in_schema=False)

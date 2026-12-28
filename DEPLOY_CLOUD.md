@@ -1,4 +1,4 @@
-# Hébergement permanent - MaliAgri AI ✅
+# Hébergement permanent - SENEKELA IA ✅
 
 **EN LIGNE :** https://maliagri-ai.onrender.com
 
@@ -17,7 +17,7 @@ L'icône verte `M` apparaît sur l'écran d'accueil.
 ## Mettre à jour
 
 ```bash
-cd "/Users/mamadoukolykeita/Documents/MALIAGRI_AI-main"
+cd "/Users/mamadoukolykeita/Documents/SENEKELA_AI-main"
 git add .
 git commit -m "Mise à jour"
 git push
