@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Camera, Upload, AlertTriangle, Leaf, CheckCircle2, Info, ScanLine } from 'lucide-react';
+import { ConfidencePill, SourceBlock, AgentReferral } from './SourceBadge';
+import { loadResults, saveResult } from '../lib/referenceCache';
 
 const SEVERITY = {
   'Nul': 'bg-emerald-950/60 border-emerald-800 text-emerald-300',
@@ -16,7 +18,7 @@ export default function DiseaseDetector() {
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState('');
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(() => loadResults().disease || null);
   const [error, setError] = useState('');
 
   useEffect(() => { (async () => { try { const r = await fetch('/api/reference'); if (r.ok) setRef(await r.json()); } catch {} })(); }, []);
@@ -40,7 +42,7 @@ export default function DiseaseDetector() {
       const r = await fetch('/api/disease/analyze', { method: 'POST', body: fd });
       const d = await r.json();
       if (!r.ok) throw new Error(d.detail || 'Diagnostic impossible');
-      setResult(d);
+      setResult(d); saveResult('disease', d);
     } catch (err) { setError(err.message); }
     finally { setLoading(false); }
   };
@@ -130,11 +132,18 @@ export default function DiseaseDetector() {
                   <h3 className="text-xl font-bold text-white flex items-center gap-2"><Leaf className="w-5 h-5 text-emerald-400" />{diag.disease_name}</h3>
                   <p className="text-sm text-slate-400 mt-1">{diag.scientific_name} · {diag.crop}</p>
                 </div>
-                <div className="text-right">
+                <div className="text-right space-y-2">
                   <div className={`chip ${SEVERITY[diag.severity] || SEVERITY['Moyen']}`}>Sévérité : {diag.severity}</div>
-                  {diag.confidence_score != null && <div className="text-xs text-slate-300 mt-2">Confiance : <span className="font-semibold text-white">{diag.confidence_score}%</span></div>}
+                  <div><ConfidencePill confidence={diag.confidence} /></div>
                 </div>
               </div>
+
+              {scan?.quality && <div className={`rounded-lg p-3 text-xs border ${scan.quality.level === 'Bon' ? 'bg-emerald-950/20 border-emerald-900/50 text-emerald-200' : 'bg-amber-950/20 border-amber-900/50 text-amber-200'}`}>
+                Qualité de la photo : <strong>{scan.quality.level}</strong>{scan.quality.issues?.length ? ` (${scan.quality.issues.join(', ')})` : ' — cadrage et netteté satisfaisants'}.
+              </div>}
+
+              <AgentReferral referral={diag.agent_referral} always />
+              <SourceBlock source={diag.source} compact />
 
               {probs.length > 0 && (
                 <div className="bg-[#0b1a13] rounded-lg p-4">

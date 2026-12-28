@@ -105,8 +105,87 @@ class TestSENEKELAAPI(unittest.TestCase):
     def test_07_routes_presentes(self):
         paths = set(app.openapi()["paths"])
         for p in ["/api/reference", "/api/prediction/predict", "/api/disease/analyze",
-                  "/api/disease/diagnose", "/api/weather/{region}", "/api/analyses"]:
+                  "/api/disease/diagnose", "/api/weather/{region}", "/api/analyses",
+                  "/api/markets", "/api/alerts", "/api/assistant/ask", "/api/assistant/documents",
+                  "/api/sms/status", "/api/sms/subscribe", "/api/sms/send"]:
             self.assertIn(p, paths)
+
+    def test_08_source_et_confiance(self):
+        p = self.client.post("/api/prediction/predict", json={
+            "region": "Sikasso", "soil": "Argilo-limoneux", "area_ha": 2,
+            "budget_fcfa": 500000, "season": "Hivernage (Saison des pluies)"}).json()
+        top = p["primary_recommendation"]
+        self.assertIn("source", top)
+        self.assertIn("reference", top["source"])
+        self.assertIn("confidence", top)
+        self.assertIn("level", top["confidence"])
+        self.assertIn("agent_referral_message", p["method"])
+
+        d = self.client.post("/api/disease/diagnose", json={"crop": "Maïs", "symptoms": ["trous_cornet"]}).json()["diagnosis"]
+        self.assertIn("source", d)
+        self.assertIn("confidence", d)
+        self.assertTrue(d["agent_referral"]["pesticide_warning"])
+
+        w = self.client.get("/api/weather/Sikasso").json()
+        self.assertIn("source_detail", w)
+        self.assertIn("confidence", w)
+
+    def test_09_marches_dates(self):
+        r = self.client.get("/api/markets?region=Sikasso")
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertGreaterEqual(d["count"], 4)
+        for p in d["prices"]:
+            self.assertIn("survey_date", p)
+            self.assertIn("market", p)
+            self.assertIn("source", p)
+            self.assertGreater(p["price_fcfa_kg"], 0)
+
+    def test_10_alertes_par_zone(self):
+        r = self.client.get("/api/alerts?region=Sikasso")
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertEqual(d["region"], "Sikasso")
+        self.assertGreater(d["count"], 0)
+        for a in d["alerts"]:
+            self.assertIn("source", a)
+            self.assertIn("confidence", a)
+            self.assertIn("agent_referral", a)
+        self.assertEqual(self.client.get("/api/alerts?region=Inconnue").status_code, 404)
+
+    def test_11_assistant_rag(self):
+        docs = self.client.get("/api/assistant/documents")
+        self.assertEqual(docs.status_code, 200)
+        self.assertGreaterEqual(len(docs.json()), 5)
+        r = self.client.post("/api/assistant/ask", json={
+            "question": "Quand semer le maïs à Sikasso et quels pesticides utiliser ?"})
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertEqual(d["status"], "success")
+        self.assertIn("Calendrier cultural de Sikasso", d["answer"])
+        self.assertGreaterEqual(len(d["sources"]), 2)
+        self.assertIn("confidence", d)
+        self.assertTrue(d["agent_referral"]["required"])
+        self.assertTrue(d["agent_referral"]["pesticide_warning"])
+        self.assertIn("agent agricole", d["agent_referral"]["message"])
+
+    def test_12_sms_consentement_et_honnêteté(self):
+        no_consent = self.client.post("/api/sms/subscribe", json={
+            "phone": "76123456", "region": "Sikasso", "consent": False})
+        self.assertEqual(no_consent.status_code, 400)
+        ok = self.client.post("/api/sms/subscribe", json={
+            "phone": "76123456", "region": "Sikasso", "consent": True})
+        self.assertEqual(ok.status_code, 201)
+        phone = ok.json()["phone"]
+        self.assertEqual(phone, "+22376123456")
+        send = self.client.post("/api/sms/send", json={"phone": phone, "region": "Sikasso"})
+        self.assertEqual(send.status_code, 200)
+        d = send.json()
+        self.assertIn("preview", d)
+        if not d["configured"]:
+            self.assertFalse(d["sent"])
+            self.assertIn("non configuré", d["reason"])
+        self.client.request("DELETE", "/api/sms/subscribe", json={"phone": phone, "region": "Sikasso", "consent": True})
 
 
 if __name__ == "__main__":

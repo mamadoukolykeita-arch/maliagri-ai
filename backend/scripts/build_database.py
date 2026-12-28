@@ -53,6 +53,19 @@ CREATE TABLE IF NOT EXISTS analyses (
     season TEXT NOT NULL, recommended_crop TEXT NOT NULL REFERENCES crops(name),
     compatibility_score INTEGER NOT NULL CHECK (0 <= compatibility_score <= 100),
     estimated_net_profit_fcfa INTEGER NOT NULL, payload TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS market_prices (
+    region TEXT NOT NULL REFERENCES regions(name) ON DELETE CASCADE,
+    crop TEXT NOT NULL REFERENCES crops(name) ON DELETE CASCADE,
+    market TEXT NOT NULL, price_fcfa_kg INTEGER NOT NULL CHECK (price_fcfa_kg > 0),
+    survey_date TEXT NOT NULL, source TEXT NOT NULL, confidence TEXT NOT NULL, note TEXT NOT NULL,
+    PRIMARY KEY (region, crop));
+CREATE TABLE IF NOT EXISTS documents (
+    id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, source TEXT NOT NULL,
+    date TEXT NOT NULL, url TEXT NOT NULL, text TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sms_subscribers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT NOT NULL UNIQUE, region TEXT NOT NULL REFERENCES regions(name),
+    alert_types TEXT NOT NULL, consent INTEGER NOT NULL CHECK (consent = 1),
+    created_at TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)));
 CREATE INDEX IF NOT EXISTS idx_analyses_created_at ON analyses(created_at DESC);
 """
 
@@ -87,6 +100,15 @@ def validate_reference(ref):
         assert set(d["symptom_weights"]) <= symptom_ids
         assert all(w > 0 for w in d["symptom_weights"].values())
         assert d["crops"] == ["Toutes cultures"] or set(d["crops"]) <= crops
+    prices = ref.get("market_prices", [])
+    assert len(prices) >= 30
+    for p in prices:
+        assert p["region"] in regions and p["crop"] in crops
+        assert p["price_fcfa_kg"] > 0 and p["survey_date"] and p["source"]
+    docs = ref.get("documents", [])
+    assert len(docs) >= 5
+    for d in docs:
+        assert d["id"] and d["title"] and d["source"] and d["date"] and d["text"]
 
 def _export_csv_files(ref):
     with (DATA_DIR / "crop_data.csv").open("w", newline="", encoding="utf-8") as f:
@@ -101,6 +123,10 @@ def _export_csv_files(ref):
             w.writerow({"sol":s["name"],"ph_moyen":s["ph"],"retention_eau":s["water_retention"],"drainage":s["drainage"],"matiere_organique":s["organic_matter"],"note":s["note"]})
     geo = {"type":"FeatureCollection","name":"centroides_regions_mali","features":[{"type":"Feature","properties":{"name":r["name"],"zone":r["zone"]},"geometry":{"type":"Point","coordinates":[r["lon"],r["lat"]]}} for r in ref["regions"]]}
     (DATA_DIR / "mali_geojson.json").write_text(json.dumps(geo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with (DATA_DIR / "market_prices.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["region","crop","market","price_fcfa_kg","survey_date","source","confidence","note"])
+        w.writeheader()
+        for p in ref["market_prices"]: w.writerow(p)
 
 def build_database(force=False):
     ref = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
@@ -122,6 +148,8 @@ def build_database(force=False):
         conn.executemany("INSERT INTO calendars VALUES (?,?,?)",[(region,season,window) for region,cal in ref["calendars"].items() for season,window in cal.items()])
         conn.executemany("INSERT INTO diseases VALUES (?,?,?,?,?,?,?,?,?,?)",[(d["id"],d["name"],d["scientific_name"],_dump(d["crops"]),d["severity"],_dump(d["symptom_weights"]),d["symptoms"],d["organic_treatment"],d["chemical_treatment"],d["prevention"]) for d in ref["diseases"]])
         conn.executemany("INSERT INTO weather_profiles VALUES (?,?,?,?,?,?,?,?)",[(region,p["temp_c"],p["humidity_pct"],p["rain_prob_pct"],p["condition"],p["soil_moisture"],p["wind_kmh"],p["uv_index"]) for region,p in ref["weather_profiles"].items()])
+        conn.executemany("INSERT INTO market_prices VALUES (?,?,?,?,?,?,?,?)",[(p["region"],p["crop"],p["market"],p["price_fcfa_kg"],p["survey_date"],p["source"],p["confidence"],p["note"]) for p in ref["market_prices"]])
+        conn.executemany("INSERT INTO documents VALUES (?,?,?,?,?,?,?)",[(d["id"],d["title"],d["category"],d["source"],d["date"],d["url"],d["text"]) for d in ref["documents"]])
         conn.commit()
     _export_csv_files(ref)
     return DB_PATH
@@ -129,5 +157,5 @@ def build_database(force=False):
 if __name__ == "__main__":
     path = build_database(force=True)
     with sqlite3.connect(path) as conn:
-        for t in ("regions","soils","crops","crop_region_suitability","diseases","calendars","weather_profiles"):
+        for t in ("regions","soils","crops","crop_region_suitability","diseases","calendars","weather_profiles","market_prices","documents"):
             print(t, conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0])

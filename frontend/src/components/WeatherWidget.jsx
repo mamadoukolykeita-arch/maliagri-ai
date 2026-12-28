@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { CloudSun, Droplets, Wind, Thermometer, Calendar } from 'lucide-react';
+import { CloudSun, Droplets, Wind, Thermometer, Calendar, RefreshCw } from 'lucide-react';
+import { ConfidencePill, SourceBlock, AgentReferral } from './SourceBadge';
+import { loadReference, saveReference } from '../lib/referenceCache';
 
 const REGIONS = ["Sikasso","Ségou","Koulikoro","Kayes","Mopti","Tombouctou","Gao","Kidal","Bamako","Ménaka"];
 
@@ -8,11 +10,12 @@ export default function WeatherWidget() {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [live, setLive] = useState(false);
 
-  const load = async (r) => {
+  const load = async (r, useLive = live) => {
     setLoading(true); setError('');
     try {
-      const res = await fetch(`/api/weather/${encodeURIComponent(r)}`);
+      const res = await fetch(`/api/weather/${encodeURIComponent(r)}?live=${useLive ? 'true' : 'false'}`);
       const d = await res.json();
       if (!res.ok) throw new Error(d.detail || 'Erreur météo');
       setWeather(d);
@@ -20,7 +23,8 @@ export default function WeatherWidget() {
     finally { setLoading(false); }
   };
 
-  useEffect(() => { load(region); }, [region]);
+  useEffect(() => { load(region, live); }, [region, live]);
+  useEffect(() => { fetch('/api/reference').then(r => r.ok ? r.json() : null).then(d => { if (d) saveReference(d); }).catch(() => {}); }, []);
 
   const c = weather?.current;
 
@@ -32,9 +36,14 @@ export default function WeatherWidget() {
           <h2 className="text-2xl font-bold text-white">Climat et prévisions</h2>
           <p className="text-sm text-slate-400 mt-1">Climatologie saisonnière par région (indicative), avec option de données en direct quand disponible.</p>
         </div>
-        <select className="input md:w-56" value={region} onChange={e => setRegion(e.target.value)}>
-          {REGIONS.map(r => <option key={r} value={r}>{r}</option>)}
-        </select>
+        <div className="flex gap-2 items-center">
+          <button onClick={() => setLive(v => !v)} className={`btn-secondary inline-flex items-center gap-1.5 ${live ? '!bg-emerald-900 !text-white' : ''}`} title="Tenter de récupérer les prévisions en direct Open-Meteo">
+            <RefreshCw className="w-3.5 h-3.5" />{live ? 'Direct activé' : 'Essayer le direct'}
+          </button>
+          <select className="input md:w-48" value={region} onChange={e => setRegion(e.target.value)}>
+            {REGIONS.map(r => <option key={r} value={r}>{r}</option>)}
+          </select>
+        </div>
       </div>
 
       {error && <div className="text-sm text-red-300 bg-red-950/40 border border-red-900/50 rounded-lg p-3">{error}</div>}
@@ -64,7 +73,9 @@ export default function WeatherWidget() {
               <div className="text-[11px] text-slate-400 mb-1 flex items-center gap-1"><Calendar className="w-3 h-3"/>Fenêtre de semis (hivernage)</div>
               <div className="text-slate-200">{c.planting_window}</div>
             </div>
-            <p className="text-[11px] text-slate-500">Source : {weather.source}.{weather.live_unavailable ? ' (Direct indisponible, normale affichée.)' : ''}</p>
+            <div className="flex flex-wrap gap-2"><ConfidencePill confidence={weather.confidence} />{weather.live_unavailable && <span className="chip bg-slate-900 border-slate-700 text-slate-400">Direct indisponible, normale affichée</span>}</div>
+            <SourceBlock source={weather.source_detail || { 'Source': weather.source }} compact />
+            <AgentReferral referral={weather.agent_referral} />
           </div>
 
           <div className="lg:col-span-7 card p-5">

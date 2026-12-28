@@ -1,12 +1,14 @@
 import React from 'react';
-import { Sprout, Map, Activity, CloudSun, BookOpen, History } from 'lucide-react';
+import { Sprout, CalendarDays, Activity, CloudSun, Store, Mic, BookOpen, Wifi, WifiOff } from 'lucide-react';
 
-export default function Navbar({ activeTab, setActiveTab }) {
+export default function Navbar({ activeTab, setActiveTab, online = true }) {
   const tabs = [
     { id: 'prediction', label: 'Recommandation', icon: Sprout },
-    { id: 'map', label: 'Régions', icon: Map },
+    { id: 'calendar', label: 'Calendrier & alertes', icon: CalendarDays },
     { id: 'disease', label: 'Diagnostic', icon: Activity },
     { id: 'weather', label: 'Météo', icon: CloudSun },
+    { id: 'markets', label: 'Marchés', icon: Store },
+    { id: 'assistant', label: 'Assistant vocal', icon: Mic },
     { id: 'doc', label: 'Guide', icon: BookOpen },
   ];
 
@@ -35,9 +37,9 @@ export default function Navbar({ activeTab, setActiveTab }) {
           })}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-2 text-xs text-emerald-300">
-          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Référentiel local vérifié</span>
+        <div className={`hidden sm:flex items-center gap-2 text-xs ${online ? 'text-emerald-300' : 'text-sky-300'}`}>
+          {online ? <Wifi className="w-3.5 h-3.5" /> : <WifiOff className="w-3.5 h-3.5" />}
+          <span>{online ? 'Référentiel vérifié' : 'Mode hors ligne'}</span>
         </div>
       </div>
     </header>

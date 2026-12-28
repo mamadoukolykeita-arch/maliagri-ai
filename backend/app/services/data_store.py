@@ -70,9 +70,39 @@ def diseases():
             d=dict(r); d["crops"]=_loads(d["crops"]); d["symptom_weights"]=_loads(d["symptom_weights"]); out.append(d)
         return out
 
+def market_prices(region=None, crop=None):
+    q = "SELECT * FROM market_prices WHERE 1=1"
+    args = []
+    if region: q += " AND region=?"; args.append(region)
+    if crop: q += " AND crop=?"; args.append(crop)
+    q += " ORDER BY region, crop"
+    with connection() as conn: return _rows(conn.execute(q, args))
+
+def documents():
+    with connection() as conn: return _rows(conn.execute("SELECT * FROM documents ORDER BY id"))
+
+def add_sms_subscriber(phone, region, alert_types):
+    created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with connection() as conn:
+        conn.execute("INSERT INTO sms_subscribers (phone,region,alert_types,consent,created_at,active) VALUES (?,?,?,1,?,1) ON CONFLICT(phone) DO UPDATE SET region=excluded.region, alert_types=excluded.alert_types, active=1", (phone, region, ",".join(alert_types), created_at))
+        conn.commit()
+
+def sms_subscribers(active_only=True):
+    with connection() as conn:
+        q = "SELECT id,phone,region,alert_types,created_at,active FROM sms_subscribers"
+        if active_only: q += " WHERE active=1"
+        q += " ORDER BY id DESC"
+        return _rows(conn.execute(q))
+
+def remove_sms_subscriber(phone):
+    with connection() as conn:
+        cur = conn.execute("UPDATE sms_subscribers SET active=0 WHERE phone=?", (phone,))
+        conn.commit()
+        return cur.rowcount > 0
+
 def reference():
     ref = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
-    return {"version":ref["version"],"updated":ref["updated"],"source_note":ref["source_note"],"seasons":ref["seasons"],"irrigation_seasons":ref["irrigation_seasons"],"symptom_tags":ref["symptom_tags"],"regions":regions(),"soils":soils(),"crops":crops(),"suitability":suitability(),"calendars":calendars(),"diseases":[{k:v for k,v in d.items() if k!="symptom_weights"} for d in diseases()]}
+    return {"version":ref["version"],"updated":ref["updated"],"source_note":ref["source_note"],"seasons":ref["seasons"],"irrigation_seasons":ref["irrigation_seasons"],"symptom_tags":ref["symptom_tags"],"regions":regions(),"soils":soils(),"crops":crops(),"suitability":suitability(),"calendars":calendars(),"diseases":[{k:v for k,v in d.items() if k!="symptom_weights"} for d in diseases()],"market_prices":market_prices(),"documents":documents()}
 
 def save_analysis(payload):
     created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")

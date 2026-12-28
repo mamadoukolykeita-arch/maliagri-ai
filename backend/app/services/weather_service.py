@@ -83,6 +83,20 @@ class WeatherService:
         return {
             "region": region,
             "source": "Climatologie saisonnière SENEKELA IA (normale)",
+            "source_detail": {
+                "name": "Normales saisonnières SENEKELA IA + calendrier cultural régional",
+                "updated": data_store.reference()["updated"],
+                "official_note": "Pour les avis de vigilance en temps réel : Direction Nationale de la Météorologie du Mali (DNM).",
+            },
+            "confidence": {
+                "level": "Moyenne",
+                "score": 62,
+                "basis": "Normale saisonnière régionale (reproductible), pas une mesure en direct",
+            },
+            "agent_referral": {
+                "required": False,
+                "message": "Pour une décision de semis ou d'irrigation engagée, confirmer avec un agent agricole local et le bulletin DNM.",
+            },
             "live_unavailable": live_requested,
             "current": {
                 "temperature_celsius": temp,
@@ -138,6 +152,20 @@ class WeatherService:
             return {
                 "region": region["name"],
                 "source": "Open-Meteo (données en direct)",
+                "source_detail": {
+                    "name": "Open-Meteo (API publique, prévisions en direct) + repères régionaux SENEKELA IA",
+                    "updated": date.today().isoformat(),
+                    "url": "https://open-meteo.com",
+                },
+                "confidence": {
+                    "level": "Élevée",
+                    "score": 88,
+                    "basis": "Prévisions météo en direct Open-Meteo pour les coordonnées de la région",
+                },
+                "agent_referral": {
+                    "required": False,
+                    "message": "Pour les avis de vigilance officiels et les décisions culturales importantes, consulter la DNM et un agent agricole local.",
+                },
                 "live_unavailable": False,
                 "current": {
                     "temperature_celsius": current["temperature_2m"],

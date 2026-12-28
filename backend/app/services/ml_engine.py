@@ -44,11 +44,30 @@ class RecommendationEngine:
             ranked.append({"crop":name,"category":crop["category"],"compatibility_score":score,"agronomic_base_score":base,"reasons":reasons,"warnings":warnings,"budget_covered":affordable,"budget_gap_fcfa":budget_gap,"irrigation_required":irrigation_required,"duration_days":crop["duration_days"],"nitrogen_requirement_kg_ha":crop["nitrogen_requirement_kg_ha"],"drought_tolerance":crop["drought_tolerance"],"yield_per_ha_tons":yha,"total_yield_tons":total,"estimated_revenue_fcfa":revenue,"estimated_cost_fcfa":cost,"estimated_net_profit_fcfa":net,"roi_percentage":roi,"market_price_per_kg_fcfa":crop["price_fcfa_kg"],"description":crop["description"]})
         ranked.sort(key=lambda x:(x["compatibility_score"]-(0 if x["budget_covered"] else 18), x["estimated_net_profit_fcfa"]), reverse=True)
         top=ranked[:5]
-        for i,it in enumerate(top): it["rank"]=i+1
+        prices = {(p["region"], p["crop"]): p for p in data_store.market_prices()}
+        for i,it in enumerate(top):
+            it["rank"]=i+1
+            score = it["compatibility_score"]
+            level = "Élevée" if score >= 80 and it["budget_covered"] else ("Moyenne" if score >= 60 else "Faible")
+            it["confidence"] = {
+                "level": level,
+                "score": min(95, max(35, score)),
+                "basis": f"Score d'adéquation {score}/100 (sol, pluviométrie, température, saison, budget) sur référentiel {db['meta']['version']}",
+                "agent_referral": score < 65 or not it["budget_covered"] or is_dry,
+                "agent_referral_message": "Confirmer le choix, les doses d'intrants et les conditions locales avec un agent agricole avant tout engagement." if (score < 65 or not it["budget_covered"] or is_dry) else None,
+            }
+            it["source"] = {
+                "reference": f"Référentiel agronomique SENEKELA IA v{db['meta']['version']} (table crop_region_suitability + crops + regions)",
+                "regional_basis": f"{region} : {reg['rainfall_min_mm']}–{reg['rainfall_max_mm']} mm/an, {reg['temp_c']} °C, zone {reg['zone']}",
+                "market_price": prices.get((region, it["crop"])),
+                "updated": db["meta"]["updated"],
+                "note": db["meta"]["source_note"],
+            }
         sowing=db["calendars"][region].get(season,"Selon les pluies utiles locales")
         caution = []
         if is_dry: caution.append("Saison sèche : privilégier les cultures irriguées.")
         if budget_fcfa < 100000: caution.append("Budget très limité : viser des cultures à faible coût d'intrants.")
-        return {"query":{"region":region,"soil":soil,"area_ha":area_ha,"budget_fcfa":int(budget_fcfa),"season":season},"primary_recommendation":top[0],"all_recommendations":top,"sowing_window":sowing,"cautions":caution,"regional_insight":f"{region} ({reg['zone']}) : pluviométrie indicative {reg['rainfall_min_mm']}–{reg['rainfall_max_mm']} mm, température moyenne {reg['temp_c']} °C. Fenêtre : {sowing}.","method":{"name":"Scoring agronomique déterministe (référentiel local)","reference_version":db["meta"]["version"],"updated":db["meta"]["updated"],"source_note":db["meta"]["source_note"]}}
+        caution.append("Avant tout pesticide ou engrais, demander l'avis d'un agent agricole local et respecter le délai avant récolte.")
+        return {"query":{"region":region,"soil":soil,"area_ha":area_ha,"budget_fcfa":int(budget_fcfa),"season":season},"primary_recommendation":top[0],"all_recommendations":top,"sowing_window":sowing,"cautions":caution,"regional_insight":f"{region} ({reg['zone']}) : pluviométrie indicative {reg['rainfall_min_mm']}–{reg['rainfall_max_mm']} mm, température moyenne {reg['temp_c']} °C. Fenêtre : {sowing}.","method":{"name":"Scoring agronomique déterministe (référentiel local)","reference_version":db["meta"]["version"],"updated":db["meta"]["updated"],"source_note":db["meta"]["source_note"],"agent_referral_message":"Tout conseil est indicatif : en cas de doute (sol, eau, intrants, pesticides), consulter un agent agricole local."}}
 
 engine = RecommendationEngine()

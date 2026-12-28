@@ -1,96 +1,1620 @@
 {
-  "version": "3.0",
+  "version": "3.1",
   "updated": "2026-12-28",
   "source_note": "Référentiel agronomique indicatif (normales climatiques du Mali, zones agro-écologiques, pratiques Office du Niger, fourchettes de rendements et prix du marché). Valeurs de planification : à confirmer avec les services agricoles locaux.",
-  "seasons": ["Hivernage (Saison des pluies)", "Saison sèche fraîche", "Saison sèche chaude"],
-  "irrigation_seasons": ["Saison sèche fraîche", "Saison sèche chaude"],
+  "seasons": [
+    "Hivernage (Saison des pluies)",
+    "Saison sèche fraîche",
+    "Saison sèche chaude"
+  ],
+  "irrigation_seasons": [
+    "Saison sèche fraîche",
+    "Saison sèche chaude"
+  ],
   "regions": [
-    {"name":"Sikasso","zone":"Soudano-Guinéenne","lat":11.19,"lon":-5.67,"rainfall_min_mm":1000,"rainfall_max_mm":1400,"temp_c":28,"season_start":"Avril – Mai","season_end":"Octobre – Novembre","growing_days":180,"dominant_soils":["Argilo-limoneux","Ferrugineux"],"main_crops":["Coton","Maïs","Anacarde","Mangue","Igname"]},
-    {"name":"Ségou","zone":"Sahelo-Soudanienne","lat":13.43,"lon":-6.27,"rainfall_min_mm":500,"rainfall_max_mm":800,"temp_c":31,"season_start":"Juin","season_end":"Octobre","growing_days":130,"dominant_soils":["Limoneux","Argilo-limoneux"],"main_crops":["Riz","Oignon","Sorgho","Maïs","Niébé"]},
-    {"name":"Koulikoro","zone":"Soudanienne","lat":12.86,"lon":-7.55,"rainfall_min_mm":700,"rainfall_max_mm":1000,"temp_c":30,"season_start":"Mai – Juin","season_end":"Octobre","growing_days":150,"dominant_soils":["Ferrugineux","Argilo-limoneux"],"main_crops":["Maïs","Arachide","Coton","Niébé","Sorgho"]},
-    {"name":"Kayes","zone":"Sahelo-Soudanienne","lat":14.45,"lon":-11.44,"rainfall_min_mm":600,"rainfall_max_mm":900,"temp_c":34,"season_start":"Juin","season_end":"Octobre","growing_days":120,"dominant_soils":["Sablonneux","Argileux"],"main_crops":["Arachide","Sorgho","Maïs","Milet","Niébé"]},
-    {"name":"Mopti","zone":"Sahelienne","lat":14.50,"lon":-4.20,"rainfall_min_mm":400,"rainfall_max_mm":600,"temp_c":33,"season_start":"Juin – Juillet","season_end":"Octobre","growing_days":110,"dominant_soils":["Limoneux","Argilo-limoneux"],"main_crops":["Riz","Milet","Sorgho","Oignon","Niébé"]},
-    {"name":"Tombouctou","zone":"Saharo-Sahelienne","lat":16.77,"lon":-3.01,"rainfall_min_mm":150,"rainfall_max_mm":300,"temp_c":37,"season_start":"Juillet","season_end":"Septembre","growing_days":75,"dominant_soils":["Sablonneux","Limoneux"],"main_crops":["Milet","Niébé","Riz","Oignon"]},
-    {"name":"Gao","zone":"Saharo-Sahelienne","lat":16.27,"lon":-0.05,"rainfall_min_mm":100,"rainfall_max_mm":250,"temp_c":38,"season_start":"Juillet","season_end":"Septembre","growing_days":70,"dominant_soils":["Sablonneux"],"main_crops":["Milet","Niébé","Riz","Sorgho"]},
-    {"name":"Kidal","zone":"Saharienne","lat":18.44,"lon":1.41,"rainfall_min_mm":40,"rainfall_max_mm":120,"temp_c":39,"season_start":"Juillet (oasis)","season_end":"Septembre","growing_days":60,"dominant_soils":["Sablonneux","Ferrugineux"],"main_crops":["Milet","Oignon","Niébé"]},
-    {"name":"Bamako","zone":"Soudanienne","lat":12.64,"lon":-8.00,"rainfall_min_mm":800,"rainfall_max_mm":1100,"temp_c":30,"season_start":"Mai – Juin","season_end":"Octobre","growing_days":150,"dominant_soils":["Ferrugineux","Argilo-limoneux"],"main_crops":["Oignon","Tomate","Maïs","Mangue","Riz"]},
-    {"name":"Ménaka","zone":"Saharienne","lat":15.92,"lon":2.40,"rainfall_min_mm":100,"rainfall_max_mm":200,"temp_c":37,"season_start":"Juillet","season_end":"Septembre","growing_days":70,"dominant_soils":["Sablonneux"],"main_crops":["Milet","Niébé","Sorgho","Oignon"]}
+    {
+      "name": "Sikasso",
+      "zone": "Soudano-Guinéenne",
+      "lat": 11.19,
+      "lon": -5.67,
+      "rainfall_min_mm": 1000,
+      "rainfall_max_mm": 1400,
+      "temp_c": 28,
+      "season_start": "Avril – Mai",
+      "season_end": "Octobre – Novembre",
+      "growing_days": 180,
+      "dominant_soils": [
+        "Argilo-limoneux",
+        "Ferrugineux"
+      ],
+      "main_crops": [
+        "Coton",
+        "Maïs",
+        "Anacarde",
+        "Mangue",
+        "Igname"
+      ]
+    },
+    {
+      "name": "Ségou",
+      "zone": "Sahelo-Soudanienne",
+      "lat": 13.43,
+      "lon": -6.27,
+      "rainfall_min_mm": 500,
+      "rainfall_max_mm": 800,
+      "temp_c": 31,
+      "season_start": "Juin",
+      "season_end": "Octobre",
+      "growing_days": 130,
+      "dominant_soils": [
+        "Limoneux",
+        "Argilo-limoneux"
+      ],
+      "main_crops": [
+        "Riz",
+        "Oignon",
+        "Sorgho",
+        "Maïs",
+        "Niébé"
+      ]
+    },
+    {
+      "name": "Koulikoro",
+      "zone": "Soudanienne",
+      "lat": 12.86,
+      "lon": -7.55,
+      "rainfall_min_mm": 700,
+      "rainfall_max_mm": 1000,
+      "temp_c": 30,
+      "season_start": "Mai – Juin",
+      "season_end": "Octobre",
+      "growing_days": 150,
+      "dominant_soils": [
+        "Ferrugineux",
+        "Argilo-limoneux"
+      ],
+      "main_crops": [
+        "Maïs",
+        "Arachide",
+        "Coton",
+        "Niébé",
+        "Sorgho"
+      ]
+    },
+    {
+      "name": "Kayes",
+      "zone": "Sahelo-Soudanienne",
+      "lat": 14.45,
+      "lon": -11.44,
+      "rainfall_min_mm": 600,
+      "rainfall_max_mm": 900,
+      "temp_c": 34,
+      "season_start": "Juin",
+      "season_end": "Octobre",
+      "growing_days": 120,
+      "dominant_soils": [
+        "Sablonneux",
+        "Argileux"
+      ],
+      "main_crops": [
+        "Arachide",
+        "Sorgho",
+        "Maïs",
+        "Milet",
+        "Niébé"
+      ]
+    },
+    {
+      "name": "Mopti",
+      "zone": "Sahelienne",
+      "lat": 14.5,
+      "lon": -4.2,
+      "rainfall_min_mm": 400,
+      "rainfall_max_mm": 600,
+      "temp_c": 33,
+      "season_start": "Juin – Juillet",
+      "season_end": "Octobre",
+      "growing_days": 110,
+      "dominant_soils": [
+        "Limoneux",
+        "Argilo-limoneux"
+      ],
+      "main_crops": [
+        "Riz",
+        "Milet",
+        "Sorgho",
+        "Oignon",
+        "Niébé"
+      ]
+    },
+    {
+      "name": "Tombouctou",
+      "zone": "Saharo-Sahelienne",
+      "lat": 16.77,
+      "lon": -3.01,
+      "rainfall_min_mm": 150,
+      "rainfall_max_mm": 300,
+      "temp_c": 37,
+      "season_start": "Juillet",
+      "season_end": "Septembre",
+      "growing_days": 75,
+      "dominant_soils": [
+        "Sablonneux",
+        "Limoneux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Niébé",
+        "Riz",
+        "Oignon"
+      ]
+    },
+    {
+      "name": "Gao",
+      "zone": "Saharo-Sahelienne",
+      "lat": 16.27,
+      "lon": -0.05,
+      "rainfall_min_mm": 100,
+      "rainfall_max_mm": 250,
+      "temp_c": 38,
+      "season_start": "Juillet",
+      "season_end": "Septembre",
+      "growing_days": 70,
+      "dominant_soils": [
+        "Sablonneux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Niébé",
+        "Riz",
+        "Sorgho"
+      ]
+    },
+    {
+      "name": "Kidal",
+      "zone": "Saharienne",
+      "lat": 18.44,
+      "lon": 1.41,
+      "rainfall_min_mm": 40,
+      "rainfall_max_mm": 120,
+      "temp_c": 39,
+      "season_start": "Juillet (oasis)",
+      "season_end": "Septembre",
+      "growing_days": 60,
+      "dominant_soils": [
+        "Sablonneux",
+        "Ferrugineux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Oignon",
+        "Niébé"
+      ]
+    },
+    {
+      "name": "Bamako",
+      "zone": "Soudanienne",
+      "lat": 12.64,
+      "lon": -8.0,
+      "rainfall_min_mm": 800,
+      "rainfall_max_mm": 1100,
+      "temp_c": 30,
+      "season_start": "Mai – Juin",
+      "season_end": "Octobre",
+      "growing_days": 150,
+      "dominant_soils": [
+        "Ferrugineux",
+        "Argilo-limoneux"
+      ],
+      "main_crops": [
+        "Oignon",
+        "Tomate",
+        "Maïs",
+        "Mangue",
+        "Riz"
+      ]
+    },
+    {
+      "name": "Ménaka",
+      "zone": "Saharienne",
+      "lat": 15.92,
+      "lon": 2.4,
+      "rainfall_min_mm": 100,
+      "rainfall_max_mm": 200,
+      "temp_c": 37,
+      "season_start": "Juillet",
+      "season_end": "Septembre",
+      "growing_days": 70,
+      "dominant_soils": [
+        "Sablonneux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Niébé",
+        "Sorgho",
+        "Oignon"
+      ]
+    }
   ],
   "soils": [
-    {"name":"Argilo-limoneux","ph":6.8,"water_retention":"Bonne","drainage":"Moyen","organic_matter":"Moyenne","note":"Sol équilibré, favorable à la plupart des cultures vivrières et de rente."},
-    {"name":"Argileux","ph":6.5,"water_retention":"Très bonne","drainage":"Lent","organic_matter":"Bonne","note":"Rétient bien l'eau ; drainage soigné nécessaire pour le riz et le maïs."},
-    {"name":"Limoneux","ph":6.9,"water_retention":"Bonne","drainage":"Bon","organic_matter":"Moyenne","note":"Sol léger et fertile des plaines alluviales et de l'Office du Niger."},
-    {"name":"Sablonneux","ph":6.0,"water_retention":"Faible","drainage":"Très rapide","organic_matter":"Faible","note":"Retient peu l'eau ; privilégier mil, niébé, arachide et apport organique."},
-    {"name":"Ferrugineux","ph":5.8,"water_retention":"Moyenne","drainage":"Bon","organic_matter":"Faible à moyenne","note":"Sol acide du sud ; amendement calcaire et compost recommandés."}
+    {
+      "name": "Argilo-limoneux",
+      "ph": 6.8,
+      "water_retention": "Bonne",
+      "drainage": "Moyen",
+      "organic_matter": "Moyenne",
+      "note": "Sol équilibré, favorable à la plupart des cultures vivrières et de rente."
+    },
+    {
+      "name": "Argileux",
+      "ph": 6.5,
+      "water_retention": "Très bonne",
+      "drainage": "Lent",
+      "organic_matter": "Bonne",
+      "note": "Rétient bien l'eau ; drainage soigné nécessaire pour le riz et le maïs."
+    },
+    {
+      "name": "Limoneux",
+      "ph": 6.9,
+      "water_retention": "Bonne",
+      "drainage": "Bon",
+      "organic_matter": "Moyenne",
+      "note": "Sol léger et fertile des plaines alluviales et de l'Office du Niger."
+    },
+    {
+      "name": "Sablonneux",
+      "ph": 6.0,
+      "water_retention": "Faible",
+      "drainage": "Très rapide",
+      "organic_matter": "Faible",
+      "note": "Retient peu l'eau ; privilégier mil, niébé, arachide et apport organique."
+    },
+    {
+      "name": "Ferrugineux",
+      "ph": 5.8,
+      "water_retention": "Moyenne",
+      "drainage": "Bon",
+      "organic_matter": "Faible à moyenne",
+      "note": "Sol acide du sud ; amendement calcaire et compost recommandés."
+    }
   ],
   "crops": [
-    {"name":"Maïs","category":"Céréale","duration_days":110,"base_yield_t_ha":3.5,"yield_min_t_ha":2.0,"yield_max_t_ha":5.0,"cost_fcfa_ha":180000,"price_fcfa_kg":220,"optimal_rain_min_mm":700,"optimal_rain_max_mm":1200,"optimal_temp_min_c":23,"optimal_temp_max_c":32,"preferred_soils":["Argilo-limoneux","Limoneux","Argileux"],"seasons":["Hivernage (Saison des pluies)","Saison sèche fraîche"],"irrigation_needed_dry":true,"drought_tolerance":"Moyen","nitrogen_requirement_kg_ha":120,"description":"Céréale à rendement élevé en zone pluvieuse ; sensible à la sécheresse à la floraison."},
-    {"name":"Riz","category":"Céréale","duration_days":130,"base_yield_t_ha":4.5,"yield_min_t_ha":2.5,"yield_max_t_ha":6.0,"cost_fcfa_ha":300000,"price_fcfa_kg":350,"optimal_rain_min_mm":600,"optimal_rain_max_mm":1300,"optimal_temp_min_c":24,"optimal_temp_max_c":34,"preferred_soils":["Argileux","Limoneux","Argilo-limoneux"],"seasons":["Hivernage (Saison des pluies)","Saison sèche fraîche","Saison sèche chaude"],"irrigation_needed_dry":true,"drought_tolerance":"Faible","nitrogen_requirement_kg_ha":100,"description":"Culture irriguée ou de décrue ; très forte valeur commerciale (Office du Niger)."},
-    {"name":"Sorgho","category":"Céréale","duration_days":105,"base_yield_t_ha":2.2,"yield_min_t_ha":1.0,"yield_max_t_ha":3.5,"cost_fcfa_ha":90000,"price_fcfa_kg":200,"optimal_rain_min_mm":400,"optimal_rain_max_mm":800,"optimal_temp_min_c":25,"optimal_temp_max_c":36,"preferred_soils":["Argilo-limoneux","Limoneux","Sablonneux"],"seasons":["Hivernage (Saison des pluies)"],"irrigation_needed_dry":false,"drought_tolerance":"Bon","nitrogen_requirement_kg_ha":60,"description":"Céréale rustique et résistante à la sécheresse, adaptée au centre et au nord."},
-    {"name":"Milet","category":"Céréale","duration_days":95,"base_yield_t_ha":1.6,"yield_min_t_ha":0.8,"yield_max_t_ha":2.5,"cost_fcfa_ha":75000,"price_fcfa_kg":210,"optimal_rain_min_mm":200,"optimal_rain_max_mm":600,"optimal_temp_min_c":26,"optimal_temp_max_c":39,"preferred_soils":["Sablonneux","Argilo-limoneux"],"seasons":["Hivernage (Saison des pluies)"],"irrigation_needed_dry":false,"drought_tolerance":"Très bon","nitrogen_requirement_kg_ha":40,"description":"Culture de subsistance la plus résiliente des zones arides et sahéliennes."},
-    {"name":"Coton","category":"Culture de rente","duration_days":160,"base_yield_t_ha":2.1,"yield_min_t_ha":1.2,"yield_max_t_ha":3.2,"cost_fcfa_ha":220000,"price_fcfa_kg":300,"optimal_rain_min_mm":700,"optimal_rain_max_mm":1200,"optimal_temp_min_c":24,"optimal_temp_max_c":33,"preferred_soils":["Argilo-limoneux","Ferrugineux","Argileux"],"seasons":["Hivernage (Saison des pluies)"],"irrigation_needed_dry":false,"drought_tolerance":"Moyen","nitrogen_requirement_kg_ha":90,"description":"Culture de rente majeure du sud du Mali, avec filière d'achat organisée."},
-    {"name":"Niébé","category":"Légumineuse","duration_days":75,"base_yield_t_ha":1.3,"yield_min_t_ha":0.7,"yield_max_t_ha":2.0,"cost_fcfa_ha":85000,"price_fcfa_kg":450,"optimal_rain_min_mm":300,"optimal_rain_max_mm":800,"optimal_temp_min_c":25,"optimal_temp_max_c":36,"preferred_soils":["Sablonneux","Argilo-limoneux","Limoneux"],"seasons":["Hivernage (Saison des pluies)"],"irrigation_needed_dry":false,"drought_tolerance":"Bon","nitrogen_requirement_kg_ha":15,"description":"Légumineuse fixatrice d'azote, excellente en rotation ou association."},
-    {"name":"Arachide","category":"Oléagineux","duration_days":110,"base_yield_t_ha":1.8,"yield_min_t_ha":1.0,"yield_max_t_ha":2.6,"cost_fcfa_ha":140000,"price_fcfa_kg":400,"optimal_rain_min_mm":450,"optimal_rain_max_mm":900,"optimal_temp_min_c":25,"optimal_temp_max_c":35,"preferred_soils":["Sablonneux","Argilo-limoneux"],"seasons":["Hivernage (Saison des pluies)"],"irrigation_needed_dry":false,"drought_tolerance":"Moyen","nitrogen_requirement_kg_ha":20,"description":"Oléagineux phare de Kayes et Koulikoro ; exige un sol bien drainé."},
-    {"name":"Anacarde","category":"Culture pérenne","duration_days":365,"base_yield_t_ha":2.2,"yield_min_t_ha":1.0,"yield_max_t_ha":3.5,"cost_fcfa_ha":160000,"price_fcfa_kg":650,"optimal_rain_min_mm":800,"optimal_rain_max_mm":1400,"optimal_temp_min_c":24,"optimal_temp_max_c":34,"preferred_soils":["Ferrugineux","Argilo-limoneux","Sablonneux"],"seasons":["Hivernage (Saison des pluies)"],"irrigation_needed_dry":false,"drought_tolerance":"Bon","nitrogen_requirement_kg_ha":40,"description":"Arbre à forte valeur exportatrice (Sikasso) ; rendement plein après 3 à 4 ans."},
-    {"name":"Oignon","category":"Maraîchage","duration_days":120,"base_yield_t_ha":16.0,"yield_min_t_ha":10.0,"yield_max_t_ha":25.0,"cost_fcfa_ha":450000,"price_fcfa_kg":300,"optimal_rain_min_mm":100,"optimal_rain_max_mm":600,"optimal_temp_min_c":18,"optimal_temp_max_c":30,"preferred_soils":["Limoneux","Argilo-limoneux"],"seasons":["Saison sèche fraîche","Hivernage (Saison des pluies)"],"irrigation_needed_dry":true,"drought_tolerance":"Faible","nitrogen_requirement_kg_ha":100,"description":"Culture maraîchère irriguée très rentable en saison sèche fraîche."},
-    {"name":"Tomate","category":"Maraîchage","duration_days":85,"base_yield_t_ha":20.0,"yield_min_t_ha":12.0,"yield_max_t_ha":30.0,"cost_fcfa_ha":500000,"price_fcfa_kg":350,"optimal_rain_min_mm":100,"optimal_rain_max_mm":500,"optimal_temp_min_c":20,"optimal_temp_max_c":32,"preferred_soils":["Limoneux","Argilo-limoneux"],"seasons":["Saison sèche fraîche","Saison sèche chaude"],"irrigation_needed_dry":true,"drought_tolerance":"Faible","nitrogen_requirement_kg_ha":110,"description":"Maraîchage irrigué à cycle court, fort besoin en eau et suivi phytosanitaire."},
-    {"name":"Mangue","category":"Arboriculture","duration_days":365,"base_yield_t_ha":12.0,"yield_min_t_ha":6.0,"yield_max_t_ha":18.0,"cost_fcfa_ha":350000,"price_fcfa_kg":350,"optimal_rain_min_mm":700,"optimal_rain_max_mm":1300,"optimal_temp_min_c":24,"optimal_temp_max_c":36,"preferred_soils":["Ferrugineux","Argilo-limoneux"],"seasons":["Hivernage (Saison des pluies)"],"irrigation_needed_dry":false,"drought_tolerance":"Bon","nitrogen_requirement_kg_ha":50,"description":"Verger pérenne du sud et de la capitale ; production pleine après 4 à 5 ans."},
-    {"name":"Igname","category":"Tuberculaire","duration_days":200,"base_yield_t_ha":12.0,"yield_min_t_ha":7.0,"yield_max_t_ha":18.0,"cost_fcfa_ha":320000,"price_fcfa_kg":250,"optimal_rain_min_mm":900,"optimal_rain_max_mm":1400,"optimal_temp_min_c":24,"optimal_temp_max_c":32,"preferred_soils":["Argilo-limoneux","Ferrugineux","Limoneux"],"seasons":["Hivernage (Saison des pluies)"],"irrigation_needed_dry":false,"drought_tolerance":"Faible","nitrogen_requirement_kg_ha":80,"description":"Culture exigeante en eau, typique de la zone humide de Sikasso."}
+    {
+      "name": "Maïs",
+      "category": "Céréale",
+      "duration_days": 110,
+      "base_yield_t_ha": 3.5,
+      "yield_min_t_ha": 2.0,
+      "yield_max_t_ha": 5.0,
+      "cost_fcfa_ha": 180000,
+      "price_fcfa_kg": 220,
+      "optimal_rain_min_mm": 700,
+      "optimal_rain_max_mm": 1200,
+      "optimal_temp_min_c": 23,
+      "optimal_temp_max_c": 32,
+      "preferred_soils": [
+        "Argilo-limoneux",
+        "Limoneux",
+        "Argileux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)",
+        "Saison sèche fraîche"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Moyen",
+      "nitrogen_requirement_kg_ha": 120,
+      "description": "Céréale à rendement élevé en zone pluvieuse ; sensible à la sécheresse à la floraison."
+    },
+    {
+      "name": "Riz",
+      "category": "Céréale",
+      "duration_days": 130,
+      "base_yield_t_ha": 4.5,
+      "yield_min_t_ha": 2.5,
+      "yield_max_t_ha": 6.0,
+      "cost_fcfa_ha": 300000,
+      "price_fcfa_kg": 350,
+      "optimal_rain_min_mm": 600,
+      "optimal_rain_max_mm": 1300,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 34,
+      "preferred_soils": [
+        "Argileux",
+        "Limoneux",
+        "Argilo-limoneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)",
+        "Saison sèche fraîche",
+        "Saison sèche chaude"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Faible",
+      "nitrogen_requirement_kg_ha": 100,
+      "description": "Culture irriguée ou de décrue ; très forte valeur commerciale (Office du Niger)."
+    },
+    {
+      "name": "Sorgho",
+      "category": "Céréale",
+      "duration_days": 105,
+      "base_yield_t_ha": 2.2,
+      "yield_min_t_ha": 1.0,
+      "yield_max_t_ha": 3.5,
+      "cost_fcfa_ha": 90000,
+      "price_fcfa_kg": 200,
+      "optimal_rain_min_mm": 400,
+      "optimal_rain_max_mm": 800,
+      "optimal_temp_min_c": 25,
+      "optimal_temp_max_c": 36,
+      "preferred_soils": [
+        "Argilo-limoneux",
+        "Limoneux",
+        "Sablonneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Bon",
+      "nitrogen_requirement_kg_ha": 60,
+      "description": "Céréale rustique et résistante à la sécheresse, adaptée au centre et au nord."
+    },
+    {
+      "name": "Milet",
+      "category": "Céréale",
+      "duration_days": 95,
+      "base_yield_t_ha": 1.6,
+      "yield_min_t_ha": 0.8,
+      "yield_max_t_ha": 2.5,
+      "cost_fcfa_ha": 75000,
+      "price_fcfa_kg": 210,
+      "optimal_rain_min_mm": 200,
+      "optimal_rain_max_mm": 600,
+      "optimal_temp_min_c": 26,
+      "optimal_temp_max_c": 39,
+      "preferred_soils": [
+        "Sablonneux",
+        "Argilo-limoneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Très bon",
+      "nitrogen_requirement_kg_ha": 40,
+      "description": "Culture de subsistance la plus résiliente des zones arides et sahéliennes."
+    },
+    {
+      "name": "Coton",
+      "category": "Culture de rente",
+      "duration_days": 160,
+      "base_yield_t_ha": 2.1,
+      "yield_min_t_ha": 1.2,
+      "yield_max_t_ha": 3.2,
+      "cost_fcfa_ha": 220000,
+      "price_fcfa_kg": 300,
+      "optimal_rain_min_mm": 700,
+      "optimal_rain_max_mm": 1200,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 33,
+      "preferred_soils": [
+        "Argilo-limoneux",
+        "Ferrugineux",
+        "Argileux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Moyen",
+      "nitrogen_requirement_kg_ha": 90,
+      "description": "Culture de rente majeure du sud du Mali, avec filière d'achat organisée."
+    },
+    {
+      "name": "Niébé",
+      "category": "Légumineuse",
+      "duration_days": 75,
+      "base_yield_t_ha": 1.3,
+      "yield_min_t_ha": 0.7,
+      "yield_max_t_ha": 2.0,
+      "cost_fcfa_ha": 85000,
+      "price_fcfa_kg": 450,
+      "optimal_rain_min_mm": 300,
+      "optimal_rain_max_mm": 800,
+      "optimal_temp_min_c": 25,
+      "optimal_temp_max_c": 36,
+      "preferred_soils": [
+        "Sablonneux",
+        "Argilo-limoneux",
+        "Limoneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Bon",
+      "nitrogen_requirement_kg_ha": 15,
+      "description": "Légumineuse fixatrice d'azote, excellente en rotation ou association."
+    },
+    {
+      "name": "Arachide",
+      "category": "Oléagineux",
+      "duration_days": 110,
+      "base_yield_t_ha": 1.8,
+      "yield_min_t_ha": 1.0,
+      "yield_max_t_ha": 2.6,
+      "cost_fcfa_ha": 140000,
+      "price_fcfa_kg": 400,
+      "optimal_rain_min_mm": 450,
+      "optimal_rain_max_mm": 900,
+      "optimal_temp_min_c": 25,
+      "optimal_temp_max_c": 35,
+      "preferred_soils": [
+        "Sablonneux",
+        "Argilo-limoneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Moyen",
+      "nitrogen_requirement_kg_ha": 20,
+      "description": "Oléagineux phare de Kayes et Koulikoro ; exige un sol bien drainé."
+    },
+    {
+      "name": "Anacarde",
+      "category": "Culture pérenne",
+      "duration_days": 365,
+      "base_yield_t_ha": 2.2,
+      "yield_min_t_ha": 1.0,
+      "yield_max_t_ha": 3.5,
+      "cost_fcfa_ha": 160000,
+      "price_fcfa_kg": 650,
+      "optimal_rain_min_mm": 800,
+      "optimal_rain_max_mm": 1400,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 34,
+      "preferred_soils": [
+        "Ferrugineux",
+        "Argilo-limoneux",
+        "Sablonneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Bon",
+      "nitrogen_requirement_kg_ha": 40,
+      "description": "Arbre à forte valeur exportatrice (Sikasso) ; rendement plein après 3 à 4 ans."
+    },
+    {
+      "name": "Oignon",
+      "category": "Maraîchage",
+      "duration_days": 120,
+      "base_yield_t_ha": 16.0,
+      "yield_min_t_ha": 10.0,
+      "yield_max_t_ha": 25.0,
+      "cost_fcfa_ha": 450000,
+      "price_fcfa_kg": 300,
+      "optimal_rain_min_mm": 100,
+      "optimal_rain_max_mm": 600,
+      "optimal_temp_min_c": 18,
+      "optimal_temp_max_c": 30,
+      "preferred_soils": [
+        "Limoneux",
+        "Argilo-limoneux"
+      ],
+      "seasons": [
+        "Saison sèche fraîche",
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Faible",
+      "nitrogen_requirement_kg_ha": 100,
+      "description": "Culture maraîchère irriguée très rentable en saison sèche fraîche."
+    },
+    {
+      "name": "Tomate",
+      "category": "Maraîchage",
+      "duration_days": 85,
+      "base_yield_t_ha": 20.0,
+      "yield_min_t_ha": 12.0,
+      "yield_max_t_ha": 30.0,
+      "cost_fcfa_ha": 500000,
+      "price_fcfa_kg": 350,
+      "optimal_rain_min_mm": 100,
+      "optimal_rain_max_mm": 500,
+      "optimal_temp_min_c": 20,
+      "optimal_temp_max_c": 32,
+      "preferred_soils": [
+        "Limoneux",
+        "Argilo-limoneux"
+      ],
+      "seasons": [
+        "Saison sèche fraîche",
+        "Saison sèche chaude"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Faible",
+      "nitrogen_requirement_kg_ha": 110,
+      "description": "Maraîchage irrigué à cycle court, fort besoin en eau et suivi phytosanitaire."
+    },
+    {
+      "name": "Mangue",
+      "category": "Arboriculture",
+      "duration_days": 365,
+      "base_yield_t_ha": 12.0,
+      "yield_min_t_ha": 6.0,
+      "yield_max_t_ha": 18.0,
+      "cost_fcfa_ha": 350000,
+      "price_fcfa_kg": 350,
+      "optimal_rain_min_mm": 700,
+      "optimal_rain_max_mm": 1300,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 36,
+      "preferred_soils": [
+        "Ferrugineux",
+        "Argilo-limoneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Bon",
+      "nitrogen_requirement_kg_ha": 50,
+      "description": "Verger pérenne du sud et de la capitale ; production pleine après 4 à 5 ans."
+    },
+    {
+      "name": "Igname",
+      "category": "Tuberculaire",
+      "duration_days": 200,
+      "base_yield_t_ha": 12.0,
+      "yield_min_t_ha": 7.0,
+      "yield_max_t_ha": 18.0,
+      "cost_fcfa_ha": 320000,
+      "price_fcfa_kg": 250,
+      "optimal_rain_min_mm": 900,
+      "optimal_rain_max_mm": 1400,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 32,
+      "preferred_soils": [
+        "Argilo-limoneux",
+        "Ferrugineux",
+        "Limoneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Faible",
+      "nitrogen_requirement_kg_ha": 80,
+      "description": "Culture exigeante en eau, typique de la zone humide de Sikasso."
+    }
   ],
   "suitability": {
-    "Sikasso":{"Coton":96,"Maïs":94,"Anacarde":92,"Mangue":90,"Igname":88,"Riz":82,"Niébé":80,"Tomate":78,"Sorgho":76,"Oignon":74,"Arachide":70,"Milet":62},
-    "Ségou":{"Riz":96,"Oignon":92,"Tomate":88,"Sorgho":84,"Maïs":82,"Niébé":80,"Milet":78,"Coton":72,"Igname":66,"Arachide":64,"Mangue":60,"Anacarde":55},
-    "Koulikoro":{"Maïs":90,"Arachide":88,"Coton":86,"Niébé":84,"Sorgho":82,"Mangue":78,"Riz":76,"Oignon":76,"Tomate":74,"Igname":72,"Anacarde":68,"Milet":66},
-    "Kayes":{"Arachide":94,"Sorgho":86,"Maïs":80,"Milet":78,"Niébé":76,"Coton":68,"Tomate":68,"Oignon":64,"Mangue":62,"Riz":56,"Anacarde":50,"Igname":48},
-    "Mopti":{"Riz":92,"Milet":88,"Sorgho":84,"Oignon":82,"Niébé":78,"Tomate":76,"Maïs":70,"Arachide":64,"Igname":60,"Coton":56,"Mangue":52,"Anacarde":45},
-    "Tombouctou":{"Milet":86,"Niébé":82,"Riz":74,"Sorgho":72,"Oignon":68,"Tomate":62,"Maïs":52,"Arachide":46,"Coton":40,"Mangue":38,"Igname":34,"Anacarde":30},
-    "Gao":{"Milet":88,"Niébé":80,"Riz":72,"Sorgho":70,"Oignon":66,"Tomate":60,"Maïs":50,"Arachide":44,"Coton":38,"Mangue":36,"Igname":32,"Anacarde":28},
-    "Kidal":{"Milet":74,"Niébé":66,"Oignon":62,"Tomate":58,"Sorgho":52,"Riz":42,"Maïs":38,"Arachide":34,"Coton":30,"Mangue":28,"Igname":24,"Anacarde":20},
-    "Bamako":{"Oignon":90,"Tomate":88,"Maïs":84,"Riz":78,"Mangue":78,"Niébé":74,"Arachide":72,"Igname":70,"Sorgho":68,"Coton":62,"Anacarde":58,"Milet":54},
-    "Ménaka":{"Milet":84,"Niébé":78,"Sorgho":70,"Oignon":60,"Riz":54,"Tomate":52,"Maïs":46,"Arachide":42,"Coton":34,"Mangue":32,"Igname":28,"Anacarde":24}
+    "Sikasso": {
+      "Coton": 96,
+      "Maïs": 94,
+      "Anacarde": 92,
+      "Mangue": 90,
+      "Igname": 88,
+      "Riz": 82,
+      "Niébé": 80,
+      "Tomate": 78,
+      "Sorgho": 76,
+      "Oignon": 74,
+      "Arachide": 70,
+      "Milet": 62
+    },
+    "Ségou": {
+      "Riz": 96,
+      "Oignon": 92,
+      "Tomate": 88,
+      "Sorgho": 84,
+      "Maïs": 82,
+      "Niébé": 80,
+      "Milet": 78,
+      "Coton": 72,
+      "Igname": 66,
+      "Arachide": 64,
+      "Mangue": 60,
+      "Anacarde": 55
+    },
+    "Koulikoro": {
+      "Maïs": 90,
+      "Arachide": 88,
+      "Coton": 86,
+      "Niébé": 84,
+      "Sorgho": 82,
+      "Mangue": 78,
+      "Riz": 76,
+      "Oignon": 76,
+      "Tomate": 74,
+      "Igname": 72,
+      "Anacarde": 68,
+      "Milet": 66
+    },
+    "Kayes": {
+      "Arachide": 94,
+      "Sorgho": 86,
+      "Maïs": 80,
+      "Milet": 78,
+      "Niébé": 76,
+      "Coton": 68,
+      "Tomate": 68,
+      "Oignon": 64,
+      "Mangue": 62,
+      "Riz": 56,
+      "Anacarde": 50,
+      "Igname": 48
+    },
+    "Mopti": {
+      "Riz": 92,
+      "Milet": 88,
+      "Sorgho": 84,
+      "Oignon": 82,
+      "Niébé": 78,
+      "Tomate": 76,
+      "Maïs": 70,
+      "Arachide": 64,
+      "Igname": 60,
+      "Coton": 56,
+      "Mangue": 52,
+      "Anacarde": 45
+    },
+    "Tombouctou": {
+      "Milet": 86,
+      "Niébé": 82,
+      "Riz": 74,
+      "Sorgho": 72,
+      "Oignon": 68,
+      "Tomate": 62,
+      "Maïs": 52,
+      "Arachide": 46,
+      "Coton": 40,
+      "Mangue": 38,
+      "Igname": 34,
+      "Anacarde": 30
+    },
+    "Gao": {
+      "Milet": 88,
+      "Niébé": 80,
+      "Riz": 72,
+      "Sorgho": 70,
+      "Oignon": 66,
+      "Tomate": 60,
+      "Maïs": 50,
+      "Arachide": 44,
+      "Coton": 38,
+      "Mangue": 36,
+      "Igname": 32,
+      "Anacarde": 28
+    },
+    "Kidal": {
+      "Milet": 74,
+      "Niébé": 66,
+      "Oignon": 62,
+      "Tomate": 58,
+      "Sorgho": 52,
+      "Riz": 42,
+      "Maïs": 38,
+      "Arachide": 34,
+      "Coton": 30,
+      "Mangue": 28,
+      "Igname": 24,
+      "Anacarde": 20
+    },
+    "Bamako": {
+      "Oignon": 90,
+      "Tomate": 88,
+      "Maïs": 84,
+      "Riz": 78,
+      "Mangue": 78,
+      "Niébé": 74,
+      "Arachide": 72,
+      "Igname": 70,
+      "Sorgho": 68,
+      "Coton": 62,
+      "Anacarde": 58,
+      "Milet": 54
+    },
+    "Ménaka": {
+      "Milet": 84,
+      "Niébé": 78,
+      "Sorgho": 70,
+      "Oignon": 60,
+      "Riz": 54,
+      "Tomate": 52,
+      "Maïs": 46,
+      "Arachide": 42,
+      "Coton": 34,
+      "Mangue": 32,
+      "Igname": 28,
+      "Anacarde": 24
+    }
   },
   "calendars": {
-    "Sikasso":{"Hivernage (Saison des pluies)":"Avril – Novembre (semis dès les premières pluies utiles)","Saison sèche fraîche":"Novembre – Février (maraîchage irrigué)","Saison sèche chaude":"Mars – Mai (pépinières et préparation)"},
-    "Ségou":{"Hivernage (Saison des pluies)":"Juin – Octobre ; riz irrigué juillet – novembre","Saison sèche fraîche":"Novembre – Février (oignon, tomate irrigués)","Saison sèche chaude":"Mars – Mai (récolte et entretien des canaux)"},
-    "Koulikoro":{"Hivernage (Saison des pluies)":"Mai – Octobre","Saison sèche fraîche":"Novembre – Février (maraîchage de bas-fond)","Saison sèche chaude":"Mars – Mai (préparation du sol)"},
-    "Kayes":{"Hivernage (Saison des pluies)":"Juin – Octobre","Saison sèche fraîche":"Novembre – Février (maraîchage irrigué)","Saison sèche chaude":"Mars – Mai (récolte arachide, décrue)"},
-    "Mopti":{"Hivernage (Saison des pluies)":"Juin – Octobre ; riz flottant juillet – décembre","Saison sèche fraîche":"Novembre – Février (oignon, tomate)","Saison sèche chaude":"Mars – Mai (culture de décrue)"},
-    "Tombouctou":{"Hivernage (Saison des pluies)":"Juillet – Septembre (mil, niébé)","Saison sèche fraîche":"Novembre – Février (maraîchage sur berges)","Saison sèche chaude":"Mars – Juin (décrue, préparation)"},
-    "Gao":{"Hivernage (Saison des pluies)":"Juillet – Septembre","Saison sèche fraîche":"Novembre – Février (irrigué le long du Niger)","Saison sèche chaude":"Mars – Juin (récolte de décrue)"},
-    "Kidal":{"Hivernage (Saison des pluies)":"Juillet – Septembre (pluvial limité)","Saison sèche fraîche":"Novembre – Février (maraîchage en oasis)","Saison sèche chaude":"Mars – Juin (entretien palmeraies)"},
-    "Bamako":{"Hivernage (Saison des pluies)":"Mai – Octobre","Saison sèche fraîche":"Novembre – Février (maraîchage périurbain)","Saison sèche chaude":"Mars – Mai (irrigué, pépinières)"},
-    "Ménaka":{"Hivernage (Saison des pluies)":"Juillet – Septembre","Saison sèche fraîche":"Novembre – Février (maraîchage de bas-fond)","Saison sèche chaude":"Mars – Juin (préparation)"}
+    "Sikasso": {
+      "Hivernage (Saison des pluies)": "Avril – Novembre (semis dès les premières pluies utiles)",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage irrigué)",
+      "Saison sèche chaude": "Mars – Mai (pépinières et préparation)"
+    },
+    "Ségou": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz irrigué juillet – novembre",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate irrigués)",
+      "Saison sèche chaude": "Mars – Mai (récolte et entretien des canaux)"
+    },
+    "Koulikoro": {
+      "Hivernage (Saison des pluies)": "Mai – Octobre",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage de bas-fond)",
+      "Saison sèche chaude": "Mars – Mai (préparation du sol)"
+    },
+    "Kayes": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage irrigué)",
+      "Saison sèche chaude": "Mars – Mai (récolte arachide, décrue)"
+    },
+    "Mopti": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz flottant juillet – décembre",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate)",
+      "Saison sèche chaude": "Mars – Mai (culture de décrue)"
+    },
+    "Tombouctou": {
+      "Hivernage (Saison des pluies)": "Juillet – Septembre (mil, niébé)",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage sur berges)",
+      "Saison sèche chaude": "Mars – Juin (décrue, préparation)"
+    },
+    "Gao": {
+      "Hivernage (Saison des pluies)": "Juillet – Septembre",
+      "Saison sèche fraîche": "Novembre – Février (irrigué le long du Niger)",
+      "Saison sèche chaude": "Mars – Juin (récolte de décrue)"
+    },
+    "Kidal": {
+      "Hivernage (Saison des pluies)": "Juillet – Septembre (pluvial limité)",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage en oasis)",
+      "Saison sèche chaude": "Mars – Juin (entretien palmeraies)"
+    },
+    "Bamako": {
+      "Hivernage (Saison des pluies)": "Mai – Octobre",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage périurbain)",
+      "Saison sèche chaude": "Mars – Mai (irrigué, pépinières)"
+    },
+    "Ménaka": {
+      "Hivernage (Saison des pluies)": "Juillet – Septembre",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage de bas-fond)",
+      "Saison sèche chaude": "Mars – Juin (préparation)"
+    }
   },
   "symptom_tags": [
-    {"id":"trous_cornet","label":"Trouées sur les feuilles et sciure au cœur du cornet"},
-    {"id":"stries_jaunes","label":"Stries jaunes le long des nervures"},
-    {"id":"duvet_blanc","label":"Duvet blanc farineux sous la feuille"},
-    {"id":"pustules_orange","label":"Pustules orangées ou brun rougeâtre"},
-    {"id":"taches_necrotiques","label":"Taches noires ou brunes nécrotiques"},
-    {"id":"fletrissement","label":"Flétrissement ou rabougrissement des plants"},
-    {"id":"pourriture_base","label":"Pourriture à la base, sur la tige ou les fruits"},
-    {"id":"aucun_symptome","label":"Feuillage vert vigoureux, aucun symptôme"}
+    {
+      "id": "trous_cornet",
+      "label": "Trouées sur les feuilles et sciure au cœur du cornet"
+    },
+    {
+      "id": "stries_jaunes",
+      "label": "Stries jaunes le long des nervures"
+    },
+    {
+      "id": "duvet_blanc",
+      "label": "Duvet blanc farineux sous la feuille"
+    },
+    {
+      "id": "pustules_orange",
+      "label": "Pustules orangées ou brun rougeâtre"
+    },
+    {
+      "id": "taches_necrotiques",
+      "label": "Taches noires ou brunes nécrotiques"
+    },
+    {
+      "id": "fletrissement",
+      "label": "Flétrissement ou rabougrissement des plants"
+    },
+    {
+      "id": "pourriture_base",
+      "label": "Pourriture à la base, sur la tige ou les fruits"
+    },
+    {
+      "id": "aucun_symptome",
+      "label": "Feuillage vert vigoureux, aucun symptôme"
+    }
   ],
   "diseases": [
-    {"id":"chenille_legionnaire","name":"Chenille légionnaire d'automne","scientific_name":"Spodoptera frugiperda","crops":["Maïs","Sorgho","Milet"],"severity":"Élevé","symptom_weights":{"trous_cornet":4,"fletrissement":1},"symptoms":"Trouées irrégulières sur le feuillage, sciure au cœur du cornet, jeunes pousses flétries.","organic_treatment":"Huile de Neem (50 ml/L) ou Bacillus thuringiensis (Bt) au lever du soleil ; ramassage manuel.","chemical_treatment":"Emamectine benzoate 5 % WDG ou chlorantraniliprole 18,5 % SC, application le soir selon homologation locale.","prevention":"Association Maïs + Niébé, pièges à phéromones, semis synchronisés."},
-    {"id":"mildiou","name":"Mildiou foliaire","scientific_name":"Peronosclerospora sorghi","crops":["Maïs","Sorgho","Milet"],"severity":"Moyen","symptom_weights":{"stries_jaunes":3,"duvet_blanc":4},"symptoms":"Stries chlorotiques le long des nervures et duvet blanc farineux sous les feuilles.","organic_treatment":"Décoction d'ail et d'ortie, bouillie bordelaise à 1 % en prévention.","chemical_treatment":"Fongicide métalaxyl + mancozèbe si l'infestation est confirmée.","prevention":"Traitement des semences, rotation et élimination des résidus infectés."},
-    {"id":"rouille","name":"Rouille foliaire","scientific_name":"Puccinia spp.","crops":["Coton","Arachide","Maïs"],"severity":"Élevé","symptom_weights":{"pustules_orange":4,"taches_necrotiques":1},"symptoms":"Pustules orangées à brun rougeâtre sur les feuilles, puis dessèchement prématuré.","organic_treatment":"Purin de prêle enrichi en soufre mouillable.","chemical_treatment":"Fongicide triazolé (tébuconazole) selon recommandations locales.","prevention":"Espacement des rangs pour aérer la culture et variétés résistantes."},
-    {"id":"virose_riz","name":"Virose de la panachure jaune du riz","scientific_name":"Rice yellow mottle virus (RYMV)","crops":["Riz"],"severity":"Critique","symptom_weights":{"stries_jaunes":3,"fletrissement":3},"symptoms":"Stries jaunes à orangées, rabougrissement des touffes, stérilité partielle des panicules.","organic_treatment":"Extraits de Neem contre les insectes vecteurs ; aucune cure directe contre le virus.","chemical_treatment":"Traitement des altises/chrysomèles vecteurs uniquement, selon homologation.","prevention":"Variétés résistantes (FKR 62N, ARICA), nettoyage des canaux et maîtrise de l'eau."},
-    {"id":"anthracnose","name":"Anthracnose","scientific_name":"Colletotrichum gloeosporioides","crops":["Anacarde","Mangue","Niébé","Igname"],"severity":"Moyen","symptom_weights":{"taches_necrotiques":4,"fletrissement":1},"symptoms":"Taches nécrotiques brun-noir sur les jeunes feuilles et dessèchement des inflorescences.","organic_treatment":"Taille sanitaire des rameaux atteints et cuivre colloïdal en prévention.","chemical_treatment":"Azoxystrobine ou oxychlorure de cuivre avant la floraison.","prevention":"Élimination des parties mortes après récolte, bonne aération."},
-    {"id":"alternariose","name":"Alternariose / taches foliaires","scientific_name":"Alternaria spp.","crops":["Tomate","Oignon"],"severity":"Moyen","symptom_weights":{"taches_necrotiques":3,"pourriture_base":2},"symptoms":"Taches brunes concentriques sur les feuilles, parfois pourriture des fruits ou des bulbes.","organic_treatment":"Rotation de 3 ans, paillage et arrosage au pied.","chemical_treatment":"Mancozèbe ou chlorothalonil en prévention, respect du délai avant récolte.","prevention":"Drainage, espacement des plants et suppression des résidus malades."},
-    {"id":"fusariose","name":"Fusariose / flétrissement","scientific_name":"Fusarium spp.","crops":["Maïs","Sorgho","Oignon","Tomate"],"severity":"Élevé","symptom_weights":{"fletrissement":3,"pourriture_base":4},"symptoms":"Jaunissement puis flétrissement des plants, pourriture brune à la base de la tige ou du bulbe.","organic_treatment":"Rotation longue, compost bien décomposé et solarisation du sol.","chemical_treatment":"Aucune cure fiable ; éliminer les plants atteints pour limiter la propagation.","prevention":"Rotation de 3 à 4 ans, variétés résistantes et bon drainage."},
-    {"id":"plante_saine","name":"Culture saine","scientific_name":"Aucun agent pathogène identifié","crops":["Toutes cultures"],"severity":"Nul","symptom_weights":{"aucun_symptome":5},"symptoms":"Feuillage vert vigoureux, sans tache nécrotique ni présence de ravageur.","organic_treatment":"Poursuivre l'apport régulier de compost et la surveillance des parcelles.","chemical_treatment":"Aucun traitement chimique nécessaire.","prevention":"Rotation des cultures, semis sains et irrigation équilibrée."}
+    {
+      "id": "chenille_legionnaire",
+      "name": "Chenille légionnaire d'automne",
+      "scientific_name": "Spodoptera frugiperda",
+      "crops": [
+        "Maïs",
+        "Sorgho",
+        "Milet"
+      ],
+      "severity": "Élevé",
+      "symptom_weights": {
+        "trous_cornet": 4,
+        "fletrissement": 1
+      },
+      "symptoms": "Trouées irrégulières sur le feuillage, sciure au cœur du cornet, jeunes pousses flétries.",
+      "organic_treatment": "Huile de Neem (50 ml/L) ou Bacillus thuringiensis (Bt) au lever du soleil ; ramassage manuel.",
+      "chemical_treatment": "Emamectine benzoate 5 % WDG ou chlorantraniliprole 18,5 % SC, application le soir selon homologation locale.",
+      "prevention": "Association Maïs + Niébé, pièges à phéromones, semis synchronisés."
+    },
+    {
+      "id": "mildiou",
+      "name": "Mildiou foliaire",
+      "scientific_name": "Peronosclerospora sorghi",
+      "crops": [
+        "Maïs",
+        "Sorgho",
+        "Milet"
+      ],
+      "severity": "Moyen",
+      "symptom_weights": {
+        "stries_jaunes": 3,
+        "duvet_blanc": 4
+      },
+      "symptoms": "Stries chlorotiques le long des nervures et duvet blanc farineux sous les feuilles.",
+      "organic_treatment": "Décoction d'ail et d'ortie, bouillie bordelaise à 1 % en prévention.",
+      "chemical_treatment": "Fongicide métalaxyl + mancozèbe si l'infestation est confirmée.",
+      "prevention": "Traitement des semences, rotation et élimination des résidus infectés."
+    },
+    {
+      "id": "rouille",
+      "name": "Rouille foliaire",
+      "scientific_name": "Puccinia spp.",
+      "crops": [
+        "Coton",
+        "Arachide",
+        "Maïs"
+      ],
+      "severity": "Élevé",
+      "symptom_weights": {
+        "pustules_orange": 4,
+        "taches_necrotiques": 1
+      },
+      "symptoms": "Pustules orangées à brun rougeâtre sur les feuilles, puis dessèchement prématuré.",
+      "organic_treatment": "Purin de prêle enrichi en soufre mouillable.",
+      "chemical_treatment": "Fongicide triazolé (tébuconazole) selon recommandations locales.",
+      "prevention": "Espacement des rangs pour aérer la culture et variétés résistantes."
+    },
+    {
+      "id": "virose_riz",
+      "name": "Virose de la panachure jaune du riz",
+      "scientific_name": "Rice yellow mottle virus (RYMV)",
+      "crops": [
+        "Riz"
+      ],
+      "severity": "Critique",
+      "symptom_weights": {
+        "stries_jaunes": 3,
+        "fletrissement": 3
+      },
+      "symptoms": "Stries jaunes à orangées, rabougrissement des touffes, stérilité partielle des panicules.",
+      "organic_treatment": "Extraits de Neem contre les insectes vecteurs ; aucune cure directe contre le virus.",
+      "chemical_treatment": "Traitement des altises/chrysomèles vecteurs uniquement, selon homologation.",
+      "prevention": "Variétés résistantes (FKR 62N, ARICA), nettoyage des canaux et maîtrise de l'eau."
+    },
+    {
+      "id": "anthracnose",
+      "name": "Anthracnose",
+      "scientific_name": "Colletotrichum gloeosporioides",
+      "crops": [
+        "Anacarde",
+        "Mangue",
+        "Niébé",
+        "Igname"
+      ],
+      "severity": "Moyen",
+      "symptom_weights": {
+        "taches_necrotiques": 4,
+        "fletrissement": 1
+      },
+      "symptoms": "Taches nécrotiques brun-noir sur les jeunes feuilles et dessèchement des inflorescences.",
+      "organic_treatment": "Taille sanitaire des rameaux atteints et cuivre colloïdal en prévention.",
+      "chemical_treatment": "Azoxystrobine ou oxychlorure de cuivre avant la floraison.",
+      "prevention": "Élimination des parties mortes après récolte, bonne aération."
+    },
+    {
+      "id": "alternariose",
+      "name": "Alternariose / taches foliaires",
+      "scientific_name": "Alternaria spp.",
+      "crops": [
+        "Tomate",
+        "Oignon"
+      ],
+      "severity": "Moyen",
+      "symptom_weights": {
+        "taches_necrotiques": 3,
+        "pourriture_base": 2
+      },
+      "symptoms": "Taches brunes concentriques sur les feuilles, parfois pourriture des fruits ou des bulbes.",
+      "organic_treatment": "Rotation de 3 ans, paillage et arrosage au pied.",
+      "chemical_treatment": "Mancozèbe ou chlorothalonil en prévention, respect du délai avant récolte.",
+      "prevention": "Drainage, espacement des plants et suppression des résidus malades."
+    },
+    {
+      "id": "fusariose",
+      "name": "Fusariose / flétrissement",
+      "scientific_name": "Fusarium spp.",
+      "crops": [
+        "Maïs",
+        "Sorgho",
+        "Oignon",
+        "Tomate"
+      ],
+      "severity": "Élevé",
+      "symptom_weights": {
+        "fletrissement": 3,
+        "pourriture_base": 4
+      },
+      "symptoms": "Jaunissement puis flétrissement des plants, pourriture brune à la base de la tige ou du bulbe.",
+      "organic_treatment": "Rotation longue, compost bien décomposé et solarisation du sol.",
+      "chemical_treatment": "Aucune cure fiable ; éliminer les plants atteints pour limiter la propagation.",
+      "prevention": "Rotation de 3 à 4 ans, variétés résistantes et bon drainage."
+    },
+    {
+      "id": "plante_saine",
+      "name": "Culture saine",
+      "scientific_name": "Aucun agent pathogène identifié",
+      "crops": [
+        "Toutes cultures"
+      ],
+      "severity": "Nul",
+      "symptom_weights": {
+        "aucun_symptome": 5
+      },
+      "symptoms": "Feuillage vert vigoureux, sans tache nécrotique ni présence de ravageur.",
+      "organic_treatment": "Poursuivre l'apport régulier de compost et la surveillance des parcelles.",
+      "chemical_treatment": "Aucun traitement chimique nécessaire.",
+      "prevention": "Rotation des cultures, semis sains et irrigation équilibrée."
+    }
   ],
   "weather_profiles": {
-    "Sikasso":{"temp_c":28,"humidity_pct":78,"rain_prob_pct":70,"condition":"Pluvieux / Humide","soil_moisture":"Abondante","wind_kmh":9.0,"uv_index":7},
-    "Ségou":{"temp_c":31,"humidity_pct":60,"rain_prob_pct":42,"condition":"Partiellement nuageux","soil_moisture":"Modérée","wind_kmh":12.0,"uv_index":9},
-    "Koulikoro":{"temp_c":30,"humidity_pct":68,"rain_prob_pct":55,"condition":"Éclaircies et averses","soil_moisture":"Bonne","wind_kmh":10.0,"uv_index":8},
-    "Kayes":{"temp_c":34,"humidity_pct":45,"rain_prob_pct":25,"condition":"Chaud / Ensoleillé","soil_moisture":"Faible","wind_kmh":14.0,"uv_index":10},
-    "Mopti":{"temp_c":33,"humidity_pct":52,"rain_prob_pct":30,"condition":"Ensoleillé","soil_moisture":"Moyenne","wind_kmh":13.0,"uv_index":10},
-    "Tombouctou":{"temp_c":37,"humidity_pct":25,"rain_prob_pct":10,"condition":"Sec / Vent du désert","soil_moisture":"Très faible","wind_kmh":18.0,"uv_index":11},
-    "Gao":{"temp_c":38,"humidity_pct":22,"rain_prob_pct":8,"condition":"Très chaud / Aride","soil_moisture":"Aride","wind_kmh":17.0,"uv_index":11},
-    "Kidal":{"temp_c":39,"humidity_pct":18,"rain_prob_pct":4,"condition":"Soleil ardent","soil_moisture":"Aride","wind_kmh":19.0,"uv_index":12},
-    "Bamako":{"temp_c":30,"humidity_pct":65,"rain_prob_pct":50,"condition":"Nuageux avec averses","soil_moisture":"Bonne","wind_kmh":11.0,"uv_index":8},
-    "Ménaka":{"temp_c":37,"humidity_pct":20,"rain_prob_pct":8,"condition":"Chaud et sec","soil_moisture":"Aride","wind_kmh":16.0,"uv_index":11}
-  }
+    "Sikasso": {
+      "temp_c": 28,
+      "humidity_pct": 78,
+      "rain_prob_pct": 70,
+      "condition": "Pluvieux / Humide",
+      "soil_moisture": "Abondante",
+      "wind_kmh": 9.0,
+      "uv_index": 7
+    },
+    "Ségou": {
+      "temp_c": 31,
+      "humidity_pct": 60,
+      "rain_prob_pct": 42,
+      "condition": "Partiellement nuageux",
+      "soil_moisture": "Modérée",
+      "wind_kmh": 12.0,
+      "uv_index": 9
+    },
+    "Koulikoro": {
+      "temp_c": 30,
+      "humidity_pct": 68,
+      "rain_prob_pct": 55,
+      "condition": "Éclaircies et averses",
+      "soil_moisture": "Bonne",
+      "wind_kmh": 10.0,
+      "uv_index": 8
+    },
+    "Kayes": {
+      "temp_c": 34,
+      "humidity_pct": 45,
+      "rain_prob_pct": 25,
+      "condition": "Chaud / Ensoleillé",
+      "soil_moisture": "Faible",
+      "wind_kmh": 14.0,
+      "uv_index": 10
+    },
+    "Mopti": {
+      "temp_c": 33,
+      "humidity_pct": 52,
+      "rain_prob_pct": 30,
+      "condition": "Ensoleillé",
+      "soil_moisture": "Moyenne",
+      "wind_kmh": 13.0,
+      "uv_index": 10
+    },
+    "Tombouctou": {
+      "temp_c": 37,
+      "humidity_pct": 25,
+      "rain_prob_pct": 10,
+      "condition": "Sec / Vent du désert",
+      "soil_moisture": "Très faible",
+      "wind_kmh": 18.0,
+      "uv_index": 11
+    },
+    "Gao": {
+      "temp_c": 38,
+      "humidity_pct": 22,
+      "rain_prob_pct": 8,
+      "condition": "Très chaud / Aride",
+      "soil_moisture": "Aride",
+      "wind_kmh": 17.0,
+      "uv_index": 11
+    },
+    "Kidal": {
+      "temp_c": 39,
+      "humidity_pct": 18,
+      "rain_prob_pct": 4,
+      "condition": "Soleil ardent",
+      "soil_moisture": "Aride",
+      "wind_kmh": 19.0,
+      "uv_index": 12
+    },
+    "Bamako": {
+      "temp_c": 30,
+      "humidity_pct": 65,
+      "rain_prob_pct": 50,
+      "condition": "Nuageux avec averses",
+      "soil_moisture": "Bonne",
+      "wind_kmh": 11.0,
+      "uv_index": 8
+    },
+    "Ménaka": {
+      "temp_c": 37,
+      "humidity_pct": 20,
+      "rain_prob_pct": 8,
+      "condition": "Chaud et sec",
+      "soil_moisture": "Aride",
+      "wind_kmh": 16.0,
+      "uv_index": 11
+    }
+  },
+  "market_prices": [
+    {
+      "region": "Sikasso",
+      "crop": "Coton",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 285,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Sikasso",
+      "crop": "Maïs",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 210,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Sikasso",
+      "crop": "Anacarde",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 620,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Sikasso",
+      "crop": "Mangue",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 330,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Sikasso",
+      "crop": "Igname",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 240,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Sikasso",
+      "crop": "Niébé",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 430,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ségou",
+      "crop": "Riz",
+      "market": "Marché de Ségou / Office du Niger",
+      "price_fcfa_kg": 350,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ségou",
+      "crop": "Oignon",
+      "market": "Marché de Ségou / Office du Niger",
+      "price_fcfa_kg": 300,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ségou",
+      "crop": "Sorgho",
+      "market": "Marché de Ségou / Office du Niger",
+      "price_fcfa_kg": 200,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ségou",
+      "crop": "Maïs",
+      "market": "Marché de Ségou / Office du Niger",
+      "price_fcfa_kg": 220,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ségou",
+      "crop": "Niébé",
+      "market": "Marché de Ségou / Office du Niger",
+      "price_fcfa_kg": 450,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ségou",
+      "crop": "Tomate",
+      "market": "Marché de Ségou / Office du Niger",
+      "price_fcfa_kg": 350,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Koulikoro",
+      "crop": "Maïs",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 225,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Koulikoro",
+      "crop": "Arachide",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 410,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Koulikoro",
+      "crop": "Coton",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 305,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Koulikoro",
+      "crop": "Niébé",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 460,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Koulikoro",
+      "crop": "Sorgho",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 205,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Kayes",
+      "crop": "Arachide",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 420,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Kayes",
+      "crop": "Sorgho",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 210,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Kayes",
+      "crop": "Maïs",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 230,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Kayes",
+      "crop": "Milet",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 220,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Kayes",
+      "crop": "Niébé",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 470,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Mopti",
+      "crop": "Riz",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 360,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Mopti",
+      "crop": "Milet",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 215,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Mopti",
+      "crop": "Sorgho",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 205,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Mopti",
+      "crop": "Oignon",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 310,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Mopti",
+      "crop": "Niébé",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 465,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Tombouctou",
+      "crop": "Milet",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 235,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Tombouctou",
+      "crop": "Niébé",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 505,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Tombouctou",
+      "crop": "Riz",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 390,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Tombouctou",
+      "crop": "Oignon",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 335,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Gao",
+      "crop": "Milet",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 240,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Gao",
+      "crop": "Niébé",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 515,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Gao",
+      "crop": "Riz",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 400,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Gao",
+      "crop": "Sorgho",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 230,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Kidal",
+      "crop": "Milet",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 250,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Kidal",
+      "crop": "Oignon",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 360,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Kidal",
+      "crop": "Niébé",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 540,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Bamako",
+      "crop": "Oignon",
+      "market": "Marché de Bamako (Dibida / Missira)",
+      "price_fcfa_kg": 325,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Bamako",
+      "crop": "Tomate",
+      "market": "Marché de Bamako (Dibida / Missira)",
+      "price_fcfa_kg": 380,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Bamako",
+      "crop": "Maïs",
+      "market": "Marché de Bamako (Dibida / Missira)",
+      "price_fcfa_kg": 240,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Bamako",
+      "crop": "Riz",
+      "market": "Marché de Bamako (Dibida / Missira)",
+      "price_fcfa_kg": 380,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Bamako",
+      "crop": "Mangue",
+      "market": "Marché de Bamako (Dibida / Missira)",
+      "price_fcfa_kg": 380,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ménaka",
+      "crop": "Milet",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 245,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ménaka",
+      "crop": "Niébé",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 520,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ménaka",
+      "crop": "Sorgho",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 230,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "region": "Ménaka",
+      "crop": "Oignon",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 350,
+      "survey_date": "2026-12-28",
+      "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
+      "confidence": "Indicative",
+      "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc_semis",
+      "title": "Calendriers de semis et fenêtres culturales par région",
+      "category": "Calendrier cultural",
+      "source": "Référentiel agronomique SENEKELA IA v3.1 (normales saisonnières du Mali)",
+      "date": "2026-12-28",
+      "url": "https://www.fao.org/agromet",
+      "text": "Au Mali, l'hivernage démarre généralement d'avril-mai au sud (Sikasso, Bamako) à juillet au nord (Gao, Kidal, Ménaka). Les semis pluviaux se font dès les premières pluies utiles installées, pas sur une seule averse. À Sikasso : avril–novembre pour coton, maïs, anacarde, igname. À Ségou et Mopti : juin–octobre pour le riz, avec riz irrigué jusqu'en novembre. À Tombouctou, Gao, Kidal et Ménaka : juillet–septembre pour mil et niébé, cycle court. En saison sèche fraîche (novembre–février), le maraîchage (oignon, tomate) exige une irrigation maîtrisée. Consulter le calendrier régional de l'onglet Calendrier avant tout semis."
+    },
+    {
+      "id": "doc_sols",
+      "title": "Types de sols, pH et amendements",
+      "category": "Sols & fertilisation",
+      "source": "Référentiel agronomique SENEKELA IA v3.1",
+      "date": "2026-12-28",
+      "url": "https://www.fao.org/soils-portal",
+      "text": "Les sols ferrugineux du sud (pH moyen 5,8) sont acides et pauvres en matière organique : un amendement calcaire et du compost bien décomposé sont recommandés avant les cultures exigeantes. Les sols sablonneux du nord retiennent peu l'eau : privilégier mil, niébé et arachide, avec paillage et apport organique. Les sols argileux et limoneux des plaines alluviales (Office du Niger, Ségou, Mopti) retiennent bien l'eau mais nécessitent un drainage soigné pour maïs et maraîchage. Le sol argilo-limoneux est le plus polyvalent. Un analyse de sol auprès d'un laboratoire ou d'un agent agricole permet d'ajuster les doses d'engrais."
+    },
+    {
+      "id": "doc_irrigation",
+      "title": "Irrigation en saison sèche et gestion de l'eau (Office du Niger)",
+      "category": "Irrigation",
+      "source": "Référentiel agronomique SENEKELA IA v3.1 (pratiques de l'Office du Niger)",
+      "date": "2026-12-28",
+      "url": "https://www.officeduniger.ml",
+      "text": "En saison sèche, seules les cultures irriguées (riz, oignon, tomate) sont viables. Le riz irrigué et le riz de décrue sont les cultures majeures de Ségou et Mopti ; l'oignon et la tomate donnent de bons résultats en saison sèche fraîche (novembre–février) si l'eau est disponible sans excès. Éviter l'irrigation par aspersion sur les cultures sensibles aux maladies foliaires : arroser au pied le matin, drainer les parcelles pour limiter fusariose et alternariose. Respecter les tours d'eau et les règles des associations d'irrigants."
+    },
+    {
+      "id": "doc_pesticides",
+      "title": "Usage prudent des pesticides et orientation vers un agent agricole",
+      "category": "Protection des cultures",
+      "source": "Référentiel agronomique SENEKELA IA v3.1 +principes de protection intégrée (FAO)",
+      "date": "2026-12-28",
+      "url": "https://www.fao.org/pest-and-pesticide-management",
+      "text": "AVANT TOUT TRAITEMENT PESTICIDE : consulter un agent agricole, un service phytosanitaire ou un conseiller de la filière pour confirmer le diagnostic, la molécule homologuée au Mali, la dose et le délai avant récolte. Ne jamais utiliser un produit non homologué, périmé ou sans étiquette lisible. Porter les équipements de protection, traiter par temps calme (le soir de préférence), respecter les doses et ne pas mélanger des produits sans avis technique. Privilégier d'abord les mesures culturales (rotation, semis sains, association maïs + niébé, pièges à phéromones, arrachage des plants malades) et les options biologiques (Neem, Bacillus thuringiensis, cuivre, purins) quand elles sont adaptées. En cas de doute ou de dégâts étendus, l'application oriente systématiquement vers un agent agricole local."
+    },
+    {
+      "id": "doc_maladies",
+      "title": "Principales maladies et ravageurs des cultures maliennes",
+      "category": "Protection des cultures",
+      "source": "Référentiel phytosanitaire SENEKELA IA v3.1",
+      "date": "2026-12-28",
+      "url": "https://www.fao.org/pest-and-pesticide-management",
+      "text": "La chenille légionnaire d'automne attaque maïs, sorgho et mil : trouées du cornet et sciure ; pièges à phéromones, semis synchronisés, Neem ou Bt en premier recours. Le mildiou foliaire donne des stries jaunes et un duvet blanc sous la feuille ; le traitement des semences et la rotation aident à limiter la maladie. La rouille se reconnaît aux pustules orangées sur coton, arachide et maïs. La virose de la panachure jaune du riz (RYMV) provoque stries jaunes et rabougrissement : aucune cure directe, utiliser des variétés résistantes (FKR 62N, ARICA) et maîtriser les insectes vecteurs. Anthracnose, alternariose et fusariose donnent taches nécrotiques, pourritures et flétrissements : rotation de 3 à 4 ans, drainage et suppression des résidus malades. Le diagnostic sur photo est indicatif : confirmer les symptômes avec un agent agricole avant d'acheter un produit."
+    },
+    {
+      "id": "doc_meteo",
+      "title": "Climatologie saisonnière et alertes météo par zone",
+      "category": "Météo & alertes",
+      "source": "Normales saisonnières SENEKELA IA v3.1 (option données en direct Open-Meteo)",
+      "date": "2026-12-28",
+      "url": "https://open-meteo.com",
+      "text": "Le sud (Sikasso 1000–1400 mm/an, Koulikoro 700–1000 mm, Bamako 800–1100 mm) est humide en hivernage : surveiller mildiou, rouille et excès d'eau. Le centre (Ségou 500–800 mm, Mopti 400–600 mm) a une pluviométrie modérée favorable au riz irrigué et au sorgho. Le nord (Tombouctou 150–300 mm, Gao 100–250 mm, Kidal 40–120 mm, Ménaka 100–200 mm) est aride : fortes chaleurs (37–39 °C), vent sec, évaporation élevée ; privilégier mil et niébé à cycle court et sécuriser l'eau d'irrigation. Les alertes de l'application sont établies à partir de la normale saisonnière de la région, pas d'un bulletin météo officiel en temps réel ; pour les avis de vigilance, consulter la Direction Nationale de la Météorologie du Mali."
+    },
+    {
+      "id": "doc_prix",
+      "title": "Prix des marchés : lecture et précautions",
+      "category": "Marchés",
+      "source": "Données indicatives de planification SENEKELA IA v3.1",
+      "date": "2026-12-28",
+      "url": "https://www.commerce.gouv.ml",
+      "text": "Les prix affichés par SENEKELA IA sont des prix producteurs indicatifs par région et par culture, datés (date de relevé de référence affichée sur chaque ligne). Ils servent à comparer des scénarios de rentabilité, pas à fixer un prix de vente réel. Le prix varie selon la qualité, la saison, la distance aux marchés, les frais de transport et l'offre locale. Avant une vente importante, vérifier le cours du jour au marché de référence (Sikasso, Ségou/Office du Niger, Bamako, Mopti, etc.) ou auprès d'une coopérative / d'un commerçant agréé. Les estimations de revenu et de bénéfice de l'application sont donc indicatives."
+    },
+    {
+      "id": "doc_varietes",
+      "title": "Choix des cultures et rotation",
+      "category": "Recommandation agronomique",
+      "source": "Référentiel agronomique SENEKELA IA v3.1",
+      "date": "2026-12-28",
+      "url": "https://www.fao.org",
+      "text": "Le choix d'une culture dépend d'abord de la zone agro-écologique et de la pluviométrie : coton, anacarde, mangue, igname et maïs au sud ; riz irrigué, sorgho, oignon et niébé au centre ; mil et niébé au nord. Les légumineuses (niébé, arachide) fixent l'azote et sont excellentes en rotation ou en association avec les céréales (maïs + niébé). Les cultures pérennes (anacarde, mangue) demandent 3 à 5 ans avant pleine production. Le score de recommandation de l'application combine l'adéquation région/culture, le sol, la pluie, la température, la saison et le budget : un score élevé ne garantit pas la réussite sans suivi cultural et eau adaptée."
+    },
+    {
+      "id": "doc_sms",
+      "title": "Alertes par SMS et mode hors ligne",
+      "category": "Service",
+      "source": "Guide SENEKELA IA v3.1",
+      "date": "2026-12-28",
+      "url": "",
+      "text": "Le mode hors ligne conserve dans le téléphone le référentiel, les calendriers, les prix indicatifs et les derniers résultats consultés : les fiches et conseils déjà chargés restent lisibles sans réseau, avec mention 'Mode hors ligne'. Les calculs nécessitant le serveur (scan photo par OpenCV, météo en direct, envoi de SMS) demandent une connexion. Les alertes par SMS ne sont envoyées qu'aux numéros ayant donné leur consentement explicite, lorsque le service SMS est configuré par l'administrateur (fournisseur SMS + clé API). Sans configuration, l'application affiche clairement 'SMS non configuré' et l'aperçu du message, sans prétendre l'avoir envoyé."
+    }
+  ]
 }

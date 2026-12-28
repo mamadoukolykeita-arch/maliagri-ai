@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Sprout, Calculator, Save, Clock, Download, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { ConfidencePill, SourceBlock, AgentReferral } from './SourceBadge';
+import { loadReference, saveReference, saveResult, loadResults } from '../lib/referenceCache';
 
 const fmt = (v) => new Intl.NumberFormat('fr-FR').format(Math.round(v || 0)) + ' FCFA';
 const num = (v) => new Intl.NumberFormat('fr-FR').format(v || 0);
 
 export default function PredictionForm() {
-  const [ref, setRef] = useState({ regions: [], soils: [], seasons: [] });
+  const cachedRef = loadReference()?.data;
+  const [ref, setRef] = useState(cachedRef || { regions: [], soils: [], seasons: [] });
   const [form, setForm] = useState({ region: 'Sikasso', soil: 'Argilo-limoneux', area_ha: 2, budget_fcfa: 500000, season: "Hivernage (Saison des pluies)" });
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(() => loadResults().prediction || null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [history, setHistory] = useState([]);
@@ -23,7 +26,7 @@ export default function PredictionForm() {
         const r = await fetch('/api/reference');
         if (r.ok) {
           const d = await r.json();
-          setRef(d);
+          setRef(d); saveReference(d);
           setForm(f => ({ ...f, region: d.regions[0]?.name || f.region, soil: d.soils[0]?.name || f.soil, season: d.seasons[0] || f.season }));
         }
       } catch {}
@@ -38,7 +41,7 @@ export default function PredictionForm() {
       const r = await fetch('/api/prediction/predict', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...form, area_ha: Number(form.area_ha), budget_fcfa: Number(form.budget_fcfa) }) });
       const d = await r.json();
       if (!r.ok) throw new Error(d.detail || 'Erreur lors du calcul');
-      setResult(d);
+      setResult(d); saveResult('prediction', d);
     } catch (err) { setError(err.message); }
     finally { setLoading(false); }
   };
@@ -144,6 +147,16 @@ export default function PredictionForm() {
                     <ul className="text-xs text-amber-100/90 space-y-1 list-disc pl-4">{primary.warnings.map((w,i)=><li key={i}>{w}</li>)}</ul>
                   </div>
                 )}
+
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <ConfidencePill confidence={primary.confidence} />
+                  {primary.source?.market_price && <span className="chip bg-slate-900 border-slate-700 text-slate-300">Prix marché {primary.source.market_price.region} : {num(primary.source.market_price.price_fcfa_kg)} FCFA/kg · relevé {primary.source.market_price.survey_date}</span>}
+                </div>
+
+                <div className="mt-3 space-y-2">
+                  <AgentReferral referral={primary.confidence} />
+                  <SourceBlock source={primary.source} compact />
+                </div>
 
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <button onClick={save} className="btn-secondary inline-flex items-center gap-2"><Save className="w-3.5 h-3.5" />Enregistrer</button>

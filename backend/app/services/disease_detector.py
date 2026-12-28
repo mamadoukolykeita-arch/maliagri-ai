@@ -55,7 +55,7 @@ class DiseaseDetectorService:
                 "method": "Fiche de référence (cas pré-sélectionné)",
                 "image": None,
                 "scan": None,
-                "diagnosis": self._format_diagnosis(match, None, [], []),
+                "diagnosis": self._format_diagnosis(match, None, [], [], method="Fiche de référence"),
                 "symptom_tags": tags,
             }
 
@@ -110,6 +110,9 @@ class DiseaseDetectorService:
 
         combined.sort(key=lambda x: x[1], reverse=True)
         top, confidence, method = combined[0]
+        if scan and scan["quality"]["level"] == "Faible":
+            confidence = round(confidence * 0.8, 1)
+            method += " (photo de qualité faible : confiance réduite)"
 
         # si photo seule donne plante_saine mais très faible confiance visuelle, rester prudent
         if scan and not selected and top["id"] == "plante_saine" and scan["features"]["lesion_ratio"] > 15:
@@ -133,13 +136,27 @@ class DiseaseDetectorService:
                 "top_confidence": scan["top_confidence"],
                 "probabilities": scan["probabilities"],
                 "features": scan["features"],
+                "quality": scan["quality"],
                 "model": scan["model"],
             } if scan else None),
-            "diagnosis": self._format_diagnosis(top, confidence, selected, differentials),
+            "diagnosis": self._format_diagnosis(
+                top, confidence, selected, differentials,
+                source={
+                    "reference": "Référentiel phytosanitaire SENEKELA IA (table diseases)",
+                    "image_model": ("OpenCV (features couleur/lésions) + RandomForest entraîné sur 24 000 échantillons"
+                                    if scan else "Aucune photo : symptômes déclarés uniquement"),
+                    "document": "doc_maladies / doc_pesticides",
+                    "updated": "2026-12-28",
+                },
+                method=method,
+            ),
             "symptom_tags": tags,
         }
 
-    def _format_diagnosis(self, disease: dict, confidence, selected: list, differentials: list) -> dict:
+    def _format_diagnosis(self, disease: dict, confidence, selected: list, differentials: list, source=None, method="") -> dict:
+        c = confidence if confidence is not None else 100.0
+        level = "Élevée" if c >= 75 else ("Moyenne" if c >= 55 else "Faible")
+        referral = c < 70 or disease["severity"] in ("Élevé", "Critique") or "Aucune cure" in disease["chemical_treatment"]
         return {
             "id": disease["id"],
             "disease_name": disease["name"],
@@ -147,7 +164,23 @@ class DiseaseDetectorService:
             "crop": ", ".join(disease["crops"]),
             "severity": disease["severity"],
             "confidence_score": confidence,
+            "confidence": {
+                "level": level,
+                "score": c,
+                "label": "Indice de correspondance / modèle (indicatif, pas un diagnostic de laboratoire)",
+                "basis": method or "Référentiel phytosanitaire",
+            },
             "confidence_label": "Indice de confiance (indicatif)" if confidence is not None else "Cas de référence",
+            "source": source or {
+                "reference": "Référentiel phytosanitaire SENEKELA IA (table diseases)",
+                "document": "doc_maladies",
+                "updated": "2026-12-28",
+            },
+            "agent_referral": {
+                "required": bool(referral),
+                "pesticide_warning": True,
+                "message": "⚠️ Avant tout pesticide : consulter un agent agricole ou le service phytosanitaire local pour confirmer le diagnostic, la molécule homologuée au Mali, la dose et le délai avant récolte. En cas de doute, ne pas traiter à l'aveugle.",
+            },
             "symptoms": disease["symptoms"],
             "selected_symptoms": [self._tags[s] for s in selected if s in self._tags],
             "organic_treatment": disease["organic_treatment"],

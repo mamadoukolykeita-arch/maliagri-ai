@@ -6,7 +6,7 @@ import uvicorn
 from dotenv import load_dotenv
 import os
 
-from app.api.routes import prediction, disease, weather, agro
+from app.api.routes import prediction, disease, weather, agro, assistant, markets, alerts
 from app.api.middleware.cors import setup_cors
 
 load_dotenv()
@@ -16,8 +16,8 @@ INDEX_HTML = os.path.join(STATIC_DIR, "index.html")
 
 app = FastAPI(
     title="SENEKELA IA",
-    description="Décision agronomique pour le Mali : référentiel vérifié, recommandations de cultures, climatologie et diagnostic phytosanitaire.",
-    version="3.0.0"
+    description="Assistant agronomique du Mali : référentiel vérifié, recommandations explicables, scan feuille OpenCV, RAG documentaire, calendriers, alertes et prix des marchés.",
+    version="3.1.0"
 )
 
 # Configuration CORS
@@ -28,6 +28,9 @@ app.include_router(agro.router, prefix="/api", tags=["Référentiel & Historique
 app.include_router(prediction.router, prefix="/api/prediction", tags=["Recommandation"])
 app.include_router(disease.router, prefix="/api/disease", tags=["Diagnostic phytosanitaire"])
 app.include_router(weather.router, prefix="/api/weather", tags=["Climatologie"])
+app.include_router(assistant.router, prefix="/api/assistant", tags=["Assistant documentaire RAG"])
+app.include_router(markets.router, prefix="/api/markets", tags=["Prix des marchés"])
+app.include_router(alerts.router, prefix="/api", tags=["Alertes & SMS"])
 
 @app.get("/")
 async def root():
@@ -35,14 +38,14 @@ async def root():
         return FileResponse(INDEX_HTML)
     return {
         "message": "Bienvenue sur SENEKELA IA",
-        "version": "3.0.0",
+        "version": "3.1.0",
         "status": "online",
         "reference": "/api/reference"
     }
 
 @app.get("/health")
 async def health_check():
-    return {"status": "healthy", "service": "SENEKELA IA", "version": "3.0.0"}
+    return {"status": "healthy", "service": "SENEKELA IA", "version": "3.1.0"}
 
 
 @app.get("/{full_path:path}", include_in_schema=False)

@@ -106,10 +106,26 @@ def extract_features(image_bytes: bytes) -> dict:
         edge_density, min(laplacian_var, 2000.0) / 2000.0, hue_mean, saturation_mean, value_mean,
     ], dtype=np.float32)
 
+    # qualité de prise de vue (contrôles déterministes, pas de hasard)
+    quality_issues = []
+    if min(rgb.shape[:2]) < 120:
+        quality_issues.append("Image trop petite")
+    if laplacian_var < 25:
+        quality_issues.append("Photo floue")
+    if value_mean < 0.15:
+        quality_issues.append("Photo trop sombre")
+    if value_mean > 0.96:
+        quality_issues.append("Photo surexposée")
+    if (green_ratio + yellow_ratio + brown_ratio) < 0.20:
+        quality_issues.append("Feuille peu visible (cadrage ou fond)")
+    quality = {"level": "Bon" if not quality_issues else ("Moyen" if len(quality_issues) == 1 else "Faible"),
+               "issues": quality_issues}
+
     # indicateurs lisibles
     return {
         "vector": vector,
         "image": {"width": int(rgb.shape[1]), "height": int(rgb.shape[0])},
+        "quality": quality,
         "indicators": {
             "green_ratio": round(green_ratio * 100, 1),
             "yellow_ratio": round(yellow_ratio * 100, 1),
@@ -172,6 +188,7 @@ class LeafScanner:
             "probabilities": {k: round(v * 100, 2) for k, v in ranked},
             "features": features["indicators"],
             "image": features["image"],
+            "quality": features["quality"],
             "model": self.model_info(),
         }
 
