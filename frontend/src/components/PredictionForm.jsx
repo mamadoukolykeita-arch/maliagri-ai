@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sprout, Calculator, Save, Clock, Download, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { ConfidencePill, SourceBlock, AgentReferral } from './SourceBadge';
+import PageHeader from './PageHeader';
 import { loadReference, saveReference, saveResult, loadResults } from '../lib/referenceCache';
 
 const fmt = (v) => new Intl.NumberFormat('fr-FR').format(Math.round(v || 0)) + ' FCFA';
@@ -60,18 +61,14 @@ export default function PredictionForm({ embedded = false }) {
   return (
     <div className="space-y-6">
       {!embedded && (
-        <div className="card p-6">
-          <p className="text-emerald-700 text-xs font-semibold uppercase tracking-wide mb-1">SENEKELA IA · Recommandation</p>
-          <h2 className="text-2xl font-bold text-[#10241a]">Quelle culture pour ma parcelle ?</h2>
-          <p className="text-sm text-[#63786a] mt-1 max-w-2xl">Calcul basé sur le référentiel agronomique local (région, sol, saison, budget). Les résultats sont indicatifs.</p>
-        </div>
+        <PageHeader eyebrow="Recommandation" title="Quelle culture pour ma parcelle ?" subtitle="Calcul basé sur le référentiel agronomique local (région, sol, saison, budget). Les résultats sont indicatifs." />
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-5 card p-5 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#d9e5da]">
+          <div className="flex items-center gap-2 pb-3 border-b border-[#e6ece3]">
             <Calculator className="w-4 h-4 text-emerald-700" />
-            <h3 className="font-semibold text-[#10241a]">Paramètres</h3>
+            <h3 className="font-semibold text-[#102a20]">Paramètres</h3>
           </div>
           <form onSubmit={analyze} className="space-y-4">
             <div>
@@ -102,7 +99,7 @@ export default function PredictionForm({ embedded = false }) {
                 {(ref.seasons.length ? ref.seasons : ["Hivernage (Saison des pluies)", "Saison sèche fraîche", "Saison sèche chaude"]).map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
-            {error && <div className="text-sm text-red-300 bg-red-50 border border-red-300 rounded-lg p-3">{error}</div>}
+            {error && <div className="text-sm text-red-900 bg-red-50 border border-red-300 rounded-lg p-3">{error}</div>}
             <button type="submit" disabled={loading} className="btn-primary">{loading ? 'Calcul en cours…' : 'Calculer la recommandation'}</button>
           </form>
         </div>
@@ -114,20 +111,20 @@ export default function PredictionForm({ embedded = false }) {
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
                     <p className="text-xs text-emerald-700 font-semibold mb-1">Culture recommandée</p>
-                    <h3 className="text-2xl font-bold text-[#10241a] flex items-center gap-2"><Sprout className="w-6 h-6 text-emerald-700" />{primary.crop}</h3>
-                    <p className="text-sm text-[#63786a] mt-1">{primary.description}</p>
+                    <h3 className="text-2xl font-bold text-[#102a20] flex items-center gap-2"><Sprout className="w-6 h-6 text-emerald-700" />{primary.crop}</h3>
+                    <p className="text-sm text-[#65776c] mt-1">{primary.description}</p>
                   </div>
                   <div className="text-right">
-                    <div className="text-xs text-[#63786a]">Score d'adéquation</div>
+                    <div className="text-xs text-[#65776c]">Score d'adéquation</div>
                     <div className="text-2xl font-bold text-emerald-800">{primary.compatibility_score}/100</div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
-                  <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a]">Rendement estimé</div><div className="font-semibold text-[#10241a] mt-1">{primary.yield_per_ha_tons} t/ha</div><div className="text-[11px] text-[#7b8e81]">Total {primary.total_yield_tons} t</div></div>
-                  <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a]">Revenu estimé</div><div className="font-semibold text-emerald-800 mt-1">{fmt(primary.estimated_revenue_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">{num(primary.market_price_per_kg_fcfa)} FCFA/kg</div></div>
-                  <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a]">Coût estimé</div><div className="font-semibold text-[#10241a] mt-1">{fmt(primary.estimated_cost_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">{primary.duration_days} jours</div></div>
-                  <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a]">Bénéfice net</div><div className={`font-semibold mt-1 ${primary.estimated_net_profit_fcfa >= 0 ? 'text-amber-300' : 'text-red-300'}`}>{fmt(primary.estimated_net_profit_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">ROI {primary.roi_percentage}%</div></div>
+                  <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c]">Rendement estimé</div><div className="font-semibold text-[#102a20] mt-1">{primary.yield_per_ha_tons} t/ha</div><div className="text-[11px] text-[#7b8e81]">Total {primary.total_yield_tons} t</div></div>
+                  <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c]">Revenu estimé</div><div className="font-semibold text-emerald-800 mt-1">{fmt(primary.estimated_revenue_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">{num(primary.market_price_per_kg_fcfa)} FCFA/kg</div></div>
+                  <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c]">Coût estimé</div><div className="font-semibold text-[#102a20] mt-1">{fmt(primary.estimated_cost_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">{primary.duration_days} jours</div></div>
+                  <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c]">Bénéfice net</div><div className={`font-semibold mt-1 ${primary.estimated_net_profit_fcfa >= 0 ? 'text-[#b87b19]' : 'text-red-900'}`}>{fmt(primary.estimated_net_profit_fcfa)}</div><div className="text-[11px] text-[#7b8e81]">ROI {primary.roi_percentage}%</div></div>
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -141,8 +138,8 @@ export default function PredictionForm({ embedded = false }) {
 
                 {primary.warnings?.length > 0 && (
                   <div className="mt-4 bg-amber-50 border border-amber-300 rounded-lg p-3">
-                    <div className="text-xs font-semibold text-amber-300 mb-1">Points d'attention</div>
-                    <ul className="text-xs text-amber-100/90 space-y-1 list-disc pl-4">{primary.warnings.map((w,i)=><li key={i}>{w}</li>)}</ul>
+                    <div className="text-xs font-semibold text-[#b87b19] mb-1">Points d'attention</div>
+                    <ul className="text-xs text-[#5c3d0c] space-y-1 list-disc pl-4">{primary.warnings.map((w,i)=><li key={i}>{w}</li>)}</ul>
                   </div>
                 )}
 
@@ -163,28 +160,28 @@ export default function PredictionForm({ embedded = false }) {
               </div>
 
               <div className="card p-5">
-                <h4 className="font-semibold text-[#10241a] mb-3">Autres cultures adaptées</h4>
+                <h4 className="font-semibold text-[#102a20] mb-3">Autres cultures adaptées</h4>
                 <div className="space-y-2">
                   {result.all_recommendations.slice(1).map((c) => (
-                    <div key={c.crop} className="flex items-center justify-between gap-3 bg-[#f6f9f6] rounded-lg p-3">
+                    <div key={c.crop} className="flex items-center justify-between gap-3 bg-[#f7f9f5] rounded-lg p-3">
                       <div>
                         <div className="font-medium text-[#172b20]">{c.rank}. {c.crop} <span className="text-xs text-[#7b8e81]">· {c.category}</span></div>
-                        <div className="text-xs text-[#63786a] mt-0.5">Rendement {c.yield_per_ha_tons} t/ha · Bénéfice {fmt(c.estimated_net_profit_fcfa)}{!c.budget_covered ? ' · budget insuffisant' : ''}</div>
+                        <div className="text-xs text-[#65776c] mt-0.5">Rendement {c.yield_per_ha_tons} t/ha · Bénéfice {fmt(c.estimated_net_profit_fcfa)}{!c.budget_covered ? ' · budget insuffisant' : ''}</div>
                       </div>
                       <div className="text-sm font-semibold text-emerald-800">{c.compatibility_score}/100</div>
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 bg-[#f6f9f6] rounded-lg p-3 text-xs text-[#3f5648]">
-                  <span className="text-[#63786a]">Fenêtre de semis :</span> <span className="text-[#10241a] font-medium">{result.sowing_window}</span>
+                <div className="mt-4 bg-[#f7f9f5] rounded-lg p-3 text-xs text-[#3f5648]">
+                  <span className="text-[#65776c]">Fenêtre de semis :</span> <span className="text-[#102a20] font-medium">{result.sowing_window}</span>
                 </div>
-                {result.cautions?.length > 0 && <div className="mt-2 text-xs text-amber-200/90">{result.cautions.join(' ')}</div>}
+                {result.cautions?.length > 0 && <div className="mt-2 text-xs text-[#8a5a10]">{result.cautions.join(' ')}</div>}
                 <p className="text-xs text-[#7b8e81] mt-3">{result.regional_insight}</p>
                 <p className="text-[11px] text-[#7b8e81] mt-1">Méthode : {result.method?.name} · Référentiel {result.method?.reference_version} ({result.method?.updated}).</p>
               </div>
             </>
           ) : (
-            <div className="card p-10 text-center text-[#63786a]">
+            <div className="card p-10 text-center text-[#65776c]">
               <Sprout className="w-10 h-10 text-emerald-500 mx-auto mb-3" />
               <p>Renseignez la parcelle puis lancez le calcul.</p>
             </div>
@@ -194,13 +191,13 @@ export default function PredictionForm({ embedded = false }) {
 
       <div className="card p-5">
         <div className="flex items-center justify-between gap-3 mb-3">
-          <h3 className="font-semibold text-[#10241a] flex items-center gap-2"><Clock className="w-4 h-4 text-emerald-700" />Historique des analyses</h3>
+          <h3 className="font-semibold text-[#102a20] flex items-center gap-2"><Clock className="w-4 h-4 text-emerald-700" />Historique des analyses</h3>
           <a href="/api/analyses/export.csv" className="btn-secondary inline-flex items-center gap-2"><Download className="w-3.5 h-3.5" />Exporter CSV</a>
         </div>
-        {history.length === 0 ? <p className="text-sm text-[#63786a]">Aucune analyse enregistrée.</p> : (
+        {history.length === 0 ? <p className="text-sm text-[#65776c]">Aucune analyse enregistrée.</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="text-left text-[#63786a] border-b border-[#d9e5da]">
+              <thead><tr className="text-left text-[#65776c] border-b border-[#e6ece3]">
                 <th className="py-2 pr-3">Date</th><th className="py-2 pr-3">Région</th><th className="py-2 pr-3">Culture</th><th className="py-2 pr-3">Score</th><th className="py-2">Bénéfice net</th>
               </tr></thead>
               <tbody>

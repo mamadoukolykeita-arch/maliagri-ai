@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Send, Volume2, VolumeX, BookOpen, MessageCircle, ExternalLink, WifiOff } from 'lucide-react';
 import { ConfidencePill, AgentReferral, SourceBlock } from './SourceBadge';
+import PageHeader from './PageHeader';
 
 const QUICK = [
   'Quand semer le maïs à Sikasso ?',
@@ -78,11 +79,7 @@ export default function VoiceAssistant() {
 
   return (
     <div className="space-y-6">
-      <div className="card p-6">
-        <p className="text-emerald-700 text-xs font-semibold uppercase tracking-wide mb-1">SENEKELA IA · Assistant vocal RAG</p>
-        <h2 className="text-2xl font-bold text-[#10241a]">Posez votre question agricole</h2>
-        <p className="text-sm text-[#63786a] mt-1 max-w-3xl">Parlez ou écrivez : l'assistant recherche dans les <span className="text-[#24382c]">documents vérifiés</span> du référentiel (calendriers, sols, irrigation, maladies, météo, prix) et cite ses sources avec un niveau de confiance. Aucune réponse inventée.</p>
-      </div>
+      <PageHeader eyebrow="Assistant vocal · RAG" title="Posez votre question agricole" subtitle="Parlez ou écrivez : l'assistant recherche dans les documents vérifiés du référentiel (calendriers, sols, irrigation, maladies, météo, prix) et cite ses sources avec un niveau de confiance. Aucune réponse inventée." />
 
       {offline && <div className="rounded-lg p-3 text-xs bg-sky-50 border border-sky-300 text-sky-900 flex items-center gap-2"><WifiOff className="w-4 h-4" />Mode hors ligne : l'assistant RAG nécessite une connexion pour interroger les documents.</div>}
 
@@ -91,7 +88,7 @@ export default function VoiceAssistant() {
           <div className="flex gap-2">
             <input className="input flex-1" placeholder="Ex. Quand semer le riz à Ségou ?" value={question} onChange={e => setQuestion(e.target.value)} />
             <button type="button" onClick={toggleMic}
-              className={`px-4 rounded-xl border flex items-center justify-center gap-2 text-sm font-semibold transition-colors ${listening ? 'bg-red-600 border-red-500 text-white animate-pulse' : 'bg-[#f6f9f6] border-emerald-300 text-emerald-800 hover:bg-emerald-50'}`}
+              className={`px-4 rounded-xl border flex items-center justify-center gap-2 text-sm font-semibold transition-colors ${listening ? 'bg-red-600 border-red-500 text-white animate-pulse' : 'bg-[#f7f9f5] border-emerald-300 text-emerald-800 hover:bg-emerald-50'}`}
               title={speechSupported ? 'Poser la question à la voix' : 'Reconnaissance vocale non supportée'}>
               {listening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
             </button>
@@ -99,16 +96,16 @@ export default function VoiceAssistant() {
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-2">
-              {QUICK.map(q => <button type="button" key={q} onClick={() => { setQuestion(q); ask(q); }} className="chip bg-[#f6f9f6] border-[#d9e5da]/60 text-[#3f5648] hover:border-emerald-500 hover:text-[#10241a] text-[11px]">{q}</button>)}
+              {QUICK.map(q => <button type="button" key={q} onClick={() => { setQuestion(q); ask(q); }} className="chip bg-[#f7f9f5] border-[#e6ece3] text-[#3f5648] hover:border-emerald-500 hover:text-[#102a20] text-[11px]">{q}</button>)}
             </div>
             <button type="button" onClick={() => { setSpeak(s => !s); if (speak && 'speechSynthesis' in window) window.speechSynthesis.cancel(); }}
-              className="chip bg-[#f6f9f6] border-[#d9e5da]/60 text-[#3f5648] hover:text-[#10241a] text-[11px]">
+              className="chip bg-[#f7f9f5] border-[#e6ece3] text-[#3f5648] hover:text-[#102a20] text-[11px]">
               {speak ? <Volume2 className="w-3.5 h-3.5 mr-1" /> : <VolumeX className="w-3.5 h-3.5 mr-1" />}
               Réponse vocale {speak ? 'activée' : 'désactivée'}
             </button>
           </div>
           {listening && <p className="text-xs text-emerald-800">🎙️ Écoute en cours… parlez en français.</p>}
-          {error && <div className="text-xs text-red-300 bg-red-50 border border-red-300 rounded-lg p-2.5">{error}</div>}
+          {error && <div className="text-xs text-red-900 bg-red-50 border border-red-300 rounded-lg p-2.5">{error}</div>}
         </form>
       </div>
 
@@ -117,12 +114,12 @@ export default function VoiceAssistant() {
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
               <p className="text-xs text-emerald-700 font-semibold mb-1 flex items-center gap-1.5"><MessageCircle className="w-3.5 h-3.5" />Question</p>
-              <h3 className="text-lg font-bold text-[#10241a]">{answer.question}</h3>
+              <h3 className="text-lg font-bold text-[#102a20]">{answer.question}</h3>
             </div>
             <ConfidencePill confidence={answer.confidence} />
           </div>
 
-          <div className="bg-[#f6f9f6] rounded-lg p-4 text-sm text-[#172b20] leading-relaxed whitespace-pre-line">{answer.answer}</div>
+          <div className="bg-[#f7f9f5] rounded-lg p-4 text-sm text-[#172b20] leading-relaxed whitespace-pre-line">{answer.answer}</div>
 
           <AgentReferral referral={answer.agent_referral} />
 
@@ -130,9 +127,9 @@ export default function VoiceAssistant() {
             <div className="text-xs font-semibold text-emerald-800 mb-2 flex items-center gap-1.5"><BookOpen className="w-4 h-4" />Sources citées ({answer.sources?.length || 0})</div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               {(answer.sources || []).map((s, i) => (
-                <div key={`${s.document_id}-${i}`} className="bg-[#f6f9f6] rounded-lg p-3 text-xs space-y-1">
+                <div key={`${s.document_id}-${i}`} className="bg-[#f7f9f5] rounded-lg p-3 text-xs space-y-1">
                   <div className="font-semibold text-[#172b20]">{s.title}</div>
-                  <div className="text-[#63786a]">{s.source} · {s.date}</div>
+                  <div className="text-[#65776c]">{s.source} · {s.date}</div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="chip bg-emerald-50/50 border-emerald-300 text-emerald-800 text-[10px]">Pertinence {s.relevance}%</span>
                     {s.url && <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-emerald-700 hover:underline text-[11px]"><ExternalLink className="w-3 h-3" />Document externe</a>}
@@ -147,14 +144,14 @@ export default function VoiceAssistant() {
 
       <div className="card p-5">
         <button onClick={() => setShowDocs(s => !s)} className="flex items-center justify-between w-full text-left">
-          <span className="font-semibold text-[#10241a] flex items-center gap-2"><BookOpen className="w-4 h-4 text-emerald-700" />Documents vérifiés indexés ({docs.length})</span>
+          <span className="font-semibold text-[#102a20] flex items-center gap-2"><BookOpen className="w-4 h-4 text-emerald-700" />Documents vérifiés indexés ({docs.length})</span>
           <span className="text-xs text-emerald-700">{showDocs ? 'Masquer' : 'Afficher'}</span>
         </button>
         {showDocs && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-4">
-            {docs.map(d => <div key={d.id} className="bg-[#f6f9f6] rounded-lg p-3 text-xs">
+            {docs.map(d => <div key={d.id} className="bg-[#f7f9f5] rounded-lg p-3 text-xs">
               <div className="font-semibold text-[#172b20]">{d.title}</div>
-              <div className="text-[#63786a] mt-0.5">{d.category} · {d.source} · {d.date}</div>
+              <div className="text-[#65776c] mt-0.5">{d.category} · {d.source} · {d.date}</div>
             </div>)}
           </div>
         )}

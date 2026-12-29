@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import PageHeader from './PageHeader';
 import { CalendarDays, Bell, MessageSquare, CloudRain, Thermometer, MapPin, CheckCircle2, AlertTriangle, WifiOff } from 'lucide-react';
 import { ConfidencePill, AgentReferral, SourceBlock } from './SourceBadge';
 import MaliMap from './MaliMap';
@@ -99,26 +100,20 @@ export default function CalendarAlerts() {
 
   return (
     <div className="space-y-6">
-      <div className="card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <p className="text-emerald-700 text-xs font-semibold uppercase tracking-wide mb-1">SENEKELA IA · Calendrier & alertes</p>
-          <h2 className="text-2xl font-bold text-[#10241a]">Calendrier cultural et alertes par zone</h2>
-          <p className="text-sm text-[#63786a] mt-1">Fenêtres de semis, repères agroclimatiques et alertes datées avec leur source et leur confiance.</p>
-        </div>
-        <select className="input md:w-56" value={region} onChange={e => setRegion(e.target.value)}>
+      <PageHeader eyebrow="Calendrier & alertes" title="Calendrier cultural et alertes par zone" subtitle="Fenêtres de semis, repères agroclimatiques et alertes datées avec leur source et leur confiance."
+        aside={<select className="input md:w-56" value={region} onChange={e => setRegion(e.target.value)}>
           {(ref.regions || []).map(r => <option key={r.name} value={r.name}>{r.name}</option>)}
-        </select>
-      </div>
+        </select>} />
 
       {offline && <div className="rounded-lg p-3 text-xs bg-sky-50 border border-sky-300 text-sky-900 flex items-center gap-2"><WifiOff className="w-4 h-4" />Mode hors ligne : le calendrier et les repères déjà chargés restent consultables ; les alertes en direct et les SMS nécessitent une connexion.</div>}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-6 space-y-4">
           <div className="card p-5">
-            <h3 className="font-semibold text-[#10241a] mb-3 flex items-center gap-2"><CalendarDays className="w-4 h-4 text-emerald-700" />Calendrier cultural · {region}</h3>
+            <h3 className="font-semibold text-[#102a20] mb-3 flex items-center gap-2"><CalendarDays className="w-4 h-4 text-emerald-700" />Calendrier cultural · {region}</h3>
             <div className="space-y-2">
               {Object.entries(calendar).map(([season, txt]) => (
-                <div key={season} className="bg-[#f6f9f6] rounded-lg p-3">
+                <div key={season} className="bg-[#f7f9f5] rounded-lg p-3">
                   <div className="text-xs text-emerald-800 font-semibold">{season}</div>
                   <div className="text-sm text-[#24382c] mt-0.5">{txt}</div>
                 </div>
@@ -126,22 +121,22 @@ export default function CalendarAlerts() {
             </div>
             {reg && (
               <div className="grid grid-cols-2 gap-3 mt-4">
-                <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a] flex items-center gap-1"><CloudRain className="w-3 h-3" />Pluie annuelle</div><div className="font-semibold mt-1 text-sm">{reg.rainfall_min_mm}–{reg.rainfall_max_mm} mm</div></div>
-                <div className="bg-[#f6f9f6] rounded-lg p-3"><div className="text-[11px] text-[#63786a] flex items-center gap-1"><Thermometer className="w-3 h-3" />Temp. moyenne</div><div className="font-semibold mt-1 text-sm">{reg.temp_c} °C</div></div>
-                <div className="bg-[#f6f9f6] rounded-lg p-3 col-span-2"><div className="text-[11px] text-[#63786a] flex items-center gap-1"><MapPin className="w-3 h-3" />Zone & saison</div><div className="text-sm mt-1">{reg.zone} · {reg.season_start} → {reg.season_end} (~{reg.growing_days} j)</div></div>
+                <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c] flex items-center gap-1"><CloudRain className="w-3 h-3" />Pluie annuelle</div><div className="font-semibold mt-1 text-sm">{reg.rainfall_min_mm}–{reg.rainfall_max_mm} mm</div></div>
+                <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c] flex items-center gap-1"><Thermometer className="w-3 h-3" />Temp. moyenne</div><div className="font-semibold mt-1 text-sm">{reg.temp_c} °C</div></div>
+                <div className="bg-[#f7f9f5] rounded-lg p-3 col-span-2"><div className="text-[11px] text-[#65776c] flex items-center gap-1"><MapPin className="w-3 h-3" />Zone & saison</div><div className="text-sm mt-1">{reg.zone} · {reg.season_start} → {reg.season_end} (~{reg.growing_days} j)</div></div>
               </div>
             )}
             <p className="text-[11px] text-[#7b8e81] mt-3">Source : calendrier cultural régional SENEKELA IA (référentiel {ref.version || 'v3.1'}, mis à jour {ref.updated || '2026-12-28'}). Confiance : élevée pour les repères saisonniers, indicative pour le calendrier réel de l'année.</p>
           </div>
 
           <div className="card p-5">
-            <h3 className="font-semibold text-[#10241a] mb-3 flex items-center gap-2"><Bell className="w-4 h-4 text-emerald-700" />Alertes pour {region}</h3>
+            <h3 className="font-semibold text-[#102a20] mb-3 flex items-center gap-2"><Bell className="w-4 h-4 text-emerald-700" />Alertes pour {region}</h3>
             {alerts?.alerts?.length ? (
               <div className="space-y-3">
                 {alerts.alerts.map(a => (
-                  <div key={a.id} className="bg-[#f6f9f6] rounded-lg p-3 border border-[#e2ebe3] space-y-2">
+                  <div key={a.id} className="bg-[#f7f9f5] rounded-lg p-3 border border-[#e2ebe3] space-y-2">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <div className="font-semibold text-sm text-[#10241a]">{a.title}</div>
+                      <div className="font-semibold text-sm text-[#102a20]">{a.title}</div>
                       <span className={`chip ${SEVERITY[a.severity] || SEVERITY['Info']}`}>{a.severity}</span>
                     </div>
                     <p className="text-xs text-[#3f5648]">{a.message}</p>
@@ -151,19 +146,19 @@ export default function CalendarAlerts() {
                       <span className="chip bg-slate-100 border-slate-300 text-slate-600">{a.category}</span>
                     </div>
                     <div className="text-[11px] text-[#7b8e81]">Source : {a.source?.name} ({a.source?.updated})</div>
-                    {a.agent_referral?.required && <div className="text-[11px] text-amber-300 flex items-start gap-1.5"><AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{a.agent_referral.message}</div>}
+                    {a.agent_referral?.required && <div className="text-[11px] text-[#b87b19] flex items-start gap-1.5"><AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />{a.agent_referral.message}</div>}
                   </div>
                 ))}
               </div>
-            ) : <p className="text-sm text-[#63786a]">{offline ? 'Alertes indisponibles hors ligne.' : 'Chargement des alertes…'}</p>}
+            ) : <p className="text-sm text-[#65776c]">{offline ? 'Alertes indisponibles hors ligne.' : 'Chargement des alertes…'}</p>}
             <p className="text-[11px] text-[#7b8e81] mt-3">{alerts?.official_source || 'Pour les avis officiels : Direction Nationale de la Météorologie du Mali (DNM).'}</p>
           </div>
         </div>
 
         <div className="lg:col-span-6 space-y-4">
           <div className="card p-5">
-            <h3 className="font-semibold text-[#10241a] mb-2 flex items-center gap-2"><MessageSquare className="w-4 h-4 text-emerald-700" />Alertes par SMS</h3>
-            <p className="text-xs text-[#63786a] mb-3">Recevez les alertes de votre zone sur votre téléphone. Consentement explicite obligatoire, désinscription à tout moment.</p>
+            <h3 className="font-semibold text-[#102a20] mb-2 flex items-center gap-2"><MessageSquare className="w-4 h-4 text-emerald-700" />Alertes par SMS</h3>
+            <p className="text-xs text-[#65776c] mb-3">Recevez les alertes de votre zone sur votre téléphone. Consentement explicite obligatoire, désinscription à tout moment.</p>
             {smsStatus && (
               <div className={`rounded-lg p-3 text-xs mb-4 border flex items-start gap-2 ${smsStatus.configured ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-amber-50 border-amber-300 text-amber-900'}`}>
                 {smsStatus.configured ? <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" /> : <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />}
@@ -179,7 +174,7 @@ export default function CalendarAlerts() {
                 <label className="label">Types d'alertes</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {ALERT_TYPES.map(t => (
-                    <label key={t.id} className="flex items-center gap-2 text-xs text-[#3f5648] bg-[#f6f9f6] rounded-lg p-2.5 border border-[#d9e5da] cursor-pointer">
+                    <label key={t.id} className="flex items-center gap-2 text-xs text-[#3f5648] bg-[#f7f9f5] rounded-lg p-2.5 border border-[#e6ece3] cursor-pointer">
                       <input type="checkbox" className="accent-emerald-500" checked={types.includes(t.id)} onChange={() => toggleType(t.id)} />
                       {t.label}
                     </label>
@@ -190,14 +185,14 @@ export default function CalendarAlerts() {
                 <input type="checkbox" className="mt-0.5 accent-emerald-500" checked={consent} onChange={e => setConsent(e.target.checked)} />
                 <span>J'accepte de recevoir des SMS d'alertes agricoles de SENEKELA IA au numéro indiqué.</span>
               </label>
-              {error && <div className="text-xs text-red-300 bg-red-50 border border-red-300 rounded-lg p-2.5">{error}</div>}
-              {notice && <div className="text-xs text-emerald-800 bg-emerald-50 border border-[#d9e5da] rounded-lg p-2.5">{notice}</div>}
+              {error && <div className="text-xs text-red-900 bg-red-50 border border-red-300 rounded-lg p-2.5">{error}</div>}
+              {notice && <div className="text-xs text-emerald-800 bg-emerald-50 border border-[#e6ece3] rounded-lg p-2.5">{notice}</div>}
               <div className="flex gap-2">
                 <button type="submit" className="btn-primary">Activer les alertes SMS</button>
                 <button type="button" onClick={unsubscribe} className="btn-secondary shrink-0">Se désabonner</button>
               </div>
             </form>
-            {preview && <div className="mt-4 bg-[#f6f9f6] rounded-lg p-3 text-xs text-[#3f5648] border border-[#d9e5da]"><div className="text-emerald-800 font-semibold mb-1">Aperçu du SMS (non envoyé si non configuré)</div>{preview}</div>}
+            {preview && <div className="mt-4 bg-[#f7f9f5] rounded-lg p-3 text-xs text-[#3f5648] border border-[#e6ece3]"><div className="text-emerald-800 font-semibold mb-1">Aperçu du SMS (non envoyé si non configuré)</div>{preview}</div>}
           </div>
           <SourceBlock source={{ 'Stockage': 'Base SQLite locale (sms_subscribers)', 'Confidentialité': 'Consentement explicite, aucun numéro partagé', 'Note': smsStatus?.message || 'Vérification du service…' }} />
         </div>

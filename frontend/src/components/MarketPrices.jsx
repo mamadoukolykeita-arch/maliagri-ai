@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import PageHeader from './PageHeader';
 import { Store, CalendarClock, Search, AlertTriangle } from 'lucide-react';
 import { ConfidencePill, AgentReferral } from './SourceBadge';
 import { loadReference, saveReference } from '../lib/referenceCache';
@@ -48,11 +49,7 @@ export default function MarketPrices() {
 
   return (
     <div className="space-y-6">
-      <div className="card p-6">
-        <p className="text-emerald-700 text-xs font-semibold uppercase tracking-wide mb-1">SENEKELA IA · Marchés</p>
-        <h2 className="text-2xl font-bold text-[#10241a]">Prix des marchés par région</h2>
-        <p className="text-sm text-[#63786a] mt-1">Prix producteurs indicatifs en FCFA/kg, avec marché de référence et date de relevé indiqués pour chaque ligne.</p>
-      </div>
+      <PageHeader eyebrow="Marchés" title="Prix des marchés par région" subtitle="Prix producteurs indicatifs en FCFA/kg, avec marché de référence et date de relevé indiqués pour chaque ligne." />
 
       <div className="card p-4 flex flex-col sm:flex-row gap-3 items-end">
         <div className="flex-1">
@@ -69,7 +66,7 @@ export default function MarketPrices() {
             {(ref.crops || []).map(c => <option key={c.name} value={c.name}>{c.name}</option>)}
           </select>
         </div>
-        <div className="text-xs text-[#63786a] flex items-center gap-1.5 pb-3"><Search className="w-3.5 h-3.5" />{data?.count ?? rows.length} relevé(s)</div>
+        <div className="text-xs text-[#65776c] flex items-center gap-1.5 pb-3"><Search className="w-3.5 h-3.5" />{data?.count ?? rows.length} relevé(s)</div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -80,7 +77,7 @@ export default function MarketPrices() {
       <div className="card p-5 overflow-x-auto">
         {rows.length ? (
           <table className="w-full text-sm">
-            <thead><tr className="text-left text-[#63786a] border-b border-[#d9e5da] text-xs">
+            <thead><tr className="text-left text-[#65776c] border-b border-[#e6ece3] text-xs">
               <th className="py-2 pr-3">Région</th><th className="py-2 pr-3">Culture</th><th className="py-2 pr-3">Marché</th>
               <th className="py-2 pr-3">Prix / kg</th><th className="py-2 pr-3">Date de relevé</th><th className="py-2">Source</th>
             </tr></thead>
@@ -90,18 +87,18 @@ export default function MarketPrices() {
                   <td className="py-2.5 pr-3 font-medium text-[#172b20]">{p.region}</td>
                   <td className="py-2.5 pr-3 text-emerald-800 font-medium">{p.crop}</td>
                   <td className="py-2.5 pr-3 text-[#3f5648]">{p.market}</td>
-                  <td className="py-2.5 pr-3 text-[#10241a] font-semibold">{fmt(p.price_fcfa_kg)}</td>
+                  <td className="py-2.5 pr-3 text-[#102a20] font-semibold">{fmt(p.price_fcfa_kg)}</td>
                   <td className="py-2.5 pr-3 text-[#3f5648] flex items-center gap-1"><CalendarClock className="w-3.5 h-3.5 text-[#7b8e81]" />{p.survey_date}</td>
-                  <td className="py-2.5 text-xs text-[#63786a]">{p.source}</td>
+                  <td className="py-2.5 text-xs text-[#65776c]">{p.source}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        ) : <p className="text-sm text-[#63786a] py-6 text-center">Aucun relevé pour ces filtres.</p>}
+        ) : <p className="text-sm text-[#65776c] py-6 text-center">Aucun relevé pour ces filtres.</p>}
       </div>
 
       <div className="card p-4 space-y-3">
-        <div className="text-xs text-[#3f5648] flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />{data?.source_note || 'Prix indicatifs de planification ; vérifier le cours du jour au marché local.'}</div>
+        <div className="text-xs text-[#3f5648] flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-[#b87b19] mt-0.5 shrink-0" />{data?.source_note || 'Prix indicatifs de planification ; vérifier le cours du jour au marché local.'}</div>
         <AgentReferral referral={{ required: true, message: data?.agent_referral || 'Avant une vente importante, confirmer le cours du jour auprès d\'une coopérative, d\'un commerçant agréé ou d\'un agent agricole local.' }} />
         <p className="text-[11px] text-[#7b8e81]">Méthode : référentiel de planification v3.1 (ajustements indicatifs par zone par rapport aux prix de base des cultures). Pas un relevé officiel en temps réel.</p>
       </div>
