@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: maliagri-ai
+    name: senekela-ia
     runtime: docker
     plan: free
     autoDeploy: true

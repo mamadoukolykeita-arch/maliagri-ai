@@ -1,9 +1,66 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PageHeader from './PageHeader';
 import { QRCodeSVG } from 'qrcode.react';
-import { BookOpen, Copy, Check, Sprout, Activity, CloudSun, ShieldCheck, Share2, Smartphone, Store, Mic, CalendarDays, WifiOff, MessageSquare, PhoneCall } from 'lucide-react';
+import { BookOpen, Copy, Check, Sprout, Activity, CloudSun, ShieldCheck, Share2, Smartphone, Store, Mic, CalendarDays, WifiOff, MessageSquare, PhoneCall, Cpu, Loader2 } from 'lucide-react';
 
-const PERMANENT_URL = 'https://maliagri-ai.onrender.com';
+const PERMANENT_URL = 'https://senekela-ia.onrender.com';
+
+function ModelsPanel() {
+  const [models, setModels] = useState(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/models')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('indisponible'))))
+      .then((d) => { if (alive) setModels(d); })
+      .catch(() => { if (alive) setError(true); });
+    return () => { alive = false; };
+  }, []);
+
+  if (error || !models) {
+    return (
+      <div className="card p-5">
+        <h3 className="font-semibold text-[#102a20] mb-2 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-700" />Modèles entraînés</h3>
+        <p className="text-xs text-[#65776c] flex items-center gap-2">
+          {!error && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+          {error ? 'Informations sur les modèles momentanément indisponibles.' : 'Chargement des métriques…'}
+        </p>
+      </div>
+    );
+  }
+
+  const leaf = models.leaf_disease || {};
+  const crop = models.crop_type || {};
+  const yieldM = models.crop_yield || {};
+  const pct = (v) => (typeof v === 'number' ? `${Math.round(v * 1000) / 10} %` : '—');
+  const nb = (v) => (typeof v === 'number' ? v.toLocaleString('fr-FR') : '—');
+
+  const rows = [
+    { label: 'Scan de feuille (OpenCV)', value: `${nb(leaf.n_samples)} échantillons · ${pct(leaf.accuracy_test)}`, sub: leaf.model || '—' },
+    { label: 'Choix de culture', value: `${nb(crop.n_samples)} échantillons · ${pct(crop.accuracy_test)}`, sub: crop.model || '—' },
+    { label: 'Rendement indicatif', value: `R² ${yieldM.r2 ?? '—'} · MAE ${yieldM.mae_t_ha ?? '—'} t/ha`, sub: yieldM.model || '—' },
+  ];
+
+  return (
+    <div className="card p-5">
+      <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-700" />Modèles entraînés · v{models.version || '5.0.0'}</h3>
+      <p className="text-[11px] text-[#65776c] mb-3">Métriques réelles sur jeux de test (données synthétiques calibrées).</p>
+      <div className="space-y-2.5">
+        {rows.map((r) => (
+          <div key={r.label} className="soft-panel rounded-xl px-3 py-2.5">
+            <div className="text-xs font-semibold text-[#102a20]">{r.label}</div>
+            <div className="text-xs text-emerald-800 font-semibold mt-0.5">{r.value}</div>
+            <div className="text-[10px] text-[#65776c] mt-0.5">{r.sub}</div>
+          </div>
+        ))}
+      </div>
+      <p className="text-[11px] text-[#7b8e81] mt-3 leading-relaxed">
+        {models.honesty_note || 'Résultats indicatifs : ne remplacent pas de vraies photos étiquetées, des essais de terrain ou l’avis d’un agent agricole.'}
+      </p>
+    </div>
+  );
+}
 
 export default function Documentation() {
   const [copied, setCopied] = useState(false);
@@ -22,11 +79,11 @@ export default function Documentation() {
           <div className="card p-5">
             <h3 className="font-semibold text-[#102a20] mb-4 flex items-center gap-2"><BookOpen className="w-4 h-4 text-emerald-700" />Comment ça marche</h3>
             <div className="space-y-3 text-sm text-[#24382c]">
-              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">1</span><p><span className="font-medium text-[#102a20]">Recommandation :</span> région, sol, surface, budget et saison → score, rendement, coût/revenu/bénéfice, fenêtre de semis, source et confiance, avec enregistrement et export CSV.</p></div>
-              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">2</span><p><span className="font-medium text-[#102a20]">Diagnostic / scan feuille :</span> importez une photo (OpenCV + modèle entraîné sur 24 000 échantillons), ajoutez des symptômes si besoin → probabilités, indicateurs visuels, qualité de la photo, traitements et orientation agent.</p></div>
-              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">3</span><p><span className="font-medium text-[#102a20]">Calendrier & alertes :</span> fenêtres de semis par zone, alertes agroclimatiques datées avec source/confiance, inscription SMS avec consentement (aperçu si le service n'est pas configuré).</p></div>
-              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">4</span><p><span className="font-medium text-[#102a20]">Assistant vocal RAG :</span> posez une question à la voix ou au clavier ; les réponses proviennent uniquement des documents vérifiés indexés, avec citations, pertinence et confiance.</p></div>
-              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">5</span><p><span className="font-medium text-[#102a20]">Météo & Marchés :</span> normale saisonnière (option Open-Meteo en direct) et prix indicatifs par région avec marché et date de relevé.</p></div>
+              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">1</span><p><span className="font-medium text-[#102a20]">Recommandation :</span> région, sol, surface, budget et saison → score, rendement, coût/revenu/bénéfice, fenêtre de semis, source et confiance, avec enregistrement et export CSV.</p></div>
+              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">2</span><p><span className="font-medium text-[#102a20]">Diagnostic / scan feuille :</span> importez une photo (OpenCV + modèle entraîné sur 160 000 échantillons calibrés), ajoutez des symptômes si besoin → probabilités, indicateurs visuels, qualité de la photo, traitements et orientation agent.</p></div>
+              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">3</span><p><span className="font-medium text-[#102a20]">Calendrier & alertes :</span> fenêtres de semis par zone, alertes agroclimatiques datées avec source/confiance, inscription SMS avec consentement (aperçu si le service n'est pas configuré).</p></div>
+              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">4</span><p><span className="font-medium text-[#102a20]">Assistant vocal RAG :</span> posez une question à la voix ou au clavier ; les réponses proviennent uniquement des documents vérifiés indexés, avec citations, pertinence et confiance.</p></div>
+              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">5</span><p><span className="font-medium text-[#102a20]">Météo & Marchés :</span> normale saisonnière (option Open-Meteo en direct) et prix indicatifs par région avec marché et date de relevé.</p></div>
             </div>
           </div>
 
@@ -57,18 +114,20 @@ export default function Documentation() {
 
         <div className="lg:col-span-5 space-y-4">
           <div className="card p-5">
-            <h3 className="font-semibold text-[#102a20] mb-3 flex items-center gap-2"><Share2 className="w-4 h-4 text-emerald-700" />Partager l’application</h3>
-            <p className="text-sm text-[#65776c] mb-4">Lien public (stable) :</p>
+            <h3 className="font-semibold text-[#102a20] mb-3 flex items-center gap-2"><Share2 className="w-4 h-4 text-emerald-700" />Partager SENEKELA IA</h3>
+            <p className="text-sm text-[#65776c] mb-4">Lien public officiel :</p>
             <div className="bg-white rounded-xl p-3 w-fit mx-auto mb-4">
-              <QRCodeSVG value={url} size={180} level="M" includeMargin={false} bgColor="#ffffff" fgColor="#102219" />
+              <QRCodeSVG value={url} size={180} level="M" includeMargin={false} bgColor="#ffffff" fgColor="#0e3b2c" />
             </div>
             <div className="bg-[#f7f9f5] border border-[#e6ece3] rounded-lg p-3 text-xs text-[#24382c] break-all mb-3">{url}</div>
             <button onClick={copy} className="btn-secondary inline-flex items-center gap-2 w-full justify-center">
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               {copied ? 'Lien copié' : 'Copier le lien'}
             </button>
-            <p className="text-[11px] text-[#7b8e81] mt-3 flex items-start gap-2"><Smartphone className="w-3.5 h-3.5 mt-0.5" />Ce lien reste le même (QR code existant compatible).</p>
+            <p className="text-[11px] text-[#7b8e81] mt-3 flex items-start gap-2"><Smartphone className="w-3.5 h-3.5 mt-0.5 shrink-0" />QR code et lien pointent vers le domaine officiel SENEKELA IA. Ajoutez l'application à l'écran d'accueil pour l'utiliser comme une appli.</p>
           </div>
+
+          <ModelsPanel />
         </div>
       </div>
     </div>

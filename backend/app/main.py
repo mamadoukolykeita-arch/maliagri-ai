@@ -4,10 +4,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
 import uvicorn
 from dotenv import load_dotenv
+import json
 import os
+from pathlib import Path
 
 from app.api.routes import prediction, disease, weather, agro, assistant, markets, alerts
 from app.api.middleware.cors import setup_cors
+from app.services.leaf_scanner import leaf_scanner
 
 load_dotenv()
 
@@ -17,7 +20,7 @@ INDEX_HTML = os.path.join(STATIC_DIR, "index.html")
 app = FastAPI(
     title="SENEKELA IA",
     description="Assistant agronomique du Mali : référentiel vérifié, recommandations explicables, scan feuille OpenCV, RAG documentaire, calendriers, alertes et prix des marchés.",
-    version="3.1.0"
+    version="5.0.0"
 )
 
 # Configuration CORS
@@ -38,14 +41,41 @@ async def root():
         return FileResponse(INDEX_HTML)
     return {
         "message": "Bienvenue sur SENEKELA IA",
-        "version": "3.1.0",
+        "version": "5.0.0",
         "status": "online",
         "reference": "/api/reference"
     }
 
 @app.get("/health")
 async def health_check():
-    return {"status": "healthy", "service": "SENEKELA IA", "version": "3.1.0"}
+    return {"status": "healthy", "service": "SENEKELA IA", "version": "5.0.0"}
+
+
+@app.get("/api/models")
+async def models_info():
+    """Métriques réelles et honnêtes des modèles entraînés (données synthétiques calibrées)."""
+    report_path = Path(__file__).resolve().parents[1] / "models_trained" / "training_report.json"
+    report = {}
+    if report_path.is_file():
+        try:
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+        except Exception:
+            report = {}
+    models = report.get("models", {})
+    leaf = leaf_scanner.model_info()
+    return {
+        "version": report.get("version", "5.0.0"),
+        "honesty_note": report.get("honesty_note"),
+        "leaf_disease": {
+            **(models.get("leaf_disease", {})),
+            "available": leaf.get("available", False),
+            "classes": leaf.get("classes", []),
+            "error": leaf.get("error"),
+        },
+        "crop_type": models.get("crop_type", {}),
+        "crop_yield": models.get("crop_yield", {}),
+        "agro_scaler": models.get("agro_scaler", {}),
+    }
 
 
 @app.get("/{full_path:path}", include_in_schema=False)

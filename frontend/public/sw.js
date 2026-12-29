@@ -1,5 +1,5 @@
 // Service worker PWA SENEKELA IA : installation + mode hors ligne sans casser l'API ni les mises à jour.
-const CACHE = 'senekela-v3.1';
+const CACHE = 'senekela-v5.0.0';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 const OFFLINE_API = ['/api/reference', '/api/markets', '/api/alerts', '/api/weather/', '/api/assistant/documents'];
 

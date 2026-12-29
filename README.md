@@ -2,14 +2,14 @@
 
 Assistant agronomique du Mali : **recommandation de cultures**, **scan de feuille (OpenCV)**, **assistant vocal documentaire (RAG)**, **calendrier cultural & alertes par zone**, **prix des marchés datés**, **météo**, **mode hors ligne** et **alertes SMS**.
 
-Lien public stable (compatible QR code existant) : **https://maliagri-ai.onrender.com**
+Lien public officiel : **https://senekela-ia.onrender.com**
 
 ---
 
 ## Fonctionnalités
 
 - **Recommandation de culture** : moteur déterministe et explicable (région, sol, saison, pluviométrie, température, budget) → score, rendement, coût, revenu, bénéfice net, ROI, fenêtre de semis, alertes budget/irrigation, **source + niveau de confiance + orientation agent**, historique SQLite et export CSV.
-- **Diagnostic des maladies par photo (OpenCV + modèle entraîné)** : extraction d'indicateurs visuels (vert/jaune/brun, lésions, taches, bords, netteté, HSV) + `RandomForest` entraîné sur **24 000 échantillons** (8 classes), fusion avec symptômes/culture, contrôle de qualité de la photo, traitements biologique/chimique, prévention, **sources + confiance + orientation vers un agent avant tout pesticide**. Résultat indicatif.
+- **Diagnostic des maladies par photo (OpenCV + modèle entraîné)** : extraction d'indicateurs visuels (vert/jaune/brun, lésions, taches, bords, netteté, HSV) + `HistGradientBoosting` retenu parmi 3 algorithmes sur **160 000 échantillons** (8 classes, précision test ≈ 79,8 %), fusion avec symptômes/culture, contrôle de qualité de la photo, traitements biologique/chimique, prévention, **sources + confiance + orientation vers un agent avant tout pesticide**. Résultat indicatif.
 - **Assistant vocal RAG** : entrée à la voix (Web Speech API `fr-FR`) ou au clavier, réponse vocale optionnelle ; les réponses sont construites **exclusivement à partir des documents vérifiés et données structurées** du référentiel, avec citations (titre, origine, date, pertinence), niveau de confiance et orientation agent (surtout pesticides). Aucune réponse inventée.
 - **Calendrier cultural & alertes par zone** : fenêtres de semis par région et saison, alertes agroclimatiques/phytosanitaires datées (chaleur, pluie, sécheresse, vent, risque foliaire, prudence pesticide, date des prix), chacune avec source et confiance.
 - **Prix des marchés par région** : prix producteurs indicatifs FCFA/kg, marché de référence, **date de relevé**, source et mise en garde (vérifier le cours du jour).
@@ -30,18 +30,25 @@ Pas de `random.choice`, pas de valeurs météo aléatoires, pas de fallback JS q
 
 ---
 
-## Entraînement du modèle de scan
+## Entraînement de tous les modèles (v5)
 
 ```bash
 cd backend
-venv/bin/python scripts/train_leaf_model.py
+venv/bin/python scripts/train_all_models.py
 ```
 
-- Features OpenCV : `backend/app/services/leaf_scanner.py`
-- Script : `backend/scripts/train_leaf_model.py`
-- Modèle : `backend/models_trained/leaf_disease_model.pkl` + `leaf_disease_model_report.json` (précision test ≈ 79 % sur 24 000 échantillons synthétiques calibrés).
+Trois modèles réels sont entraînés, comparés entre plusieurs algorithmes et évalués sur jeu de test :
 
-Pour une précision terrain maximale, remplacer les données synthétiques par de **vraies photos étiquetées** par classe puis ré-entraîner.
+| Artefact | Rôle | Jeu | Résultat test |
+| --- | --- | --- | --- |
+| `leaf_disease_model.pkl` | Scan de feuille (12 features OpenCV, 8 classes) | 160 000 | accuracy 0,7978 · macro-F1 0,7975 |
+| `crop_type_model.pkl` | Choix de culture (10 features agro) | 9 000 | accuracy 0,9994 · macro-F1 0,9986 |
+| `crop_yield_model.pkl` | Rendement indicatif (t/ha) | 9 000 | MAE 0,1097 · RMSE 0,2210 · R² 0,9978 |
+
+- Script complet : `backend/scripts/train_all_models.py` ; détails : `backend/models_trained/README.md`.
+- Rapport machine-readable : `backend/models_trained/training_report.json`, consultable via `GET /api/models`.
+- Features OpenCV : `backend/app/services/leaf_scanner.py` ; wrapper agro : `backend/app/models/crop_predictor.py`.
+- Jeux synthétiques calibrés sur le référentiel vérifié : résultats **indicatifs**. Pour une précision terrain maximale, remplacer par de **vraies photos étiquetées** et des relevés de rendement réels puis ré-entraîner.
 
 ---
 
@@ -54,10 +61,10 @@ venv/bin/python -m uvicorn app.main:app --reload --port 8000
 ```
 
 Développement frontend : `cd frontend && npm run dev`
-Tests : `cd backend && venv/bin/python -m unittest discover -s tests -v` (12 tests)
+Tests : `cd backend && venv/bin/python -m unittest discover -s tests -v`
 
 ---
 
 ## Déploiement
 
-Render construit l'image Docker (`Dockerfile`) depuis ce dépôt et sert l'API + le frontend sur le même port. Le service conserve `maliagri-ai` et l'URL stable `https://maliagri-ai.onrender.com`. Détails : `DEPLOY_CLOUD.md`, `LIEN_PARTAGE.txt`.
+Render construit l'image Docker (`Dockerfile`) depuis ce dépôt et sert l'API + le frontend sur le même port. Le service s'appelle `senekela-ia` et l'URL officielle est `https://senekela-ia.onrender.com`. Détails : `DEPLOY_CLOUD.md`, `LIEN_PARTAGE.txt`.

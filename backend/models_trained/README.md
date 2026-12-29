@@ -1,16 +1,46 @@
-# Modèles SENEKELA IA
+# Modèles entraînés SENEKELA IA — v5.0.0
 
-## Modèle utilisé : scan de feuille
+Script unique de (ré)entraînement : `backend/scripts/train_all_models.py`
+(`cd backend && venv/bin/python scripts/train_all_models.py`).
+Rapport complet et métriques réelles : `training_report.json` (exposé par `GET /api/models`).
 
-- `leaf_disease_model.pkl` : RandomForest entraîné sur **24 000 échantillons** (8 classes : chenille légionnaire, mildiou, rouille, virose du riz, anthracnose, alternariose, fusariose, plante saine).
-- Features extraites par OpenCV dans `app/services/leaf_scanner.py` : ratios vert/jaune/brun/sombre, lésions, nombre/aire des taches, bords, netteté, HSV.
-- Entraînement : `backend/scripts/train_leaf_model.py` (`venv/bin/python scripts/train_leaf_model.py`).
-- Rapport : `leaf_disease_model_report.json` (précision test ≈ 79 % sur le jeu synthétique calibré).
-- Utilisation : `POST /api/disease/analyze` avec photo + symptômes/culture optionnels. Fusion indicative.
+Tous les modèles sont réellement entraînés, comparés entre plusieurs algorithmes et
+sauvegardés compressés avec `joblib`. Les jeux de données sont **synthétiques calibrés**
+à partir du référentiel agronomique vérifié (`agro_reference.json` / `senekela.db`) :
+les résultats sont indicatifs et ne remplacent ni photos de terrain étiquetées, ni
+essais agronomiques, ni l'avis d'un agent agricole (surtout avant tout pesticide).
 
-Important : jeu de données synthétique calibré par profils visuels, **pas encore de vraies photos de terrain étiquetées**. Pour une précision terrain, ajouter un dossier `dataset/feuilles/<classe>/*.jpg` et ré-entraîner sur les features OpenCV extraites de ces photos.
+## 1. `leaf_disease_model.pkl` — diagnostic de feuille (OpenCV)
 
-## Fichiers hérités (non utilisés)
+- **160 000 échantillons** (20 000 par classe, 8 classes, 10 % de cas ambigus), 12 features visuelles.
+- Comparaison : RandomForest 120 arbres (`0,7888`), ExtraTrees 140 arbres (`0,7905`),
+  **HistGradientBoosting 160 itérations retenu (`accuracy_test 0,7978`, `macro-F1 0,7975`)**.
+- Features : ratios vert/jaune/brun/sombre, lésions, taches, bords, netteté, HSV
+  (`app/services/leaf_scanner.py`).
+- Utilisation : `POST /api/disease/analyze` (photo + symptômes/culture optionnels).
 
-- `disease_model.pth` (0 octet) : réseau vide du projet initial, non chargé par l'API.
-- `crop_yield_model.pkl`, `crop_type_model.pkl`, `scaler.pkl` : anciens modèles générés sur données simulées. Le moteur actuel de `/api/prediction/predict` est `app/services/ml_engine.py` (scoring déterministe sur la base SQLite `agro_reference.json` / `senekela.db`).
+## 2. `crop_type_model.pkl` — recommandation de culture
+
+- **9 000 échantillons** calibrés sur les 10 régions, 5 sols, 12 cultures, 120 scores et
+  saisons du référentiel vérifié ; 10 features agroclimatiques.
+- **HistGradientBoosting 180 itérations retenu (`accuracy_test 0,9994`, `macro-F1 0,9986`)**,
+  à comparer avec ExtraTrees 120 arbres (également `0,9994`).
+- La précision élevée reflète la cohérence du jeu calibré sur le référentiel, pas une
+  performance terrain garantie. Le conseil officiel reste `app/services/ml_engine.py`
+  (scoring déterministe et explicable, avec source et confiance).
+
+## 3. `crop_yield_model.pkl` + `scaler.pkl` — rendement indicatif (t/ha)
+
+- **9 000 échantillons**, 10 features ; cible = rendement vérifié × facteur score/90
+  avec bruit interannuel borné.
+- **ExtraTrees 120 arbres retenu (`MAE 0,1097 t/ha`, `RMSE 0,2210`, `R² 0,9978`)**,
+  à comparer avec HistGradientBoosting 200 itérations (`R² 0,9964`).
+- Wrapper Python : `app/models/crop_predictor.py` (`CropPredictor`).
+
+## Améliorer la précision terrain
+
+Pour passer du calibrage synthétique à des données réelles :
+- feuilles : `backend/dataset/feuilles/<classe>/*.jpg` étiquetées par un agronome,
+  puis extraire les 12 features OpenCV et ré-entraîner ;
+- cultures/rendements : relevés réels de rendements par région, sol et saison
+  (Direction Nationale de l'Agriculture / enquêtes terrain).

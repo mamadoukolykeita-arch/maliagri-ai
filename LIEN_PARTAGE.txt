@@ -1,13 +1,13 @@
-SENEKELA AI - LIEN PERMANENT (n'expire pas)
+SENEKELA IA - LIEN OFFICIEL (n'expire pas)
 
-https://maliagri-ai.onrender.com
+https://senekela-ia.onrender.com
 
 À envoyer à tes amis. Interface + API sont sur la même adresse.
 Ils peuvent l'ouvrir sur PC, Mac ou téléphone, n'importe où, même si ton Mac est éteint.
 
 QR CODE A SCANNER :
-  /Users/mamadoukolykeita/Documents/SENEKELA_AI-main/QR_CODE_MALIAGRI.png
-Il pointe vers le lien permanent. Ouvre l'image sur le Mac ou envoie-la sur le téléphone.
+  QR_CODE_SENEKELA.png (dans le dossier du projet)
+Il pointe vers le lien officiel SENEKELA IA. Ouvre l'image sur le Mac ou envoie-la sur le téléphone.
 
 LIENS LOCAUX (uniquement quand le Mac est allumé) :
   Mac :              http://localhost:8000  (interface + API)
@@ -18,10 +18,10 @@ LIENS LOCAUX (uniquement quand le Mac est allumé) :
 INSTALLER SUR LE TÉLÉPHONE (appli PWA) :
   iPhone : Safari → Partager → Sur l'écran d'accueil
   Android : Chrome → menu ⋮ → Installer l'application
-  L'icône verte "M" apparaît sur l'écran d'accueil.
+  L'icône SENEKELA IA apparaît sur l'écran d'accueil.
 
 Plan Render gratuit : le service peut s'endormir après inactivité ; la première visite
-peut prendre ~50 secondes. L'adresse, elle, ne change jamais.
+peut prendre ~50 secondes. L'adresse, elle, ne change pas.
 
-Mise à jour du site : git push sur https://github.com/mamadoukolykeita-arch/maliagri-ai
-Render redéploie automatiquement.
+Mise à jour du site : git push sur https://github.com/mamadoukolykeita-arch/senekela-ia
+Si nécessaire : Render Dashboard → Manual Deploy → Deploy latest commit.

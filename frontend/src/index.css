@@ -54,6 +54,35 @@
   border: 40px solid rgba(255,255,255,0.06);
   pointer-events: none;
 }
+.hero-emblem {
+  position: absolute;
+  right: 24px;
+  top: 18px;
+  width: 178px;
+  height: 178px;
+  color: rgba(244, 213, 141, 0.24);
+  pointer-events: none;
+}
+@media (max-width: 640px) { .hero-emblem { width: 128px; height: 128px; right: 8px; top: 12px; opacity: 0.7; } }
+
+.trust-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  background: #fffdf7;
+  border: 1px solid #efe4c8;
+  color: #6b5a33;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.trust-bar strong { color: #0e3b2c; }
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #d9a441;
+  outline-offset: 2px;
+}
 
 .action-tile {
   background: #fff;

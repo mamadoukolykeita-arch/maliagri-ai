@@ -7,7 +7,7 @@ import WeatherWidget from './components/WeatherWidget';
 import MarketPrices from './components/MarketPrices';
 import VoiceAssistant from './components/VoiceAssistant';
 import Documentation from './components/Documentation';
-import { Sprout, ScanLine, CalendarDays, CloudSun, Store, Mic, WifiOff, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Sprout, ScanLine, CalendarDays, CloudSun, Store, Mic, WifiOff, ArrowUpRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { saveReference } from './lib/referenceCache';
 
 const EXPLORE = [
@@ -31,22 +31,41 @@ const HERO_STATS = [
   ['9', 'documents sources'],
 ];
 
+function readHash() {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [tab, sub] = raw.split('/');
+  const valid = ['home', 'scan', 'explore', 'guide'];
+  const t = valid.includes(tab) ? tab : 'home';
+  const s = EXPLORE.some(e => e.id === sub) ? sub : 'calendar';
+  return { tab: t, sub: s };
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home');
-  const [exploreTab, setExploreTab] = useState('calendar');
+  const initial = readHash();
+  const [activeTab, setActiveTab] = useState(initial.tab);
+  const [exploreTab, setExploreTab] = useState(initial.sub);
   const [online, setOnline] = useState(navigator.onLine);
 
   useEffect(() => {
     const on = () => setOnline(true), off = () => setOnline(false);
+    const onHash = () => { const h = readHash(); setActiveTab(h.tab); setExploreTab(h.sub); };
     window.addEventListener('online', on); window.addEventListener('offline', off);
+    window.addEventListener('popstate', onHash);
+    window.addEventListener('hashchange', onHash);
     fetch('/api/reference').then(r => r.ok ? r.json() : null).then(d => { if (d) saveReference(d); }).catch(() => {});
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); };
+    return () => {
+      window.removeEventListener('online', on); window.removeEventListener('offline', off);
+      window.removeEventListener('popstate', onHash); window.removeEventListener('hashchange', onHash);
+    };
   }, []);
 
   const go = (tab, sub) => {
     setActiveTab(tab);
+    const nextSub = sub || (tab === 'explore' ? exploreTab : null);
     if (sub) setExploreTab(sub);
+    const hash = `#${tab}${tab === 'explore' && nextSub ? `/${nextSub}` : ''}`;
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -54,7 +73,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header online={online} />
+      <Header online={online} onHome={() => go('home')} />
 
       {!online && (
         <div className="bg-sky-50 border-b border-sky-200 text-sky-900 text-xs px-4 py-2 flex items-center justify-center gap-2">
@@ -66,6 +85,11 @@ export default function App() {
         {activeTab === 'home' && (
           <div className="space-y-6">
             <section className="hero text-white">
+              <svg className="hero-emblem" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                <circle cx="100" cy="100" r="84" stroke="currentColor" strokeWidth="1" />
+                <circle cx="100" cy="100" r="62" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
+                <path d="M100 152V86M100 106c-24 0-38-16-38-38 24 0 38 16 38 38ZM100 92c22 0 36-15 36-36-22 0-36 15-36 36Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
               <div className="relative z-10 px-7 sm:px-9 pt-8 sm:pt-10 pb-8 max-w-2xl">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold tracking-wide mb-4">
                   <Sparkles className="w-3.5 h-3.5 text-[#f4d58d]" /> SENEKELA IA · VOTRE COPILOTE AGRICOLE
@@ -92,6 +116,11 @@ export default function App() {
                 ))}
               </div>
             </section>
+
+            <div className="trust-bar">
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <span>Chaque conseil est <strong>sourcé</strong> et accompagné d'un <strong>niveau de confiance</strong> — en cas de doute, orientation vers un agent agricole.</span>
+            </div>
 
             <section>
               <div className="flex items-end justify-between mb-3">
@@ -138,13 +167,13 @@ export default function App() {
         {activeTab === 'scan' && <DiseaseDetector />}
         {activeTab === 'explore' && (
           <div className="space-y-5">
-            <div className="flex gap-2 overflow-x-auto pb-1">
+            <div className="soft-panel rounded-2xl p-1.5 flex gap-1.5 overflow-x-auto">
               {EXPLORE.map(e => {
                 const Icon = e.icon;
                 const active = exploreTab === e.id;
                 return (
-                  <button key={e.id} onClick={() => setExploreTab(e.id)}
-                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold whitespace-nowrap border transition-all ${active ? 'bg-[#0e3b2c] text-white border-[#0e3b2c] shadow-[0_6px_16px_rgba(14,59,44,0.18)]' : 'bg-white text-[#43594c] border-[#e2e8df] hover:border-emerald-500'}`}>
+                  <button key={e.id} onClick={() => go('explore', e.id)}
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-1 justify-center ${active ? 'bg-[#0e3b2c] text-white shadow-[0_6px_16px_rgba(14,59,44,0.18)]' : 'text-[#43594c] hover:bg-white hover:text-[#0e3b2c]'}`}>
                     <Icon className="w-3.5 h-3.5" />{e.label}
                   </button>
                 );
@@ -159,7 +188,7 @@ export default function App() {
       <footer className="border-t border-[#e6e9e1] bg-white/70 py-5 px-4 text-xs text-[#65776c] pb-28">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="font-bold text-[#102a20]">SENEKELA IA · Conseil agronomique du Mali</span>
-          <span>Référentiel v3.1 · sources & confiance affichées · maliagri-ai.onrender.com</span>
+          <span>v5.0.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
         </div>
       </footer>
 

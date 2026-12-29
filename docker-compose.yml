@@ -6,7 +6,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: maliagri_backend
+    container_name: senekela_backend
     ports:
       - "8000:8000"
     environment:
@@ -14,22 +14,22 @@ services:
       - PORT=8000
     restart: unless-stopped
     networks:
-      - maliagri_network
+      - senekela_network
 
   # Service Frontend React Vite
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: maliagri_frontend
+    container_name: senekela_frontend
     ports:
       - "5173:5173"
     depends_on:
       - backend
     restart: unless-stopped
     networks:
-      - maliagri_network
+      - senekela_network
 
 networks:
-  maliagri_network:
+  senekela_network:
     driver: bridge

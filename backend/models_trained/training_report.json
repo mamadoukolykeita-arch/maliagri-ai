@@ -1,0 +1,172 @@
+{
+  "version": "5.0.0",
+  "honesty_note": "Modèles réels entraînés sur des jeux synthétiques calibrés par le référentiel agronomique vérifié. Résultats indicatifs : ne remplacent pas de vraies photos étiquetées, des essais de terrain ou l'avis d'un agent agricole.",
+  "models": {
+    "leaf_disease": {
+      "model": "HistGradientBoosting (160 itérations)",
+      "n_samples": 160000,
+      "n_per_class": 20000,
+      "n_features": 12,
+      "classes": [
+        "chenille_legionnaire",
+        "mildiou",
+        "rouille",
+        "virose_riz",
+        "anthracnose",
+        "alternariose",
+        "fusariose",
+        "plante_saine"
+      ],
+      "features": [
+        "green_ratio",
+        "yellow_ratio",
+        "brown_ratio",
+        "dark_ratio",
+        "lesion_ratio",
+        "spot_count_norm",
+        "spot_area_ratio",
+        "edge_density",
+        "laplacian_var_norm",
+        "hue_mean",
+        "saturation_mean",
+        "value_mean"
+      ],
+      "test_size": 32000,
+      "accuracy_test": 0.7978,
+      "macro_f1_test": 0.7975,
+      "candidates": {
+        "RandomForest (120 arbres)": {
+          "accuracy": 0.7888,
+          "macro_f1": 0.7884
+        },
+        "ExtraTrees (140 arbres)": {
+          "accuracy": 0.7905,
+          "macro_f1": 0.7875
+        },
+        "HistGradientBoosting (160 itérations)": {
+          "accuracy": 0.7978,
+          "macro_f1": 0.7975
+        }
+      },
+      "data_note": "Jeu synthétique calibré par profils visuels OpenCV (10 % de cas ambigus). Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
+      "trained_at_version": "5.0.0",
+      "artifact": {
+        "file": "leaf_disease_model.pkl",
+        "bytes": 1683807
+      },
+      "seconds": 1383.0
+    },
+    "crop_type": {
+      "model": "HistGradientBoosting (180 itérations)",
+      "n_samples": 9000,
+      "n_features": 10,
+      "features": [
+        "temperature",
+        "rainfall",
+        "soil_ph",
+        "soil_type",
+        "region",
+        "season_dry",
+        "budget_per_ha",
+        "area_ha",
+        "crop_encoded",
+        "suitability_base"
+      ],
+      "classes": [
+        "Anacarde",
+        "Arachide",
+        "Coton",
+        "Igname",
+        "Mangue",
+        "Maïs",
+        "Milet",
+        "Niébé",
+        "Oignon",
+        "Riz",
+        "Sorgho",
+        "Tomate"
+      ],
+      "test_size": 1800,
+      "accuracy_test": 0.9994,
+      "macro_f1_test": 0.9986,
+      "candidates": {
+        "HistGradientBoosting (180 itérations)": {
+          "accuracy": 0.9994,
+          "macro_f1": 0.9986
+        },
+        "ExtraTrees (120 arbres)": {
+          "accuracy": 0.9994,
+          "macro_f1": 0.9986
+        }
+      },
+      "data_note": "Données synthétiques calibrées sur le référentiel vérifié v3.1 (score déterministe région×culture, sols, pluviométrie, saisons).",
+      "trained_at_version": "5.0.0",
+      "artifact": {
+        "file": "crop_type_model.pkl",
+        "bytes": 715837
+      }
+    },
+    "crop_yield": {
+      "model": "ExtraTrees (120 arbres)",
+      "n_samples": 9000,
+      "n_features": 10,
+      "features": [
+        "temperature",
+        "rainfall",
+        "soil_ph",
+        "soil_type",
+        "region",
+        "season_dry",
+        "budget_per_ha",
+        "area_ha",
+        "crop_encoded",
+        "suitability_base"
+      ],
+      "test_size": 1800,
+      "mae_t_ha": 0.1097,
+      "rmse_t_ha": 0.221,
+      "r2": 0.9978,
+      "candidates": {
+        "HistGradientBoosting (200 itérations)": {
+          "mae_t_ha": 0.1143,
+          "rmse_t_ha": 0.2857,
+          "r2": 0.9964
+        },
+        "ExtraTrees (120 arbres)": {
+          "mae_t_ha": 0.1097,
+          "rmse_t_ha": 0.221,
+          "r2": 0.9978
+        }
+      },
+      "data_note": "Cible = rendement vérifié du référentiel × facteur score/90 + bruit interannuel borné. Indicatif, pas une prévision de récolte.",
+      "trained_at_version": "5.0.0",
+      "artifact": {
+        "file": "crop_yield_model.pkl",
+        "bytes": 16050113
+      }
+    },
+    "agro_scaler": {
+      "features": [
+        "temperature",
+        "rainfall",
+        "soil_ph",
+        "soil_type",
+        "region",
+        "season_dry",
+        "budget_per_ha",
+        "area_ha",
+        "crop_encoded",
+        "suitability_base"
+      ],
+      "artifact": {
+        "file": "scaler.pkl",
+        "bytes": 857
+      }
+    },
+    "dataset": {
+      "rows": 9000,
+      "source": "senekela.db / agro_reference.json v3.1",
+      "samples_per_context": 60
+    }
+  }
+}
