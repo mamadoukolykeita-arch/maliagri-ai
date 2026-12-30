@@ -1,14 +1,14 @@
 {
-  "version": "6.0.0",
-  "trained_at": "2026-12-29T15:27:11.257088+00:00",
+  "version": "6.1.0",
+  "trained_at": "2026-12-30T03:07:53.025532+00:00",
   "methodology": "Validation croisée stratifiée/K-fold (3 plis) pour la sélection des algorithmes, puis métriques finales sur un jeu de test séparé (20 %).",
   "honesty_note": "Modèles réels entraînés sur des jeux synthétiques calibrés par le référentiel agronomique vérifié, avec validation croisée et jeu de test séparé. Résultats indicatifs : ne remplacent pas de vraies photos étiquetées, des essais de terrain ou l'avis d'un agent agricole.",
   "models": {
     "leaf_disease": {
       "model": "Réseau de neurones (MLP 128-64)",
-      "selection": "validation croisée stratifiée (3 plis) sur le jeu d'entraînement, évaluation finale sur jeu de test intact",
-      "n_samples": 240000,
-      "n_per_class": 30000,
+      "selection": "validation croisée stratifiée (3 plis) sur le jeu d'entraînement, puis comparaison du meilleur modèle individuel vs ensemble soft-voting des 3 meilleurs; évaluation finale sur jeu de test intact",
+      "n_samples": 320000,
+      "n_per_class": 40000,
       "n_features": 12,
       "classes": [
         "chenille_legionnaire",
@@ -34,76 +34,88 @@
         "saturation_mean",
         "value_mean"
       ],
-      "test_size": 48000,
-      "accuracy_test": 0.8126,
-      "macro_f1_test": 0.8116,
-      "log_loss_test": 0.4811,
-      "cv_macro_f1_mean": 0.8086,
-      "cv_macro_f1_std": 0.0034,
+      "test_size": 64000,
+      "accuracy_test": 0.8153,
+      "macro_f1_test": 0.8155,
+      "log_loss_test": 0.4714,
+      "cv_macro_f1_mean": 0.8029,
+      "cv_macro_f1_std": 0.0038,
       "per_class_f1_test": {
-        "alternariose": 0.6141,
-        "anthracnose": 0.7689,
-        "chenille_legionnaire": 0.8904,
-        "fusariose": 0.7904,
-        "mildiou": 0.7855,
-        "plante_saine": 0.9827,
-        "rouille": 0.8161,
-        "virose_riz": 0.8447
+        "chenille_legionnaire": 0.8902,
+        "mildiou": 0.7824,
+        "rouille": 0.8183,
+        "virose_riz": 0.848,
+        "anthracnose": 0.7658,
+        "alternariose": 0.6357,
+        "fusariose": 0.7991,
+        "plante_saine": 0.9842
       },
       "candidates": {
         "RandomForest (120 arbres)": {
-          "cv_macro_f1_mean": 0.794,
-          "cv_macro_f1_std": 0.0036,
+          "cv_macro_f1_mean": 0.7866,
+          "cv_macro_f1_std": 0.006,
           "cv_folds": 3,
           "cv_samples": 24000,
-          "accuracy": 0.7988,
-          "macro_f1": 0.7982,
-          "log_loss": 0.5621
+          "accuracy": 0.8002,
+          "macro_f1": 0.7998,
+          "log_loss": 0.5576
         },
         "ExtraTrees (140 arbres)": {
-          "cv_macro_f1_mean": 0.7943,
+          "cv_macro_f1_mean": 0.7874,
+          "cv_macro_f1_std": 0.0042,
+          "cv_folds": 3,
+          "cv_samples": 24000,
+          "accuracy": 0.7986,
+          "macro_f1": 0.7956,
+          "log_loss": 0.7318
+        },
+        "HistGradientBoosting (250 itérations)": {
+          "cv_macro_f1_mean": 0.7951,
           "cv_macro_f1_std": 0.0024,
           "cv_folds": 3,
           "cv_samples": 24000,
-          "accuracy": 0.7975,
-          "macro_f1": 0.7946,
-          "log_loss": 0.7298
-        },
-        "HistGradientBoosting (250 itérations)": {
-          "cv_macro_f1_mean": 0.8007,
-          "cv_macro_f1_std": 0.0058,
-          "cv_folds": 3,
-          "cv_samples": 24000,
-          "accuracy": 0.8096,
-          "macro_f1": 0.8092,
-          "log_loss": 0.4937
+          "accuracy": 0.8114,
+          "macro_f1": 0.8111,
+          "log_loss": 0.4856
         },
         "HistGradientBoosting (320 itérations, 63 feuilles)": {
-          "cv_macro_f1_mean": 0.7999,
-          "cv_macro_f1_std": 0.0033,
+          "cv_macro_f1_mean": 0.7929,
+          "cv_macro_f1_std": 0.0017,
           "cv_folds": 3,
           "cv_samples": 24000,
-          "accuracy": 0.8088,
-          "macro_f1": 0.8084,
-          "log_loss": 0.4963
+          "accuracy": 0.8122,
+          "macro_f1": 0.812,
+          "log_loss": 0.486
         },
         "Réseau de neurones (MLP 128-64)": {
-          "cv_macro_f1_mean": 0.8086,
-          "cv_macro_f1_std": 0.0034,
+          "cv_macro_f1_mean": 0.8029,
+          "cv_macro_f1_std": 0.0038,
           "cv_folds": 3,
           "cv_samples": 24000,
-          "accuracy": 0.8126,
-          "macro_f1": 0.8116,
-          "log_loss": 0.4811
+          "accuracy": 0.8153,
+          "macro_f1": 0.8155,
+          "log_loss": 0.4714
         }
       },
-      "data_note": "Jeu synthétique calibré : 2 sous-profils par classe, bruit visuel corrélé, 8 % de cas ambigus. Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
-      "trained_at_version": "6.0.0",
+      "ensemble": {
+        "members": [
+          "Réseau de neurones (MLP 128-64)",
+          "HistGradientBoosting (250 itérations)",
+          "HistGradientBoosting (320 itérations, 63 feuilles)"
+        ],
+        "metrics": {
+          "accuracy": 0.8148,
+          "macro_f1": 0.8147,
+          "log_loss": 9.223
+        }
+      },
+      "data_note": "Jeu synthétique calibré : 2 sous-profils par classe, bruit visuel corrélé, 8 % de cas ambigus. Ensemble de plusieurs modèles ML pour robustesse. Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
+      "trained_at_version": "6.1.0",
       "artifact": {
         "file": "leaf_disease_model.pkl",
-        "bytes": 123915
+        "bytes": 123967
       },
-      "seconds": 67.4
+      "seconds": 81.9
     },
     "crop_type": {
       "model": "HistGradientBoosting (240 itérations)",

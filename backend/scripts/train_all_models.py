@@ -57,6 +57,34 @@ from sklearn.neural_network import MLPClassifier, MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+
+# SoftVoteEnsemble importé depuis le service pour que joblib retrouve la classe au chargement
+try:
+    from app.services.leaf_scanner import SoftVoteEnsemble  # noqa: E402
+except Exception:
+    class SoftVoteEnsemble:
+        def __init__(self, models: dict[str, object], classes: list[str]):
+            self.models = models
+            self.classes_ = np.array(classes)
+        def predict_proba(self, X):
+            probas = []
+            for m in self.models.values():
+                p = np.asarray(m.predict_proba(X), dtype=np.float32)
+                if hasattr(m, "classes_") and list(m.classes_) != list(self.classes_):
+                    aligned = np.zeros((len(X), len(self.classes_)), dtype=np.float32)
+                    idx = {c: i for i, c in enumerate(m.classes_)}
+                    for j, c in enumerate(self.classes_):
+                        if c in idx:
+                            aligned[:, j] = p[:, idx[c]]
+                    p = aligned
+                probas.append(p)
+            avg = np.mean(probas, axis=0)
+            s = avg.sum(axis=1, keepdims=True); s[s == 0] = 1.0
+            return avg / s
+        def predict(self, X):
+            p = self.predict_proba(X)
+            return self.classes_[np.argmax(p, axis=1)]
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -65,7 +93,7 @@ from app.services import data_store
 
 MODEL_DIR = ROOT / "models_trained"
 REPORT_PATH = MODEL_DIR / "training_report.json"
-VERSION = "6.0.0"
+VERSION = "6.1.0"
 SEED = 2026
 CV_FOLDS = 3
 
@@ -220,18 +248,44 @@ def train_leaf(n_per_class: int = 30000, quick: bool = False):
         pipe.fit(X_tr[:4000], y_tr[:4000])
         test_metrics = {}
         per_class = {}
+        ensemble_info = None
     else:
-        best = fitted[best_name]
-        test_metrics = test_scores[best_name]
-        pred = best.predict(X_te)
-        f1_per = f1_score(y_te, pred, average=None, labels=best.classes_)
-        per_class = {cls: round(float(v), 4) for cls, v in zip(best.classes_, f1_per)}
-        pipe = best
+        # Entraîner aussi un ensemble soft-voting des 3 meilleurs modèles (plus robuste)
+        ranked = sorted(cv_scores, key=lambda k: cv_scores[k]["cv_macro_f1_mean"], reverse=True)
+        top3 = [n for n in ranked[:3]]
+        for n in top3:
+            if n not in fitted:
+                p = Pipeline([("scaler", StandardScaler()), ("clf", candidates[n])])
+                p.fit(X_tr, y_tr)
+                fitted[n] = p
+        ensemble = SoftVoteEnsemble({n: fitted[n] for n in top3}, classes=LEAF_CLASSES)
+        pred_e = ensemble.predict(X_te)
+        proba_e = ensemble.predict_proba(X_te)
+        ensemble_metrics = {
+            "accuracy": round(float(accuracy_score(y_te, pred_e)), 4),
+            "macro_f1": round(float(f1_score(y_te, pred_e, average="macro")), 4),
+            "log_loss": round(float(log_loss(y_te, proba_e, labels=LEAF_CLASSES)), 4),
+        }
+        print(f"  [feuille] ENSEMBLE ({', '.join(top3)}): accuracy={ensemble_metrics['accuracy']:.4f} macro_f1={ensemble_metrics['macro_f1']:.4f}", flush=True)
+        # choisir le meilleur entre best single et ensemble
+        best_single = fitted[best_name]
+        if ensemble_metrics["macro_f1"] >= test_scores[best_name]["macro_f1"]:
+            pipe = ensemble
+            best_name = f"Ensemble soft-voting ({' + '.join(top3)})"
+            test_metrics = ensemble_metrics
+            pred = pred_e
+        else:
+            pipe = best_single
+            test_metrics = test_scores[best_name]
+            pred = best_single.predict(X_te)
+        f1_per = f1_score(y_te, pred, average=None, labels=LEAF_CLASSES)
+        per_class = {cls: round(float(v), 4) for cls, v in zip(LEAF_CLASSES, f1_per)}
+        ensemble_info = {"members": top3, "metrics": ensemble_metrics}
 
     scores = {k: {**cv_scores[k], **test_scores.get(k, {})} for k in cv_scores}
     meta = {
         "model": best_name,
-        "selection": "validation croisée stratifiée (3 plis) sur le jeu d'entraînement, évaluation finale sur jeu de test intact",
+        "selection": "validation croisée stratifiée (3 plis) sur le jeu d'entraînement, puis comparaison du meilleur modèle individuel vs ensemble soft-voting des 3 meilleurs; évaluation finale sur jeu de test intact",
         "n_samples": int(len(y)),
         "n_per_class": int(n_per_class),
         "n_features": int(X.shape[1]),
@@ -241,11 +295,12 @@ def train_leaf(n_per_class: int = 30000, quick: bool = False):
         "accuracy_test": test_metrics.get("accuracy"),
         "macro_f1_test": test_metrics.get("macro_f1"),
         "log_loss_test": test_metrics.get("log_loss"),
-        "cv_macro_f1_mean": cv_scores[best_name]["cv_macro_f1_mean"],
-        "cv_macro_f1_std": cv_scores[best_name]["cv_macro_f1_std"],
+        "cv_macro_f1_mean": cv_scores.get(best_name, {}).get("cv_macro_f1_mean", max(v["cv_macro_f1_mean"] for v in cv_scores.values())),
+        "cv_macro_f1_std": cv_scores.get(best_name, {}).get("cv_macro_f1_std", 0.0),
         "per_class_f1_test": per_class,
         "candidates": scores,
-        "data_note": "Jeu synthétique calibré : 2 sous-profils par classe, bruit visuel corrélé, 8 % de cas ambigus. Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
+        "ensemble": ensemble_info,
+        "data_note": "Jeu synthétique calibré : 2 sous-profils par classe, bruit visuel corrélé, 8 % de cas ambigus. Ensemble de plusieurs modèles ML pour robustesse. Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
         "trained_at_version": VERSION,
     }
     pipe._senekela_meta = meta
@@ -478,7 +533,7 @@ def train_agro(samples_per_context: int = 150, quick: bool = False):
 def main():
     parser = argparse.ArgumentParser(description="Entraînement approfondi SENEKELA IA v6")
     parser.add_argument("--quick", action="store_true", help="Validation rapide du pipeline (petits jeux)")
-    parser.add_argument("--leaf-per-class", type=int, default=30000)
+    parser.add_argument("--leaf-per-class", type=int, default=40000)
     parser.add_argument("--agro-per-context", type=int, default=150)
     args = parser.parse_args()
 

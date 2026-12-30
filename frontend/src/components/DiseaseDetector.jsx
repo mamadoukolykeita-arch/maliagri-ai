@@ -32,20 +32,34 @@ export default function DiseaseDetector() {
 
   const toggle = (id) => setSymptoms(s => s.includes(id) ? s.filter(x => x !== id) : [...s, id]);
 
-  const diagnose = async (e) => {
-    e.preventDefault();
+  const runDiagnosis = async (selectedFile = file, selectedCrop = crop, selectedSymptoms = symptoms) => {
+    if (!selectedFile && selectedSymptoms.length === 0) return;
     setLoading(true); setError(''); setResult(null);
     try {
       const fd = new FormData();
-      if (crop) fd.append('crop', crop);
-      if (symptoms.length) fd.append('symptoms', symptoms.join(','));
-      if (file) fd.append('file', file);
+      if (selectedCrop) fd.append('crop', selectedCrop);
+      if (selectedSymptoms.length) fd.append('symptoms', selectedSymptoms.join(','));
+      if (selectedFile) fd.append('file', selectedFile);
       const r = await fetch('/api/disease/analyze', { method: 'POST', body: fd });
       const d = await r.json();
       if (!r.ok) throw new Error(d.detail || 'Diagnostic impossible');
       setResult(d); saveResult('disease', d);
     } catch (err) { setError(err.message); }
     finally { setLoading(false); }
+  };
+
+  const diagnose = async (e) => {
+    e.preventDefault();
+    await runDiagnosis(file, crop, symptoms);
+  };
+
+  const onPickPhoto = (picked) => {
+    const next = picked || null;
+    setFile(next);
+    if (next) {
+      // Détection directe dès la photo sélectionnée
+      runDiagnosis(next, crop, symptoms);
+    }
   };
 
   const diag = result?.diagnosis;
@@ -80,15 +94,16 @@ export default function DiseaseDetector() {
                   <div className="relative">
                     <img src={preview} alt="Aperçu feuille" className="w-full h-52 object-cover" />
                     <div className="absolute bottom-2 left-2 chip bg-white/90 border-slate-300 text-[#102a20]"><Camera className="w-3 h-3 mr-1" />Changer la photo</div>
+                    {loading && <div className="absolute inset-0 bg-white/60 flex items-center justify-center"><div className="chip bg-emerald-700 border-emerald-700 text-white"><ScanLine className="w-3 h-3 mr-1 animate-pulse" />Analyse en cours…</div></div>}
                   </div>
                 ) : (
                   <div className="h-44 flex flex-col items-center justify-center gap-2 text-[#3f5648]">
                     <div className="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center"><Upload className="w-5 h-5 text-emerald-700" /></div>
                     <div className="text-sm font-medium">Importer / prendre une photo</div>
-                    <div className="text-xs text-[#7b8e81]">JPG ou PNG, net et bien éclairé</div>
+                    <div className="text-xs text-[#7b8e81]">La détection se lance automatiquement</div>
                   </div>
                 )}
-                <input type="file" accept="image/*" capture="environment" className="hidden" onChange={e => setFile(e.target.files?.[0] || null)} />
+                <input type="file" accept="image/*" capture="environment" className="hidden" onChange={e => onPickPhoto(e.target.files?.[0] || null)} />
               </label>
             </div>
 
@@ -114,9 +129,9 @@ export default function DiseaseDetector() {
 
             {error && <div className="text-sm text-red-900 bg-red-50 border border-red-300 rounded-lg p-3">{error}</div>}
             <button type="submit" disabled={loading || (!file && symptoms.length === 0)} className="btn-primary flex items-center justify-center gap-2">
-              <ScanLine className="w-4 h-4" />{loading ? 'Analyse en cours…' : 'Scanner la feuille'}
+              <ScanLine className="w-4 h-4" />{loading ? 'Analyse en cours…' : (file ? 'Relancer l’analyse' : 'Scanner la feuille')}
             </button>
-            <p className="text-[11px] text-[#7b8e81] flex gap-2"><Info className="w-3.5 h-3.5 mt-0.5 shrink-0" />Résultat indicatif. Pour une confirmation sûre, consultez un agent agricole.</p>
+            <p className="text-[11px] text-[#7b8e81] flex gap-2"><Info className="w-3.5 h-3.5 mt-0.5 shrink-0" />Dès que vous choisissez une photo, la détection se lance automatiquement. Résultat indicatif : pour confirmation, consultez un agent agricole.</p>
           </form>
         </div>
 

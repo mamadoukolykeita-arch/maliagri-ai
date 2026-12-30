@@ -141,6 +141,146 @@
           15.92
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Koutiala",
+        "zone": "Soudano-Guinéenne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.46,
+          12.39
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bougouni",
+        "zone": "Soudano-Guinéenne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.48,
+          11.42
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "San",
+        "zone": "Soudanienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.9,
+          13.3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dioïla",
+        "zone": "Soudanienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.79,
+          12.49
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nioro du Sahel",
+        "zone": "Sahélienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.59,
+          15.23
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nara",
+        "zone": "Sahélienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.28,
+          15.17
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Taoudénit",
+        "zone": "Saharienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.98,
+          22.67
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kita",
+        "zone": "Soudanienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -9.49,
+          13.03
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bandiagara",
+        "zone": "Sahélienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.61,
+          14.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Douentza",
+        "zone": "Sahélienne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.95,
+          15.0
+        ]
+      }
     }
   ]
 }

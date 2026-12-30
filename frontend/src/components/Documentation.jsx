@@ -44,7 +44,7 @@ function ModelsPanel() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-700" />Modèles entraînés · v{models.version || '6.0.0'}</h3>
+      <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-700" />Modèles entraînés · v{models.version || '6.1.0'}</h3>
       <p className="text-[11px] text-[#65776c] mb-3">Sélection par validation croisée (3 plis), métriques finales sur jeu de test intact (données synthétiques calibrées).</p>
       <div className="space-y-2.5">
         {rows.map((r) => (
@@ -90,7 +90,7 @@ export default function Documentation() {
           <div className="card p-5">
             <h3 className="font-semibold text-[#102a20] mb-3 flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-700" />Sources, confiance et prudence</h3>
             <ul className="text-sm text-[#3f5648] space-y-2 list-disc pl-5">
-              <li>Référentiel structuré et vérifié (SQLite + JSON) : 10 régions, 5 sols, 12 cultures, 120 scores, 30 calendriers, 8 maladies, 47 relevés de prix indicatifs, 9 documents sources.</li>
+              <li>Référentiel structuré et vérifié (SQLite + JSON) : 20 régions du Mali, 5 sols, 20 cultures, scores de compatibilité, calendriers, 8 maladies, relevés de prix indicatifs datés, 9 documents sources.</li>
               <li>Moteur <span className="text-[#172b20]">déterministe et explicable</span> : pas de hasard, pas de météo inventée, pas de réponse générée sans document.</li>
               <li>Chaque conseil indique sa <span className="text-[#172b20]">source</span>, sa <span className="text-[#172b20]">date</span> et un <span className="text-[#172b20]">niveau de confiance</span> motivé.</li>
               <li>En cas de doute — et <span className="text-[#b87b19]">surtout avant tout pesticide</span> — l'application renvoie vers un agent agricole ou le service phytosanitaire local (produit homologué au Mali, dose, délai avant récolte).</li>

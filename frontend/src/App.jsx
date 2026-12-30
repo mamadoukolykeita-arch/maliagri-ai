@@ -38,6 +38,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState(initial.tab);
   const [exploreTab, setExploreTab] = useState(initial.sub);
   const [online, setOnline] = useState(navigator.onLine);
+  const [theme, setTheme] = useState(() => localStorage.getItem('senekela_theme') || 'dark');
 
   useEffect(() => {
     const on = () => setOnline(true), off = () => setOnline(false);
@@ -53,6 +54,11 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('senekela_theme', theme);
+  }, [theme]);
+
   const go = (tab, sub) => {
     setActiveTab(tab);
     const nextSub = sub || (tab === 'explore' ? exploreTab : null);
@@ -67,7 +73,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header online={online} onHome={() => go('home')} />
+      <Header online={online} onHome={() => go('home')} theme={theme} onToggleTheme={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} />
 
       {!online && (
         <div className="bg-sky-50 border-b border-sky-200 text-sky-900 text-xs px-4 py-2 flex items-center justify-center gap-2">
@@ -100,7 +106,7 @@ export default function App() {
                     Scanner une feuille
                   </button>
                 </div>
-                <p className="text-[11px] text-white/65 mt-5 tracking-wide">10 régions · 12 cultures · 47 relevés de prix · 9 documents sources</p>
+                <p className="text-[11px] text-white/65 mt-5 tracking-wide">20 régions du Mali · 20 cultures · prix datés · sources vérifiées</p>
               </div>
             </section>
 
@@ -167,10 +173,10 @@ export default function App() {
         {activeTab === 'guide' && <Documentation />}
       </main>
 
-      <footer className="border-t border-[#e6e9e1] bg-white/70 py-5 px-4 text-xs text-[#65776c] pb-28">
+      <footer className="app-footer py-5 px-4 text-xs pb-28">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span className="font-bold text-[#102a20]">SENEKELA IA · Conseil agronomique du Mali</span>
-          <span>v6.0.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
+          <span className="font-bold" style={{color:'var(--ink)'}}>SENEKELA IA · Conseil agronomique du Mali</span>
+          <span style={{color:'var(--muted)'}}>v6.1.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
         </div>
       </footer>
 

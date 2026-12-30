@@ -1,7 +1,7 @@
 {
-  "version": "3.1",
-  "updated": "2026-12-28",
-  "source_note": "Référentiel agronomique indicatif (normales climatiques du Mali, zones agro-écologiques, pratiques Office du Niger, fourchettes de rendements et prix du marché). Valeurs de planification : à confirmer avec les services agricoles locaux.",
+  "version": "6.1.0",
+  "updated": "2026-03-01",
+  "source_note": "Référentiel agronomique indicatif (normales climatiques du Mali, zones agro-écologiques, pratiques Office du Niger, fourchettes de rendements et prix du marché). Valeurs de planification : à confirmer avec les services agricoles locaux. Extension v6.1 : 17 régions (ajout Koutiala, Bougouni, San, Dioïla, Nioro du Sahel, Nara, Taoudénit) et 20 cultures (ajout Fonio, Sésame, Pomme de terre, Gombo, Pastèque, Patate douce, Chou, Haricot vert) — profils indicatifs calibrés.",
   "seasons": [
     "Hivernage (Saison des pluies)",
     "Saison sèche fraîche",
@@ -233,6 +233,228 @@
         "Niébé",
         "Sorgho",
         "Oignon"
+      ]
+    },
+    {
+      "name": "Koutiala",
+      "zone": "Soudano-Guinéenne",
+      "lat": 12.39,
+      "lon": -5.46,
+      "rainfall_min_mm": 800,
+      "rainfall_max_mm": 1100,
+      "temp_c": 28,
+      "season_start": "Mai – Juin",
+      "season_end": "Octobre",
+      "growing_days": 160,
+      "dominant_soils": [
+        "Argilo-limoneux",
+        "Ferrugineux"
+      ],
+      "main_crops": [
+        "Coton",
+        "Maïs",
+        "Sorgho",
+        "Milet"
+      ]
+    },
+    {
+      "name": "Bougouni",
+      "zone": "Soudano-Guinéenne",
+      "lat": 11.42,
+      "lon": -7.48,
+      "rainfall_min_mm": 1000,
+      "rainfall_max_mm": 1300,
+      "temp_c": 27,
+      "season_start": "Avril – Mai",
+      "season_end": "Octobre – Novembre",
+      "growing_days": 180,
+      "dominant_soils": [
+        "Argilo-limoneux",
+        "Ferrugineux"
+      ],
+      "main_crops": [
+        "Maïs",
+        "Coton",
+        "Anacarde",
+        "Mangue",
+        "Arachide"
+      ]
+    },
+    {
+      "name": "San",
+      "zone": "Soudanienne",
+      "lat": 13.3,
+      "lon": -4.9,
+      "rainfall_min_mm": 600,
+      "rainfall_max_mm": 900,
+      "temp_c": 29,
+      "season_start": "Juin",
+      "season_end": "Octobre",
+      "growing_days": 140,
+      "dominant_soils": [
+        "Limoneux",
+        "Argilo-limoneux",
+        "Sablonneux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Sorgho",
+        "Oignon",
+        "Arachide"
+      ]
+    },
+    {
+      "name": "Dioïla",
+      "zone": "Soudanienne",
+      "lat": 12.49,
+      "lon": -6.79,
+      "rainfall_min_mm": 700,
+      "rainfall_max_mm": 1000,
+      "temp_c": 28,
+      "season_start": "Mai – Juin",
+      "season_end": "Octobre",
+      "growing_days": 150,
+      "dominant_soils": [
+        "Argilo-limoneux",
+        "Limoneux"
+      ],
+      "main_crops": [
+        "Coton",
+        "Maïs",
+        "Sorgho",
+        "Arachide"
+      ]
+    },
+    {
+      "name": "Nioro du Sahel",
+      "zone": "Sahélienne",
+      "lat": 15.23,
+      "lon": -9.59,
+      "rainfall_min_mm": 450,
+      "rainfall_max_mm": 700,
+      "temp_c": 30,
+      "season_start": "Juin – Juillet",
+      "season_end": "Septembre – Octobre",
+      "growing_days": 110,
+      "dominant_soils": [
+        "Sablonneux",
+        "Ferrugineux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Arachide",
+        "Niébé",
+        "Sorgho"
+      ]
+    },
+    {
+      "name": "Nara",
+      "zone": "Sahélienne",
+      "lat": 15.17,
+      "lon": -7.28,
+      "rainfall_min_mm": 350,
+      "rainfall_max_mm": 550,
+      "temp_c": 30,
+      "season_start": "Juillet",
+      "season_end": "Septembre",
+      "growing_days": 95,
+      "dominant_soils": [
+        "Sablonneux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Niébé",
+        "Sorgho",
+        "Arachide"
+      ]
+    },
+    {
+      "name": "Taoudénit",
+      "zone": "Saharienne",
+      "lat": 22.67,
+      "lon": -3.98,
+      "rainfall_min_mm": 0,
+      "rainfall_max_mm": 80,
+      "temp_c": 32,
+      "season_start": "Juillet (oasis)",
+      "season_end": "Septembre (oasis)",
+      "growing_days": 60,
+      "dominant_soils": [
+        "Sablonneux"
+      ],
+      "main_crops": [
+        "Tomate",
+        "Oignon",
+        "Gombo",
+        "Pastèque"
+      ]
+    },
+    {
+      "name": "Kita",
+      "zone": "Soudanienne",
+      "lat": 13.03,
+      "lon": -9.49,
+      "rainfall_min_mm": 800,
+      "rainfall_max_mm": 1100,
+      "temp_c": 28,
+      "season_start": "Mai – Juin",
+      "season_end": "Octobre",
+      "growing_days": 155,
+      "dominant_soils": [
+        "Ferrugineux",
+        "Argilo-limoneux",
+        "Sablonneux"
+      ],
+      "main_crops": [
+        "Coton",
+        "Maïs",
+        "Arachide",
+        "Sorgho"
+      ]
+    },
+    {
+      "name": "Bandiagara",
+      "zone": "Sahélienne",
+      "lat": 14.35,
+      "lon": -3.61,
+      "rainfall_min_mm": 400,
+      "rainfall_max_mm": 700,
+      "temp_c": 29,
+      "season_start": "Juin – Juillet",
+      "season_end": "Septembre – Octobre",
+      "growing_days": 110,
+      "dominant_soils": [
+        "Sablonneux",
+        "Ferrugineux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Sorgho",
+        "Oignon",
+        "Arachide",
+        "Niébé"
+      ]
+    },
+    {
+      "name": "Douentza",
+      "zone": "Sahélienne",
+      "lat": 15.0,
+      "lon": -2.95,
+      "rainfall_min_mm": 350,
+      "rainfall_max_mm": 600,
+      "temp_c": 30,
+      "season_start": "Juin – Juillet",
+      "season_end": "Septembre",
+      "growing_days": 100,
+      "dominant_soils": [
+        "Sablonneux",
+        "Ferrugineux"
+      ],
+      "main_crops": [
+        "Milet",
+        "Niébé",
+        "Sorgho",
+        "Arachide"
       ]
     }
   ],
@@ -590,6 +812,214 @@
       "drought_tolerance": "Faible",
       "nitrogen_requirement_kg_ha": 80,
       "description": "Culture exigeante en eau, typique de la zone humide de Sikasso."
+    },
+    {
+      "name": "Fonio",
+      "category": "Céréale",
+      "duration_days": 90,
+      "base_yield_t_ha": 0.8,
+      "yield_min_t_ha": 0.4,
+      "yield_max_t_ha": 1.2,
+      "cost_fcfa_ha": 70000,
+      "price_fcfa_kg": 500,
+      "optimal_rain_min_mm": 500,
+      "optimal_rain_max_mm": 1000,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 34,
+      "preferred_soils": [
+        "Sablonneux",
+        "Ferrugineux",
+        "Limoneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Élevé",
+      "nitrogen_requirement_kg_ha": 25,
+      "description": "Céréale traditionnelle rustique, adaptée aux sols pauvres et zones sahéliennes."
+    },
+    {
+      "name": "Sésame",
+      "category": "Oléagineux",
+      "duration_days": 100,
+      "base_yield_t_ha": 0.7,
+      "yield_min_t_ha": 0.3,
+      "yield_max_t_ha": 1.2,
+      "cost_fcfa_ha": 90000,
+      "price_fcfa_kg": 700,
+      "optimal_rain_min_mm": 400,
+      "optimal_rain_max_mm": 900,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 35,
+      "preferred_soils": [
+        "Sablonneux",
+        "Limoneux",
+        "Ferrugineux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Élevé",
+      "nitrogen_requirement_kg_ha": 35,
+      "description": "Oléagineux à forte valeur marchande, tolérant à la sécheresse."
+    },
+    {
+      "name": "Pomme de terre",
+      "category": "Tubercule",
+      "duration_days": 95,
+      "base_yield_t_ha": 18.0,
+      "yield_min_t_ha": 10.0,
+      "yield_max_t_ha": 28.0,
+      "cost_fcfa_ha": 650000,
+      "price_fcfa_kg": 300,
+      "optimal_rain_min_mm": 300,
+      "optimal_rain_max_mm": 800,
+      "optimal_temp_min_c": 15,
+      "optimal_temp_max_c": 25,
+      "preferred_soils": [
+        "Limoneux",
+        "Argilo-limoneux"
+      ],
+      "seasons": [
+        "Saison sèche fraîche"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Faible",
+      "nitrogen_requirement_kg_ha": 120,
+      "description": "Tubercule de contre-saison à bon rendement, exige irrigation et fraîcheur."
+    },
+    {
+      "name": "Gombo",
+      "category": "Maraîchage",
+      "duration_days": 75,
+      "base_yield_t_ha": 7.0,
+      "yield_min_t_ha": 4.0,
+      "yield_max_t_ha": 12.0,
+      "cost_fcfa_ha": 180000,
+      "price_fcfa_kg": 350,
+      "optimal_rain_min_mm": 500,
+      "optimal_rain_max_mm": 1000,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 35,
+      "preferred_soils": [
+        "Limoneux",
+        "Argilo-limoneux",
+        "Sablonneux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)",
+        "Saison sèche fraîche"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Moyen",
+      "nitrogen_requirement_kg_ha": 60,
+      "description": "Légume-fruit populaire, cycle court, marché local dynamique."
+    },
+    {
+      "name": "Pastèque",
+      "category": "Maraîchage",
+      "duration_days": 85,
+      "base_yield_t_ha": 20.0,
+      "yield_min_t_ha": 10.0,
+      "yield_max_t_ha": 35.0,
+      "cost_fcfa_ha": 300000,
+      "price_fcfa_kg": 150,
+      "optimal_rain_min_mm": 300,
+      "optimal_rain_max_mm": 700,
+      "optimal_temp_min_c": 24,
+      "optimal_temp_max_c": 36,
+      "preferred_soils": [
+        "Sablonneux",
+        "Limoneux"
+      ],
+      "seasons": [
+        "Saison sèche fraîche",
+        "Saison sèche chaude"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Moyen",
+      "nitrogen_requirement_kg_ha": 80,
+      "description": "Culture de contre-saison rentable près des points d'eau, forte demande urbaine."
+    },
+    {
+      "name": "Patate douce",
+      "category": "Tubercule",
+      "duration_days": 120,
+      "base_yield_t_ha": 12.0,
+      "yield_min_t_ha": 6.0,
+      "yield_max_t_ha": 20.0,
+      "cost_fcfa_ha": 150000,
+      "price_fcfa_kg": 200,
+      "optimal_rain_min_mm": 600,
+      "optimal_rain_max_mm": 1100,
+      "optimal_temp_min_c": 22,
+      "optimal_temp_max_c": 33,
+      "preferred_soils": [
+        "Sablonneux",
+        "Limoneux",
+        "Ferrugineux"
+      ],
+      "seasons": [
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": false,
+      "drought_tolerance": "Moyen",
+      "nitrogen_requirement_kg_ha": 50,
+      "description": "Tubercule résilient, bon pour la sécurité alimentaire et la vente."
+    },
+    {
+      "name": "Chou",
+      "category": "Maraîchage",
+      "duration_days": 90,
+      "base_yield_t_ha": 25.0,
+      "yield_min_t_ha": 12.0,
+      "yield_max_t_ha": 40.0,
+      "cost_fcfa_ha": 420000,
+      "price_fcfa_kg": 200,
+      "optimal_rain_min_mm": 300,
+      "optimal_rain_max_mm": 800,
+      "optimal_temp_min_c": 15,
+      "optimal_temp_max_c": 26,
+      "preferred_soils": [
+        "Argilo-limoneux",
+        "Limoneux"
+      ],
+      "seasons": [
+        "Saison sèche fraîche"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Faible",
+      "nitrogen_requirement_kg_ha": 150,
+      "description": "Légume-feuille de contre-saison, demande urbaine forte, sensible à la chaleur."
+    },
+    {
+      "name": "Haricot vert",
+      "category": "Maraîchage",
+      "duration_days": 65,
+      "base_yield_t_ha": 6.0,
+      "yield_min_t_ha": 3.0,
+      "yield_max_t_ha": 10.0,
+      "cost_fcfa_ha": 260000,
+      "price_fcfa_kg": 450,
+      "optimal_rain_min_mm": 300,
+      "optimal_rain_max_mm": 800,
+      "optimal_temp_min_c": 18,
+      "optimal_temp_max_c": 30,
+      "preferred_soils": [
+        "Limoneux",
+        "Argilo-limoneux",
+        "Sablonneux"
+      ],
+      "seasons": [
+        "Saison sèche fraîche",
+        "Hivernage (Saison des pluies)"
+      ],
+      "irrigation_needed_dry": true,
+      "drought_tolerance": "Faible",
+      "nitrogen_requirement_kg_ha": 40,
+      "description": "Légumineuse maraîchère à cycle court, bon prix au marché."
     }
   ],
   "suitability": {
@@ -605,7 +1035,15 @@
       "Sorgho": 76,
       "Oignon": 74,
       "Arachide": 70,
-      "Milet": 62
+      "Milet": 62,
+      "Fonio": 84,
+      "Sésame": 82,
+      "Pomme de terre": 74,
+      "Gombo": 84,
+      "Pastèque": 75,
+      "Patate douce": 85,
+      "Chou": 75,
+      "Haricot vert": 81
     },
     "Ségou": {
       "Riz": 96,
@@ -619,7 +1057,15 @@
       "Igname": 66,
       "Arachide": 64,
       "Mangue": 60,
-      "Anacarde": 55
+      "Anacarde": 55,
+      "Fonio": 63,
+      "Sésame": 63,
+      "Pomme de terre": 51,
+      "Gombo": 63,
+      "Pastèque": 63,
+      "Patate douce": 63,
+      "Chou": 52,
+      "Haricot vert": 58
     },
     "Koulikoro": {
       "Maïs": 90,
@@ -633,7 +1079,15 @@
       "Tomate": 74,
       "Igname": 72,
       "Anacarde": 68,
-      "Milet": 66
+      "Milet": 66,
+      "Fonio": 81,
+      "Sésame": 81,
+      "Pomme de terre": 65,
+      "Gombo": 81,
+      "Pastèque": 69,
+      "Patate douce": 81,
+      "Chou": 66,
+      "Haricot vert": 75
     },
     "Kayes": {
       "Arachide": 94,
@@ -647,7 +1101,15 @@
       "Mangue": 62,
       "Riz": 56,
       "Anacarde": 50,
-      "Igname": 48
+      "Igname": 48,
+      "Fonio": 63,
+      "Sésame": 63,
+      "Pomme de terre": 42,
+      "Gombo": 63,
+      "Pastèque": 57,
+      "Patate douce": 58,
+      "Chou": 43,
+      "Haricot vert": 54
     },
     "Mopti": {
       "Riz": 92,
@@ -661,7 +1123,15 @@
       "Igname": 60,
       "Coton": 56,
       "Mangue": 52,
-      "Anacarde": 45
+      "Anacarde": 45,
+      "Fonio": 63,
+      "Sésame": 63,
+      "Pomme de terre": 48,
+      "Gombo": 63,
+      "Pastèque": 63,
+      "Patate douce": 56,
+      "Chou": 50,
+      "Haricot vert": 56
     },
     "Tombouctou": {
       "Milet": 86,
@@ -675,7 +1145,15 @@
       "Coton": 40,
       "Mangue": 38,
       "Igname": 34,
-      "Anacarde": 30
+      "Anacarde": 30,
+      "Fonio": 44,
+      "Sésame": 48,
+      "Pomme de terre": 38,
+      "Gombo": 45,
+      "Pastèque": 52,
+      "Patate douce": 40,
+      "Chou": 38,
+      "Haricot vert": 43
     },
     "Gao": {
       "Milet": 88,
@@ -689,7 +1167,15 @@
       "Coton": 38,
       "Mangue": 36,
       "Igname": 32,
-      "Anacarde": 28
+      "Anacarde": 28,
+      "Fonio": 41,
+      "Sésame": 45,
+      "Pomme de terre": 32,
+      "Gombo": 42,
+      "Pastèque": 49,
+      "Patate douce": 37,
+      "Chou": 32,
+      "Haricot vert": 40
     },
     "Kidal": {
       "Milet": 74,
@@ -703,7 +1189,15 @@
       "Coton": 30,
       "Mangue": 28,
       "Igname": 24,
-      "Anacarde": 20
+      "Anacarde": 20,
+      "Fonio": 5,
+      "Sésame": 9,
+      "Pomme de terre": 5,
+      "Gombo": 6,
+      "Pastèque": 13,
+      "Patate douce": 5,
+      "Chou": 5,
+      "Haricot vert": 5
     },
     "Bamako": {
       "Oignon": 90,
@@ -717,7 +1211,15 @@
       "Sorgho": 68,
       "Coton": 62,
       "Anacarde": 58,
-      "Milet": 54
+      "Milet": 54,
+      "Fonio": 81,
+      "Sésame": 75,
+      "Pomme de terre": 64,
+      "Gombo": 81,
+      "Pastèque": 68,
+      "Patate douce": 81,
+      "Chou": 65,
+      "Haricot vert": 74
     },
     "Ménaka": {
       "Milet": 84,
@@ -731,7 +1233,235 @@
       "Coton": 34,
       "Mangue": 32,
       "Igname": 28,
-      "Anacarde": 24
+      "Anacarde": 24,
+      "Fonio": 10,
+      "Sésame": 14,
+      "Pomme de terre": 5,
+      "Gombo": 11,
+      "Pastèque": 18,
+      "Patate douce": 6,
+      "Chou": 5,
+      "Haricot vert": 9
+    },
+    "Koutiala": {
+      "Maïs": 98,
+      "Riz": 91,
+      "Sorgho": 90,
+      "Milet": 82,
+      "Coton": 98,
+      "Niébé": 84,
+      "Arachide": 85,
+      "Anacarde": 91,
+      "Oignon": 82,
+      "Tomate": 80,
+      "Mangue": 91,
+      "Igname": 91,
+      "Fonio": 91,
+      "Sésame": 85,
+      "Pomme de terre": 77,
+      "Gombo": 91,
+      "Pastèque": 78,
+      "Patate douce": 91,
+      "Chou": 78,
+      "Haricot vert": 84
+    },
+    "Bougouni": {
+      "Maïs": 97,
+      "Riz": 91,
+      "Sorgho": 82,
+      "Milet": 79,
+      "Coton": 91,
+      "Niébé": 82,
+      "Arachide": 83,
+      "Anacarde": 98,
+      "Oignon": 79,
+      "Tomate": 78,
+      "Mangue": 98,
+      "Igname": 91,
+      "Fonio": 84,
+      "Sésame": 83,
+      "Pomme de terre": 76,
+      "Gombo": 84,
+      "Pastèque": 75,
+      "Patate douce": 85,
+      "Chou": 77,
+      "Haricot vert": 82
+    },
+    "San": {
+      "Maïs": 81,
+      "Riz": 81,
+      "Sorgho": 81,
+      "Milet": 82,
+      "Coton": 81,
+      "Niébé": 81,
+      "Arachide": 87,
+      "Anacarde": 75,
+      "Oignon": 86,
+      "Tomate": 73,
+      "Mangue": 81,
+      "Igname": 72,
+      "Fonio": 81,
+      "Sésame": 81,
+      "Pomme de terre": 72,
+      "Gombo": 81,
+      "Pastèque": 75,
+      "Patate douce": 81,
+      "Chou": 74,
+      "Haricot vert": 81
+    },
+    "Dioïla": {
+      "Maïs": 89,
+      "Riz": 81,
+      "Sorgho": 75,
+      "Milet": 73,
+      "Coton": 91,
+      "Niébé": 75,
+      "Arachide": 87,
+      "Anacarde": 81,
+      "Oignon": 73,
+      "Tomate": 72,
+      "Mangue": 81,
+      "Igname": 75,
+      "Fonio": 81,
+      "Sésame": 81,
+      "Pomme de terre": 68,
+      "Gombo": 81,
+      "Pastèque": 74,
+      "Patate douce": 81,
+      "Chou": 69,
+      "Haricot vert": 75
+    },
+    "Nioro du Sahel": {
+      "Maïs": 52,
+      "Riz": 54,
+      "Sorgho": 65,
+      "Milet": 75,
+      "Coton": 57,
+      "Niébé": 73,
+      "Arachide": 77,
+      "Anacarde": 54,
+      "Oignon": 60,
+      "Tomate": 54,
+      "Mangue": 57,
+      "Igname": 52,
+      "Fonio": 65,
+      "Sésame": 65,
+      "Pomme de terre": 50,
+      "Gombo": 65,
+      "Pastèque": 65,
+      "Patate douce": 59,
+      "Chou": 51,
+      "Haricot vert": 65
+    },
+    "Nara": {
+      "Maïs": 49,
+      "Riz": 51,
+      "Sorgho": 65,
+      "Milet": 75,
+      "Coton": 49,
+      "Niébé": 75,
+      "Arachide": 71,
+      "Anacarde": 51,
+      "Oignon": 60,
+      "Tomate": 60,
+      "Mangue": 49,
+      "Igname": 44,
+      "Fonio": 59,
+      "Sésame": 65,
+      "Pomme de terre": 50,
+      "Gombo": 59,
+      "Pastèque": 65,
+      "Patate douce": 56,
+      "Chou": 51,
+      "Haricot vert": 65
+    },
+    "Taoudénit": {
+      "Maïs": 5,
+      "Riz": 5,
+      "Sorgho": 17,
+      "Milet": 22,
+      "Coton": 5,
+      "Niébé": 20,
+      "Arachide": 16,
+      "Anacarde": 7,
+      "Oignon": 14,
+      "Tomate": 20,
+      "Mangue": 5,
+      "Igname": 5,
+      "Fonio": 14,
+      "Sésame": 17,
+      "Pomme de terre": 5,
+      "Gombo": 14,
+      "Pastèque": 20,
+      "Patate douce": 12,
+      "Chou": 5,
+      "Haricot vert": 14
+    },
+    "Kita": {
+      "Maïs": 89,
+      "Riz": 81,
+      "Sorgho": 74,
+      "Milet": 72,
+      "Coton": 91,
+      "Niébé": 74,
+      "Arachide": 81,
+      "Anacarde": 81,
+      "Oignon": 72,
+      "Tomate": 70,
+      "Mangue": 81,
+      "Igname": 81,
+      "Fonio": 81,
+      "Sésame": 75,
+      "Pomme de terre": 67,
+      "Gombo": 81,
+      "Pastèque": 73,
+      "Patate douce": 81,
+      "Chou": 68,
+      "Haricot vert": 74
+    },
+    "Bandiagara": {
+      "Maïs": 51,
+      "Riz": 54,
+      "Sorgho": 71,
+      "Milet": 75,
+      "Coton": 51,
+      "Niébé": 65,
+      "Arachide": 65,
+      "Anacarde": 54,
+      "Oignon": 70,
+      "Tomate": 54,
+      "Mangue": 51,
+      "Igname": 46,
+      "Fonio": 65,
+      "Sésame": 65,
+      "Pomme de terre": 51,
+      "Gombo": 65,
+      "Pastèque": 65,
+      "Patate douce": 59,
+      "Chou": 52,
+      "Haricot vert": 65
+    },
+    "Douentza": {
+      "Maïs": 49,
+      "Riz": 52,
+      "Sorgho": 65,
+      "Milet": 75,
+      "Coton": 49,
+      "Niébé": 75,
+      "Arachide": 65,
+      "Anacarde": 52,
+      "Oignon": 60,
+      "Tomate": 60,
+      "Mangue": 49,
+      "Igname": 44,
+      "Fonio": 59,
+      "Sésame": 65,
+      "Pomme de terre": 50,
+      "Gombo": 59,
+      "Pastèque": 65,
+      "Patate douce": 57,
+      "Chou": 51,
+      "Haricot vert": 65
     }
   },
   "calendars": {
@@ -784,6 +1514,56 @@
       "Hivernage (Saison des pluies)": "Juillet – Septembre",
       "Saison sèche fraîche": "Novembre – Février (maraîchage de bas-fond)",
       "Saison sèche chaude": "Mars – Juin (préparation)"
+    },
+    "Koutiala": {
+      "Hivernage (Saison des pluies)": "Avril – Novembre (semis dès les premières pluies utiles) (repères adaptés à Koutiala).",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage irrigué) (repères adaptés à Koutiala).",
+      "Saison sèche chaude": "Mars – Mai (pépinières et préparation) (repères adaptés à Koutiala)."
+    },
+    "Bougouni": {
+      "Hivernage (Saison des pluies)": "Avril – Novembre (semis dès les premières pluies utiles) (repères adaptés à Bougouni).",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage irrigué) (repères adaptés à Bougouni).",
+      "Saison sèche chaude": "Mars – Mai (pépinières et préparation) (repères adaptés à Bougouni)."
+    },
+    "San": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz irrigué juillet – novembre (repères adaptés à San).",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate irrigués) (repères adaptés à San).",
+      "Saison sèche chaude": "Mars – Mai (récolte et entretien des canaux) (repères adaptés à San)."
+    },
+    "Dioïla": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz irrigué juillet – novembre (repères adaptés à Dioïla).",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate irrigués) (repères adaptés à Dioïla).",
+      "Saison sèche chaude": "Mars – Mai (récolte et entretien des canaux) (repères adaptés à Dioïla)."
+    },
+    "Nioro du Sahel": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz flottant juillet – décembre (repères adaptés à Nioro du Sahel).",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate) (repères adaptés à Nioro du Sahel).",
+      "Saison sèche chaude": "Mars – Mai (culture de décrue) (repères adaptés à Nioro du Sahel)."
+    },
+    "Nara": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz flottant juillet – décembre (repères adaptés à Nara).",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate) (repères adaptés à Nara).",
+      "Saison sèche chaude": "Mars – Mai (culture de décrue) (repères adaptés à Nara)."
+    },
+    "Taoudénit": {
+      "Hivernage (Saison des pluies)": "Juillet – Septembre (mil, niébé) (repères adaptés à Taoudénit).",
+      "Saison sèche fraîche": "Novembre – Février (maraîchage sur berges) (repères adaptés à Taoudénit).",
+      "Saison sèche chaude": "Mars – Juin (décrue, préparation) (repères adaptés à Taoudénit)."
+    },
+    "Kita": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz irrigué juillet – novembre (repères adaptés à Kita).",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate irrigués) (repères adaptés à Kita).",
+      "Saison sèche chaude": "Mars – Mai (récolte et entretien des canaux) (repères adaptés à Kita)."
+    },
+    "Bandiagara": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz flottant juillet – décembre (repères adaptés à Bandiagara).",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate) (repères adaptés à Bandiagara).",
+      "Saison sèche chaude": "Mars – Mai (culture de décrue) (repères adaptés à Bandiagara)."
+    },
+    "Douentza": {
+      "Hivernage (Saison des pluies)": "Juin – Octobre ; riz flottant juillet – décembre (repères adaptés à Douentza).",
+      "Saison sèche fraîche": "Novembre – Février (oignon, tomate) (repères adaptés à Douentza).",
+      "Saison sèche chaude": "Mars – Mai (culture de décrue) (repères adaptés à Douentza)."
     }
   },
   "symptom_tags": [
@@ -1060,6 +1840,173 @@
       "soil_moisture": "Aride",
       "wind_kmh": 16.0,
       "uv_index": 11
+    },
+    "Koutiala": {
+      "temp_c": 28,
+      "humidity_pct": 70,
+      "rain_prob_pct": 65,
+      "condition": "Humide / Pluvieux",
+      "soil_moisture": "Bonne",
+      "wind_kmh": 8,
+      "uv_index": 7,
+      "profile": {
+        "dry_hot": "Chaud avec premières pluies",
+        "dry_cool": "Sec et doux",
+        "rainy": "Saison des pluies bien installée, forte humidité"
+      },
+      "advice": {
+        "Hivernage (Saison des pluies)": "Surveiller le calendrier de semis et le drainage.",
+        "Saison sèche fraîche": "Privilégier le maraîchage irrigué et surveiller le froid nocturne.",
+        "Saison sèche chaude": "Paillage, arrosage tôt le matin/soir, protection contre la chaleur."
+      },
+      "climate_risk": "Excès d'eau et pression maladies fongiques"
+    },
+    "Bougouni": {
+      "temp_c": 27,
+      "humidity_pct": 70,
+      "rain_prob_pct": 65,
+      "condition": "Humide / Pluvieux",
+      "soil_moisture": "Bonne",
+      "wind_kmh": 8,
+      "uv_index": 7,
+      "profile": {
+        "dry_hot": "Chaud avec premières pluies",
+        "dry_cool": "Sec et doux",
+        "rainy": "Saison des pluies bien installée, forte humidité"
+      },
+      "advice": {
+        "Hivernage (Saison des pluies)": "Surveiller le calendrier de semis et le drainage.",
+        "Saison sèche fraîche": "Privilégier le maraîchage irrigué et surveiller le froid nocturne.",
+        "Saison sèche chaude": "Paillage, arrosage tôt le matin/soir, protection contre la chaleur."
+      },
+      "climate_risk": "Excès d'eau et pression maladies fongiques"
+    },
+    "San": {
+      "temp_c": 29,
+      "humidity_pct": 45,
+      "rain_prob_pct": 45,
+      "condition": "Chaud / Saison contrastée",
+      "soil_moisture": "Modérée",
+      "wind_kmh": 10,
+      "uv_index": 8,
+      "profile": {
+        "dry_hot": "Chaud et sec",
+        "dry_cool": "Sec, nuits plus fraîches",
+        "rainy": "Pluies utiles de juin à septembre"
+      },
+      "advice": {
+        "Hivernage (Saison des pluies)": "Surveiller le calendrier de semis et le drainage.",
+        "Saison sèche fraîche": "Privilégier le maraîchage irrigué et surveiller le froid nocturne.",
+        "Saison sèche chaude": "Paillage, arrosage tôt le matin/soir, protection contre la chaleur."
+      },
+      "climate_risk": "Sécheresse en début/fin de cycle"
+    },
+    "Dioïla": {
+      "temp_c": 28,
+      "humidity_pct": 45,
+      "rain_prob_pct": 45,
+      "condition": "Chaud / Saison contrastée",
+      "soil_moisture": "Modérée",
+      "wind_kmh": 10,
+      "uv_index": 8,
+      "profile": {
+        "dry_hot": "Chaud et sec",
+        "dry_cool": "Sec, nuits plus fraîches",
+        "rainy": "Pluies utiles de juin à septembre"
+      },
+      "advice": {
+        "Hivernage (Saison des pluies)": "Surveiller le calendrier de semis et le drainage.",
+        "Saison sèche fraîche": "Privilégier le maraîchage irrigué et surveiller le froid nocturne.",
+        "Saison sèche chaude": "Paillage, arrosage tôt le matin/soir, protection contre la chaleur."
+      },
+      "climate_risk": "Sécheresse en début/fin de cycle"
+    },
+    "Nioro du Sahel": {
+      "temp_c": 30,
+      "humidity_pct": 28,
+      "rain_prob_pct": 20,
+      "condition": "Sec / Chaud",
+      "soil_moisture": "Faible",
+      "wind_kmh": 14,
+      "uv_index": 9,
+      "profile": {
+        "dry_hot": "Très chaud et sec, poussières fréquentes",
+        "dry_cool": "Sec avec nuits fraîches",
+        "rainy": "Pluies courtes et irrégulières (juillet-août)"
+      },
+      "advice": {
+        "Hivernage (Saison des pluies)": "Surveiller le calendrier de semis et le drainage.",
+        "Saison sèche fraîche": "Privilégier le maraîchage irrigué et surveiller le froid nocturne.",
+        "Saison sèche chaude": "Paillage, arrosage tôt le matin/soir, protection contre la chaleur."
+      },
+      "climate_risk": "Sécheresse et démarrage tardif des pluies"
+    },
+    "Nara": {
+      "temp_c": 30,
+      "humidity_pct": 28,
+      "rain_prob_pct": 20,
+      "condition": "Sec / Chaud",
+      "soil_moisture": "Faible",
+      "wind_kmh": 14,
+      "uv_index": 9,
+      "profile": {
+        "dry_hot": "Très chaud et sec, poussières fréquentes",
+        "dry_cool": "Sec avec nuits fraîches",
+        "rainy": "Pluies courtes et irrégulières (juillet-août)"
+      },
+      "advice": {
+        "Hivernage (Saison des pluies)": "Surveiller le calendrier de semis et le drainage.",
+        "Saison sèche fraîche": "Privilégier le maraîchage irrigué et surveiller le froid nocturne.",
+        "Saison sèche chaude": "Paillage, arrosage tôt le matin/soir, protection contre la chaleur."
+      },
+      "climate_risk": "Sécheresse et démarrage tardif des pluies"
+    },
+    "Taoudénit": {
+      "temp_c": 32,
+      "humidity_pct": 15,
+      "rain_prob_pct": 5,
+      "condition": "Aride / Très chaud",
+      "soil_moisture": "Très faible",
+      "wind_kmh": 18,
+      "uv_index": 10,
+      "profile": {
+        "dry_hot": "Très sec et très chaud, vent de sable (harmattan)",
+        "dry_cool": "Nuits fraîches, journées sèches",
+        "rainy": "Pluies très rares et irrégulières"
+      },
+      "advice": {
+        "Hivernage (Saison des pluies)": "Surveiller le calendrier de semis et le drainage.",
+        "Saison sèche fraîche": "Privilégier le maraîchage irrigué et surveiller le froid nocturne.",
+        "Saison sèche chaude": "Paillage, arrosage tôt le matin/soir, protection contre la chaleur."
+      },
+      "climate_risk": "Stress thermique extrême et sécheresse"
+    },
+    "Kita": {
+      "temp_c": 28,
+      "humidity_pct": 60,
+      "rain_prob_pct": 42,
+      "condition": "Partiellement nuageux",
+      "soil_moisture": "Modérée",
+      "wind_kmh": 12.0,
+      "uv_index": 9
+    },
+    "Bandiagara": {
+      "temp_c": 29,
+      "humidity_pct": 52,
+      "rain_prob_pct": 30,
+      "condition": "Ensoleillé",
+      "soil_moisture": "Moyenne",
+      "wind_kmh": 13.0,
+      "uv_index": 10
+    },
+    "Douentza": {
+      "temp_c": 30,
+      "humidity_pct": 52,
+      "rain_prob_pct": 30,
+      "condition": "Ensoleillé",
+      "soil_moisture": "Moyenne",
+      "wind_kmh": 13.0,
+      "uv_index": 10
     }
   },
   "market_prices": [
@@ -1532,6 +2479,3536 @@
       "source": "Prix indicatifs de planification SENEKELA IA (à confirmer par relevé terrain au marché local)",
       "confidence": "Indicative",
       "note": "Prix producteur indicatif, variable selon la qualité, la saison et la négociation."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 220,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 220,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 220,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 210,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 210,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 220,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 220,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 255,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 255,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 320,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 320,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 210,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 210,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 210,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 210,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 210,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 335,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 480,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 480,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 285,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 285,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 480,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 430,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 430,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 520,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 520,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 720,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 380,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 640,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 640,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 380,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 380,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 460,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 460,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 640,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 1040,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 1040,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 620,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 620,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 745,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 745,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 1040,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 285,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 285,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 285,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 480,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 290,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 290,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 475,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 800,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 800,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 475,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 475,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 575,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 575,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 800,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 665,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 1120,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 1120,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 665,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 665,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 805,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 805,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 1120,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 285,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 480,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 480,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 285,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 285,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 480,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 330,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 560,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 140,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 140,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 140,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 170,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 170,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 320,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 320,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 320,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 320,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 320,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 190,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 320,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Sikasso",
+      "market": "Marché de Sikasso",
+      "price_fcfa_kg": 430,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Ségou",
+      "market": "Marché de Ségou",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Koulikoro",
+      "market": "Marché de Koulikoro",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Kayes",
+      "market": "Marché de Kayes",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Mopti",
+      "market": "Marché de Mopti",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Tombouctou",
+      "market": "Marché de Tombouctou",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Gao",
+      "market": "Marché de Gao",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Kidal",
+      "market": "Marché de Kidal",
+      "price_fcfa_kg": 720,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Bamako",
+      "market": "Marché de Médina Coura",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Ménaka",
+      "market": "Marché de Ménaka",
+      "price_fcfa_kg": 720,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Koutiala",
+      "market": "Marché de Koutiala",
+      "price_fcfa_kg": 430,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Bougouni",
+      "market": "Marché de Bougouni",
+      "price_fcfa_kg": 430,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "San",
+      "market": "Marché de San",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Dioïla",
+      "market": "Marché de Dioïla",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Nioro du Sahel",
+      "market": "Marché de Nioro",
+      "price_fcfa_kg": 520,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Nara",
+      "market": "Marché de Nara",
+      "price_fcfa_kg": 520,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Taoudénit",
+      "market": "Marché local (approvisionnement)",
+      "price_fcfa_kg": 720,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 220,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 255,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Maïs",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 255,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Riz",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sorgho",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 210,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Milet",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 240,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Coton",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 520,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Niébé",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 520,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 460,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Arachide",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 460,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 650,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 745,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Anacarde",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 745,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Oignon",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Tomate",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Mangue",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 250,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 290,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Igname",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 290,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 500,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 575,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Fonio",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 575,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 700,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 805,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Sésame",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 805,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 300,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pomme de terre",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 345,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 350,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Gombo",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 400,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 150,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 170,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Pastèque",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 170,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Patate douce",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 200,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Chou",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 230,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Kita",
+      "market": "Marché de Kita",
+      "price_fcfa_kg": 450,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Bandiagara",
+      "market": "Marché de Bandiagara",
+      "price_fcfa_kg": 520,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
+    },
+    {
+      "crop": "Haricot vert",
+      "region": "Douentza",
+      "market": "Marché de Douentza",
+      "price_fcfa_kg": 520,
+      "source": "Estimation indicative locale (à confirmer sur le marché)",
+      "confidence": "Indicatif",
+      "survey_date": "2026-03-01",
+      "note": "Prix indicatif à confirmer sur le marché local."
     }
   ],
   "documents": [

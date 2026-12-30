@@ -16,6 +16,36 @@ from PIL import Image
 MODEL_PATH = Path(__file__).resolve().parents[2] / "models_trained" / "leaf_disease_model.pkl"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
+
+class SoftVoteEnsemble:
+    """Ensemble soft-voting : moyenne les probabilités de plusieurs modèles."""
+
+    def __init__(self, models: dict[str, object], classes: list[str]):
+        self.models = models
+        self.classes_ = np.array(classes)
+        self._name = f"Ensemble ({', '.join(models.keys())})"
+
+    def predict_proba(self, X):
+        probas = []
+        for m in self.models.values():
+            p = np.asarray(m.predict_proba(X), dtype=np.float32)
+            if hasattr(m, "classes_") and list(m.classes_) != list(self.classes_):
+                aligned = np.zeros((len(X), len(self.classes_)), dtype=np.float32)
+                idx = {c: i for i, c in enumerate(m.classes_)}
+                for j, c in enumerate(self.classes_):
+                    if c in idx:
+                        aligned[:, j] = p[:, idx[c]]
+                p = aligned
+            probas.append(p)
+        avg = np.mean(probas, axis=0)
+        s = avg.sum(axis=1, keepdims=True)
+        s[s == 0] = 1.0
+        return avg / s
+
+    def predict(self, X):
+        p = self.predict_proba(X)
+        return self.classes_[np.argmax(p, axis=1)]
+
 # Ordre des classes (doit correspondre à l'entraînement)
 CLASSES = [
     "chenille_legionnaire",
@@ -206,6 +236,85 @@ class LeafScanner:
         scores["virose_riz"] = 0.04 + y * 0.025
         total = sum(max(0.0, v) for v in scores.values())
         return {k: max(0.0, v) / total for k, v in scores.items()}
+
+    def train_from_feedback(self, feedback_rows: list[dict], base_n_per_class: int = 1200) -> dict:
+        """Ré-entraîne le modèle en combinant le jeu calibré + retours confirmés.
+
+        Chaque ligne: {"features": {indicateurs...}, "label": "<classe>"}.
+        Les retours sont sur-échantillonnés pour peser face au jeu synthétique.
+        """
+        model = self._load()
+        if model is None:
+            raise RuntimeError("Modèle de base indisponible pour le ré-entraînement.")
+        # dataset calibré de base (import local pour éviter dépendance au démarrage)
+        import importlib.util, sys as _sys
+        script = Path(__file__).resolve().parents[2] / "scripts" / "train_all_models.py"
+        spec = importlib.util.spec_from_file_location("_senekela_train", script)
+        mod = importlib.util.module_from_spec(spec)
+        _sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)
+        X_base, y_base = mod.build_leaf_dataset(n_per_class=base_n_per_class)
+        X_fb, y_fb = [], []
+        for row in feedback_rows:
+            feat = row.get("features") or {}
+            label = row.get("label")
+            if label not in CLASSES or not isinstance(feat, dict):
+                continue
+            try:
+                green = float(feat.get("green_ratio", 0)) / 100.0
+                yellow = float(feat.get("yellow_ratio", 0)) / 100.0
+                brown = float(feat.get("brown_ratio", 0)) / 100.0
+                dark = max(0.0, 1.0 - green - yellow - brown - 0.05)
+                lesion = float(feat.get("lesion_ratio", 0)) / 100.0
+                spot_count_norm = min(float(feat.get("spot_count", 0)), 200.0) / 200.0
+                spot_area = float(feat.get("spot_area_ratio", 0)) / 100.0
+                edge = float(feat.get("edge_density", 0)) / 100.0
+                sharp = min(float(feat.get("sharpness", 0)), 2000.0) / 2000.0
+                hue = float(feat.get("hue_mean", 0.25))
+                sat = float(feat.get("saturation_mean", 0.4))
+                valm = float(feat.get("value_mean", 0.5))
+                vec = [green, yellow, brown, dark, lesion, spot_count_norm, spot_area, edge, sharp, hue, sat, valm]
+            except Exception:
+                continue
+            if len(vec) == 12:
+                X_fb.append(vec); y_fb.append(label)
+        if len(X_fb) < 3:
+            raise ValueError("Pas assez de retours valides pour ré-entraîner (minimum 3).")
+        repeat = max(5, base_n_per_class // max(1, len(X_fb)))
+        X_fb_arr = np.array(X_fb, dtype=np.float32).repeat(repeat, axis=0)
+        y_fb_arr = np.array(y_fb).repeat(repeat)
+        X = np.vstack([X_base, X_fb_arr]).astype(np.float32)
+        y = np.concatenate([y_base, y_fb_arr])
+        from sklearn.pipeline import Pipeline
+        from sklearn.preprocessing import StandardScaler
+        from sklearn.neural_network import MLPClassifier
+        from sklearn.model_selection import train_test_split
+        from sklearn.metrics import accuracy_score, f1_score
+        clf = Pipeline([
+            ("scaler", StandardScaler()),
+            ("clf", MLPClassifier(hidden_layer_sizes=(128, 64), alpha=1e-3, learning_rate_init=1e-3,
+                                   batch_size=256, early_stopping=True, validation_fraction=0.1,
+                                   n_iter_no_change=12, max_iter=120, random_state=2026)),
+        ])
+        X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=2026)
+        clf.fit(X_tr, y_tr)
+        pred = clf.predict(X_te)
+        meta = dict(getattr(model, "_senekela_meta", {}) or {})
+        meta.update({
+            "model": "Réseau de neurones (MLP 128-64) + retours terrain",
+            "n_samples": int(len(y)),
+            "n_feedback": int(len(feedback_rows)),
+            "feedback_rows_used": int(len(y_fb)),
+            "accuracy_test": round(float(accuracy_score(y_te, pred)), 4),
+            "macro_f1_test": round(float(f1_score(y_te, pred, average="macro")), 4),
+            "data_note": "Modèle recalibré avec des retours confirmés + jeu synthétique calibré. Indicatif : les retours ne remplacent pas un jeu de photos terrain expertisé.",
+            "trained_at_version": "6.1.0",
+        })
+        clf._senekela_meta = meta
+        joblib.dump(clf, MODEL_PATH, compress=3)
+        self._model = clf
+        self._load_error = None
+        return meta
 
 
 leaf_scanner = LeafScanner()
