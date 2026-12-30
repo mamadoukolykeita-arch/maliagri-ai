@@ -29,3 +29,6 @@ backend/static/
 .idea/
 *.swp
 *.swo
+
+# local obsolete files
+MaliAgri AI Presentation 3.key

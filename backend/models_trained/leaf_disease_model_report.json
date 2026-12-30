@@ -1,8 +1,9 @@
 {
   "meta": {
-    "model": "HistGradientBoosting (160 itérations)",
-    "n_samples": 160000,
-    "n_per_class": 20000,
+    "model": "Réseau de neurones (MLP 128-64)",
+    "selection": "validation croisée stratifiée (3 plis) sur le jeu d'entraînement, évaluation finale sur jeu de test intact",
+    "n_samples": 240000,
+    "n_per_class": 30000,
     "n_features": 12,
     "classes": [
       "chenille_legionnaire",
@@ -28,38 +29,117 @@
       "saturation_mean",
       "value_mean"
     ],
-    "test_size": 32000,
-    "accuracy_test": 0.7978,
-    "macro_f1_test": 0.7975,
+    "test_size": 48000,
+    "accuracy_test": 0.8126,
+    "macro_f1_test": 0.8116,
+    "log_loss_test": 0.4811,
+    "cv_macro_f1_mean": 0.8086,
+    "cv_macro_f1_std": 0.0034,
+    "per_class_f1_test": {
+      "alternariose": 0.6141,
+      "anthracnose": 0.7689,
+      "chenille_legionnaire": 0.8904,
+      "fusariose": 0.7904,
+      "mildiou": 0.7855,
+      "plante_saine": 0.9827,
+      "rouille": 0.8161,
+      "virose_riz": 0.8447
+    },
     "candidates": {
       "RandomForest (120 arbres)": {
-        "accuracy": 0.7888,
-        "macro_f1": 0.7884
+        "cv_macro_f1_mean": 0.794,
+        "cv_macro_f1_std": 0.0036,
+        "cv_folds": 3,
+        "cv_samples": 24000,
+        "accuracy": 0.7988,
+        "macro_f1": 0.7982,
+        "log_loss": 0.5621
       },
       "ExtraTrees (140 arbres)": {
-        "accuracy": 0.7905,
-        "macro_f1": 0.7875
+        "cv_macro_f1_mean": 0.7943,
+        "cv_macro_f1_std": 0.0024,
+        "cv_folds": 3,
+        "cv_samples": 24000,
+        "accuracy": 0.7975,
+        "macro_f1": 0.7946,
+        "log_loss": 0.7298
       },
-      "HistGradientBoosting (160 itérations)": {
-        "accuracy": 0.7978,
-        "macro_f1": 0.7975
+      "HistGradientBoosting (250 itérations)": {
+        "cv_macro_f1_mean": 0.8007,
+        "cv_macro_f1_std": 0.0058,
+        "cv_folds": 3,
+        "cv_samples": 24000,
+        "accuracy": 0.8096,
+        "macro_f1": 0.8092,
+        "log_loss": 0.4937
+      },
+      "HistGradientBoosting (320 itérations, 63 feuilles)": {
+        "cv_macro_f1_mean": 0.7999,
+        "cv_macro_f1_std": 0.0033,
+        "cv_folds": 3,
+        "cv_samples": 24000,
+        "accuracy": 0.8088,
+        "macro_f1": 0.8084,
+        "log_loss": 0.4963
+      },
+      "Réseau de neurones (MLP 128-64)": {
+        "cv_macro_f1_mean": 0.8086,
+        "cv_macro_f1_std": 0.0034,
+        "cv_folds": 3,
+        "cv_samples": 24000,
+        "accuracy": 0.8126,
+        "macro_f1": 0.8116,
+        "log_loss": 0.4811
       }
     },
-    "data_note": "Jeu synthétique calibré par profils visuels OpenCV (10 % de cas ambigus). Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
-    "trained_at_version": "5.0.0"
+    "data_note": "Jeu synthétique calibré : 2 sous-profils par classe, bruit visuel corrélé, 8 % de cas ambigus. Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
+    "trained_at_version": "6.0.0"
   },
   "candidates": {
     "RandomForest (120 arbres)": {
-      "accuracy": 0.7888,
-      "macro_f1": 0.7884
+      "cv_macro_f1_mean": 0.794,
+      "cv_macro_f1_std": 0.0036,
+      "cv_folds": 3,
+      "cv_samples": 24000,
+      "accuracy": 0.7988,
+      "macro_f1": 0.7982,
+      "log_loss": 0.5621
     },
     "ExtraTrees (140 arbres)": {
-      "accuracy": 0.7905,
-      "macro_f1": 0.7875
+      "cv_macro_f1_mean": 0.7943,
+      "cv_macro_f1_std": 0.0024,
+      "cv_folds": 3,
+      "cv_samples": 24000,
+      "accuracy": 0.7975,
+      "macro_f1": 0.7946,
+      "log_loss": 0.7298
     },
-    "HistGradientBoosting (160 itérations)": {
-      "accuracy": 0.7978,
-      "macro_f1": 0.7975
+    "HistGradientBoosting (250 itérations)": {
+      "cv_macro_f1_mean": 0.8007,
+      "cv_macro_f1_std": 0.0058,
+      "cv_folds": 3,
+      "cv_samples": 24000,
+      "accuracy": 0.8096,
+      "macro_f1": 0.8092,
+      "log_loss": 0.4937
+    },
+    "HistGradientBoosting (320 itérations, 63 feuilles)": {
+      "cv_macro_f1_mean": 0.7999,
+      "cv_macro_f1_std": 0.0033,
+      "cv_folds": 3,
+      "cv_samples": 24000,
+      "accuracy": 0.8088,
+      "macro_f1": 0.8084,
+      "log_loss": 0.4963
+    },
+    "Réseau de neurones (MLP 128-64)": {
+      "cv_macro_f1_mean": 0.8086,
+      "cv_macro_f1_std": 0.0034,
+      "cv_folds": 3,
+      "cv_samples": 24000,
+      "accuracy": 0.8126,
+      "macro_f1": 0.8116,
+      "log_loss": 0.4811
     }
   }
 }

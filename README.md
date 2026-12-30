@@ -9,7 +9,7 @@ Lien public officiel : **https://senekela-ia.onrender.com**
 ## Fonctionnalités
 
 - **Recommandation de culture** : moteur déterministe et explicable (région, sol, saison, pluviométrie, température, budget) → score, rendement, coût, revenu, bénéfice net, ROI, fenêtre de semis, alertes budget/irrigation, **source + niveau de confiance + orientation agent**, historique SQLite et export CSV.
-- **Diagnostic des maladies par photo (OpenCV + modèle entraîné)** : extraction d'indicateurs visuels (vert/jaune/brun, lésions, taches, bords, netteté, HSV) + `HistGradientBoosting` retenu parmi 3 algorithmes sur **160 000 échantillons** (8 classes, précision test ≈ 79,8 %), fusion avec symptômes/culture, contrôle de qualité de la photo, traitements biologique/chimique, prévention, **sources + confiance + orientation vers un agent avant tout pesticide**. Résultat indicatif.
+- **Diagnostic des maladies par photo (OpenCV + modèle entraîné)** : extraction d'indicateurs visuels (vert/jaune/brun, lésions, taches, bords, netteté, HSV) + `HistGradientBoosting` retenu parmi 3 algorithmes sur **240 000 échantillons** (8 classes, précision test ≈ 81,3 %, validation croisée), fusion avec symptômes/culture, contrôle de qualité de la photo, traitements biologique/chimique, prévention, **sources + confiance + orientation vers un agent avant tout pesticide**. Résultat indicatif.
 - **Assistant vocal RAG** : entrée à la voix (Web Speech API `fr-FR`) ou au clavier, réponse vocale optionnelle ; les réponses sont construites **exclusivement à partir des documents vérifiés et données structurées** du référentiel, avec citations (titre, origine, date, pertinence), niveau de confiance et orientation agent (surtout pesticides). Aucune réponse inventée.
 - **Calendrier cultural & alertes par zone** : fenêtres de semis par région et saison, alertes agroclimatiques/phytosanitaires datées (chaleur, pluie, sécheresse, vent, risque foliaire, prudence pesticide, date des prix), chacune avec source et confiance.
 - **Prix des marchés par région** : prix producteurs indicatifs FCFA/kg, marché de référence, **date de relevé**, source et mise en garde (vérifier le cours du jour).
@@ -30,20 +30,20 @@ Pas de `random.choice`, pas de valeurs météo aléatoires, pas de fallback JS q
 
 ---
 
-## Entraînement de tous les modèles (v5)
+## Entraînement de tous les modèles (v6)
 
 ```bash
 cd backend
 venv/bin/python scripts/train_all_models.py
 ```
 
-Trois modèles réels sont entraînés, comparés entre plusieurs algorithmes et évalués sur jeu de test :
+Trois modèles réels sont entraînés, comparés (RandomForest, ExtraTrees, HistGradientBoosting, MLP) puis validés par **validation croisée 3 plis** + **jeu de test séparé (20 %)** :
 
-| Artefact | Rôle | Jeu | Résultat test |
-| --- | --- | --- | --- |
-| `leaf_disease_model.pkl` | Scan de feuille (12 features OpenCV, 8 classes) | 160 000 | accuracy 0,7978 · macro-F1 0,7975 |
-| `crop_type_model.pkl` | Choix de culture (10 features agro) | 9 000 | accuracy 0,9994 · macro-F1 0,9986 |
-| `crop_yield_model.pkl` | Rendement indicatif (t/ha) | 9 000 | MAE 0,1097 · RMSE 0,2210 · R² 0,9978 |
+| Artefact | Rôle | Jeu | Résultat test | CV |
+| --- | --- | --- | --- | --- |
+| `leaf_disease_model.pkl` | Scan de feuille (12 features OpenCV, 8 classes) | 240 000 | accuracy 0,8126 · macro-F1 0,8116 | macro-F1 0,8086 |
+| `crop_type_model.pkl` | Choix de culture (10 features agro) | 22 500 | accuracy 1,0000 · macro-F1 1,0000 | macro-F1 1,0000 |
+| `crop_yield_model.pkl` | Rendement indicatif (t/ha) | 22 500 | MAE 0,1058 · RMSE 0,1410 · R² 0,9991 | R² 0,9988 |
 
 - Script complet : `backend/scripts/train_all_models.py` ; détails : `backend/models_trained/README.md`.
 - Rapport machine-readable : `backend/models_trained/training_report.json`, consultable via `GET /api/models`.
