@@ -44,7 +44,7 @@ function ModelsPanel() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-700" />Modèles entraînés · v{models.version || '6.2.0'}</h3>
+      <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-700" />Modèles entraînés · v{models.version || '6.3.0'}</h3>
       <p className="text-[11px] text-[#65776c] mb-3">Sélection par validation croisée (3 plis), métriques finales sur jeu de test intact (données synthétiques calibrées).</p>
       <div className="space-y-2.5">
         {rows.map((r) => (
@@ -123,7 +123,8 @@ export default function Documentation() {
               <li>Moteur <span className="text-[#172b20]">déterministe et explicable</span> : pas de hasard, pas de météo inventée, pas de réponse générée sans document.</li>
               <li>Chaque conseil indique sa <span className="text-[#172b20]">source</span>, sa <span className="text-[#172b20]">date</span> et un <span className="text-[#172b20]">niveau de confiance</span> motivé.</li>
               <li>En cas de doute — et <span className="text-[#b87b19]">surtout avant tout pesticide</span> — l'application renvoie vers un agent agricole ou le service phytosanitaire local (produit homologué au Mali, dose, délai avant récolte).</li>
-              <li>Pour les alertes officielles : Direction Nationale de la Météorologie du Mali (DNM).</li>
+              <li>Pour les vigilances officielles : <a href="https://malimeteo.ml/alertes/" target="_blank" rel="noreferrer" className="underline">Agence Nationale de la Météorologie du Mali (Mali-Météo, ex-DNM)</a> — alertes lues en direct dans l'onglet Calendrier. Avant tout pesticide : <a href="https://www.ippc.int/fr/countries/mali/" target="_blank" rel="noreferrer" className="underline">Office de Protection des Végétaux (OPV)</a> / agent agricole local.</li>
+              <li><span className="text-[#172b20]">Circuit terrain :</span> l'onglet « Explorer → Terrain » permet de déposer des photos de feuilles et relevés parcelliers réels, validés uniquement après revue agronome ; tant que les seuils ne sont pas atteints, les modèles restent étiquetés « non validés sur terrain ».</li>
             </ul>
           </div>
 

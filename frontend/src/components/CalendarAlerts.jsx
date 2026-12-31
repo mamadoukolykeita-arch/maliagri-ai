@@ -22,6 +22,7 @@ export default function CalendarAlerts() {
   const [ref, setRef] = useState(() => loadReference()?.data || { regions: [], calendars: {} });
   const [region, setRegion] = useState('Sikasso');
   const [alerts, setAlerts] = useState(null);
+  const [official, setOfficial] = useState(null);
   const [smsStatus, setSmsStatus] = useState(null);
   const [phone, setPhone] = useState('');
   const [consent, setConsent] = useState(false);
@@ -44,6 +45,7 @@ export default function CalendarAlerts() {
         if (r.ok) { const d = await r.json(); setRef(d); saveReference(d); }
       } catch {}
       try { const r = await fetch('/api/sms/status'); if (r.ok) setSmsStatus(await r.json()); } catch {}
+      try { const r = await fetch('/api/official-alerts'); if (r.ok) setOfficial(await r.json()); } catch {}
     })();
   }, []);
 
@@ -151,7 +153,44 @@ export default function CalendarAlerts() {
                 ))}
               </div>
             ) : <p className="text-sm text-[#65776c]">{offline ? 'Alertes indisponibles hors ligne.' : 'Chargement des alertes…'}</p>}
-            <p className="text-[11px] text-[#7b8e81] mt-3">{alerts?.official_source || 'Pour les avis officiels : Direction Nationale de la Météorologie du Mali (DNM).'}</p>
+            <p className="text-[11px] text-[#7b8e81] mt-3">{alerts?.official_source || 'Pour les avis officiels : Agence Nationale de la Météorologie du Mali (Mali-Météo, ex-DNM).'}</p>
+          </div>
+
+          <div className="card p-5">
+            <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><AlertTriangle className="w-4 h-4 text-amber-600" />Vigilance officielle · Mali-Météo</h3>
+            <p className="text-xs text-[#65776c] mb-3">Bulletin publié par l'Agence Nationale de la Météorologie du Mali (ex-DNM), lu en direct sur malimeteo.ml.</p>
+            {!official && <p className="text-xs text-[#65776c]">Chargement du bulletin officiel…</p>}
+            {official && !official.available && <div className="text-xs text-amber-900 bg-amber-50 border border-amber-300 rounded-lg p-3">{official.error}. Consulter directement <a className="underline" href={official.url} target="_blank" rel="noreferrer">malimeteo.ml/alertes</a>.</div>}
+            {official?.available && (
+              <>
+                <div className={`rounded-lg p-3 text-xs mb-3 border ${official.active_count ? 'bg-red-50 border-red-300 text-red-900' : 'bg-emerald-50 border-emerald-300 text-emerald-900'}`}>
+                  <div className="font-semibold">{official.active_count ? `${official.active_count} alerte(s) officielle(s) active(s)` : 'Aucune alerte officielle active actuellement'}</div>
+                  <div className="mt-0.5 opacity-90">Vérifié le {official.checked_at} · <a className="underline" href={official.url} target="_blank" rel="noreferrer">Voir le bulletin officiel</a></div>
+                </div>
+                {official.active_alerts.map((a, i) => (
+                  <div key={i} className="bg-[#f7f9f5] rounded-lg p-3 text-xs mb-2 border border-[#e2ebe3]">
+                    <div className="font-semibold text-[#102a20]">{a.headline || a.title}</div>
+                    <div className="text-[#65776c] mt-1">{a.severity} · {a.event} · Émis : {a.issued || 'non précisé'}</div>
+                    <a className="text-emerald-700 underline inline-block mt-1" href={a.url} target="_blank" rel="noreferrer">Détail officiel</a>
+                  </div>
+                ))}
+                {!official.active_count && official.latest_past_alerts.length > 0 && (
+                  <details className="text-xs text-[#65776c]">
+                    <summary className="cursor-pointer font-medium">Dernière alerte publiée (expirée)</summary>
+                    <div className="bg-[#f7f9f5] rounded-lg p-3 mt-2">
+                      <div className="text-[#24382c]">{official.latest_past_alerts[0].headline || official.latest_past_alerts[0].title}</div>
+                      <div className="mt-1">Émis : {official.latest_past_alerts[0].issued} · <a className="underline" href={official.latest_past_alerts[0].url} target="_blank" rel="noreferrer">Lire</a></div>
+                    </div>
+                  </details>
+                )}
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {Object.entries(official.official_links || {}).map(([key, link]) => (
+                    <a key={key} href={link.url} target="_blank" rel="noreferrer" className="chip bg-slate-100 border-slate-300 text-slate-600 hover:underline">{link.name.split(' — ')[0]}</a>
+                  ))}
+                </div>
+                <p className="text-[11px] text-[#7b8e81] mt-2">{official.note}</p>
+              </>
+            )}
           </div>
         </div>
 

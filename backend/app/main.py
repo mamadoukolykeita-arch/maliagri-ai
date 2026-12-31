@@ -8,9 +8,11 @@ import json
 import os
 from pathlib import Path
 
-from app.api.routes import prediction, disease, weather, agro, assistant, markets, alerts
+from app.api.routes import prediction, disease, weather, agro, assistant, markets, alerts, field
 from app.api.middleware.cors import setup_cors
 from app.services.leaf_scanner import leaf_scanner
+from app.services import field_data
+from app.services.official_sources import official_sources
 
 load_dotenv()
 
@@ -20,7 +22,7 @@ INDEX_HTML = os.path.join(STATIC_DIR, "index.html")
 app = FastAPI(
     title="SENEKELA IA",
     description="Assistant agronomique du Mali : référentiel vérifié, recommandations explicables, scan feuille OpenCV, RAG documentaire, calendriers, alertes et prix des marchés.",
-    version="6.2.0"
+    version="6.3.0"
 )
 
 # Configuration CORS
@@ -34,6 +36,19 @@ app.include_router(weather.router, prefix="/api/weather", tags=["Climatologie"])
 app.include_router(assistant.router, prefix="/api/assistant", tags=["Assistant documentaire RAG"])
 app.include_router(markets.router, prefix="/api/markets", tags=["Prix des marchés"])
 app.include_router(alerts.router, prefix="/api", tags=["Alertes & SMS"])
+app.include_router(field.router, prefix="/api", tags=["Données terrain réelles"])
+
+
+@app.get("/api/official-alerts", tags=["Sources officielles"])
+async def get_official_alerts(force: bool = False):
+    """Vigilances publiées par l'Agence Nationale de la Météorologie du Mali (Mali-Météo)."""
+    return official_sources.official_alerts(force=force)
+
+
+@app.get("/api/referrals", tags=["Sources officielles"])
+async def get_referrals():
+    """Liens officiels : Mali-Météo, OPV / autorité phytosanitaire."""
+    return official_sources.official_alerts()["official_links"]
 
 @app.get("/")
 async def root():
@@ -41,14 +56,14 @@ async def root():
         return FileResponse(INDEX_HTML)
     return {
         "message": "Bienvenue sur SENEKELA IA",
-        "version": "6.2.0",
+        "version": "6.3.0",
         "status": "online",
         "reference": "/api/reference"
     }
 
 @app.get("/health")
 async def health_check():
-    return {"status": "healthy", "service": "SENEKELA IA", "version": "6.2.0"}
+    return {"status": "healthy", "service": "SENEKELA IA", "version": "6.3.0"}
 
 
 @app.get("/api/models")
@@ -76,6 +91,7 @@ async def models_info():
         "crop_type": models.get("crop_type", {}),
         "crop_yield": models.get("crop_yield", {}),
         "agro_scaler": models.get("agro_scaler", {}),
+        "field_validation": field_data.status()["model_validation"],
     }
 
 

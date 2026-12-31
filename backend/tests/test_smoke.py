@@ -191,7 +191,7 @@ class TestSENEKELAAPI(unittest.TestCase):
         r = self.client.get("/api/models")
         self.assertEqual(r.status_code, 200)
         d = r.json()
-        self.assertIn(d["version"], ("6.0.0","6.1.0","6.2.0"))
+        self.assertIn(d["version"], ("6.0.0","6.1.0","6.2.0","6.3.0"))
         self.assertIn("synthétiques", d["honesty_note"])
         self.assertIn("validation croisée", (d.get("methodology") or "").lower())
         for key in ("leaf_disease", "crop_type", "crop_yield"):
@@ -202,6 +202,41 @@ class TestSENEKELAAPI(unittest.TestCase):
         self.assertGreater(d["crop_yield"]["r2"], 0.95)
         self.assertGreater(d["crop_yield"]["cv_r2_mean"], 0.95)
         self.assertIn("indicatifs", d["honesty_note"])
+
+    def test_14_sources_officielles_mali_meteo(self):
+        r = self.client.get("/api/official-alerts")
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertIn("malimeteo.ml", d["url"])
+        self.assertIn("Mali-Météo", d["authority"])
+        self.assertIn("checked_at", d)
+        self.assertIn("active_alerts", d)
+        self.assertIn("official_links", d)
+        refs = self.client.get("/api/referrals")
+        self.assertEqual(refs.status_code, 200)
+        self.assertIn("phytosanitaire_opv", refs.json())
+
+    def test_15_circuit_terrain_honnête(self):
+        st = self.client.get("/api/field/status")
+        self.assertEqual(st.status_code, 200)
+        d = st.json()
+        self.assertIn(d["model_validation"]["leaf_scan"], ("validé_terrain", "non_validé_terrain"))
+        self.assertIn(d["model_validation"]["crop_yield"], ("validé_terrain", "non_validé_terrain"))
+        self.assertIn("photos", d)
+        self.assertIn("yields", d)
+        ev = self.client.get("/api/field/evaluation")
+        self.assertEqual(ev.status_code, 200)
+        self.assertFalse(ev.json()["evaluable"])
+        # Sans consentement explicite, aucun dépôt n'est accepté (et aucune donnée factice n'est créée)
+        bad = self.client.post("/api/field/yields", json={
+            "region": "Sikasso", "crop": "Maïs", "season": "Hivernage", "year": 2026,
+            "area_ha": 1, "measured_yield_kg_ha": 2500, "measurement_method": "Pesée",
+            "observed_date": "2026-10-01", "observer": "Test", "consent": False})
+        self.assertEqual(bad.status_code, 400)
+        # La revue agronome exige le jeton serveur
+        rev = self.client.post("/api/field/photos/1/review", json={
+            "reviewer": "Agronome", "token": "faux", "decision": "validated"})
+        self.assertEqual(rev.status_code, 403)
 
 
 if __name__ == "__main__":

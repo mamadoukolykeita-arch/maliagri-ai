@@ -2,7 +2,7 @@
 
 Les alertes sont dérivées de la climatologie saisonnière, du calendrier cultural
 et des repères phytosanitaires du référentiel SENEKELA IA. Elles ne prétendent
-pas être un bulletin officiel en temps réel (la DNM du Mali reste la référence).
+pas être un bulletin officiel en temps réel (Mali-Météo, ex-DNM, reste la référence).
 
 Les SMS ne sont envoyés qu'aux abonnés ayant donné leur consentement explicite,
 et uniquement si un fournisseur SMS est configuré côté serveur. Sinon l'API
@@ -16,7 +16,7 @@ from datetime import date
 
 import httpx
 
-from app.services import data_store
+from app.services import data_store, official_sources
 from app.services.weather_service import weather_service
 
 AGENT_MSG = (
@@ -37,7 +37,7 @@ def _alert(aid, category, severity, title, message, action, confidence_score, ba
         "source": {
             "name": source_name or "Référentiel agronomique & normales saisonnières SENEKELA IA",
             "updated": data_store.reference()["updated"],
-            "official_note": "Compléter avec le bulletin de la Direction Nationale de la Météorologie (DNM) du Mali.",
+            "official_note": "Compléter avec le bulletin de l'Agence Nationale de la Météorologie du Mali (Mali-Météo, ex-DNM) : https://malimeteo.ml/alertes/",
         },
         "confidence": {"level": level, "score": confidence_score, "basis": basis},
         "agent_referral": {"required": bool(referral or severity in ("Élevé", "Critique")), "message": AGENT_MSG},
@@ -177,7 +177,8 @@ def alerts_for_region(region: str, live: bool = False) -> dict:
         "weather_source": weather["source"],
         "count": len(alerts),
         "alerts": alerts,
-        "official_source": "Direction Nationale de la Météorologie du Mali (DNM) pour les avis de vigilance officiels.",
+        "official_source": "Agence Nationale de la Météorologie du Mali (Mali-Météo, ex-DNM) : https://malimeteo.ml/alertes/",
+        "official_alerts": official_sources.official_alerts(),
     }
 
 

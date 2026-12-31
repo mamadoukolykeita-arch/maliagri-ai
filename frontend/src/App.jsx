@@ -6,8 +6,9 @@ import DiseaseDetector from './components/DiseaseDetector';
 import WeatherWidget from './components/WeatherWidget';
 import MarketPrices from './components/MarketPrices';
 import VoiceAssistant from './components/VoiceAssistant';
+import FieldValidation from './components/FieldValidation';
 import Documentation from './components/Documentation';
-import { Sprout, ScanLine, CalendarDays, CloudSun, Store, Mic, WifiOff, ArrowUpRight, Sparkles, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { Sprout, ScanLine, CalendarDays, CloudSun, Store, Mic, Database, WifiOff, ArrowUpRight, Sparkles, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { saveReference } from './lib/referenceCache';
 
 const EXPLORE = [
@@ -15,6 +16,7 @@ const EXPLORE = [
   { id: 'weather', label: 'Météo', icon: CloudSun, component: WeatherWidget },
   { id: 'markets', label: 'Marchés', icon: Store, component: MarketPrices },
   { id: 'assistant', label: 'Assistant', icon: Mic, component: VoiceAssistant },
+  { id: 'terrain', label: 'Terrain', icon: Database, component: FieldValidation },
 ];
 
 const ACTIONS = [
@@ -176,7 +178,7 @@ export default function App() {
       <footer className="app-footer py-5 px-4 text-xs pb-28">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="font-bold" style={{color:'var(--ink)'}}>SENEKELA IA · Conseil agronomique du Mali</span>
-          <span style={{color:'var(--muted)'}}>v6.2.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
+          <span style={{color:'var(--muted)'}}>v6.3.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
         </div>
       </footer>
 

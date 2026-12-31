@@ -68,7 +68,25 @@ CREATE TABLE IF NOT EXISTS sms_subscribers (
     id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT NOT NULL UNIQUE, region TEXT NOT NULL REFERENCES regions(name),
     alert_types TEXT NOT NULL, consent INTEGER NOT NULL CHECK (consent = 1),
     created_at TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)));
+CREATE TABLE IF NOT EXISTS field_photos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL, observed_date TEXT NOT NULL,
+    region TEXT NOT NULL REFERENCES regions(name), crop TEXT NOT NULL REFERENCES crops(name),
+    label TEXT NOT NULL, observer TEXT NOT NULL, organization TEXT NOT NULL DEFAULT '',
+    consent INTEGER NOT NULL CHECK (consent = 1), file_path TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','validated','rejected')),
+    reviewer TEXT, reviewed_at TEXT, review_note TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS field_yields (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL, observed_date TEXT NOT NULL,
+    region TEXT NOT NULL REFERENCES regions(name), crop TEXT NOT NULL REFERENCES crops(name),
+    season TEXT NOT NULL, year INTEGER NOT NULL, area_ha REAL NOT NULL CHECK (area_ha > 0),
+    measured_yield_kg_ha REAL NOT NULL CHECK (measured_yield_kg_ha > 0),
+    measurement_method TEXT NOT NULL, observer TEXT NOT NULL, organization TEXT NOT NULL DEFAULT '',
+    consent INTEGER NOT NULL CHECK (consent = 1),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','validated','rejected')),
+    reviewer TEXT, reviewed_at TEXT);
 CREATE INDEX IF NOT EXISTS idx_analyses_created_at ON analyses(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_field_photos_status ON field_photos(status);
+CREATE INDEX IF NOT EXISTS idx_field_yields_status ON field_yields(status);
 """
 
 def _dump(v): return json.dumps(v, ensure_ascii=False, sort_keys=True)

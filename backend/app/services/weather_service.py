@@ -99,7 +99,7 @@ class WeatherService:
             "confidence": confidence,
             "agent_referral": {
                 "required": False,
-                "message": "Pour les avis de vigilance officiels et les décisions culturales importantes, consulter la DNM et un agent agricole local.",
+                "message": "Pour les avis de vigilance officiels et les décisions culturales importantes, consulter Mali-Météo (https://malimeteo.ml/alertes/) et un agent agricole local.",
             },
             "live_unavailable": live_unavailable,
             "live_unavailable_reason": self._last_live_error if live_unavailable else None,
@@ -149,7 +149,7 @@ class WeatherService:
             {
                 "name": "Normales saisonnières SENEKELA IA + calendrier cultural régional",
                 "updated": data_store.reference()["updated"],
-                "official_note": "Pour les avis de vigilance en temps réel : Direction Nationale de la Météorologie du Mali (DNM).",
+                "official_note": "Pour les avis de vigilance en temps réel : Agence Nationale de la Météorologie du Mali (Mali-Météo, ex-DNM) — https://malimeteo.ml/alertes/",
             },
             {
                 "level": "Moyenne",

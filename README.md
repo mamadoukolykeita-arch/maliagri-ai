@@ -13,7 +13,9 @@ Lien public officiel : **https://senekela-ia.onrender.com**
 - **Assistant vocal RAG** : entrée à la voix (Web Speech API `fr-FR`) ou au clavier, réponse vocale optionnelle ; les réponses sont construites **exclusivement à partir des documents vérifiés et données structurées** du référentiel, avec citations (titre, origine, date, pertinence), niveau de confiance et orientation agent (surtout pesticides). Aucune réponse inventée.
 - **Calendrier cultural & alertes par zone** : fenêtres de semis par région et saison, alertes agroclimatiques/phytosanitaires datées (chaleur, pluie, sécheresse, vent, risque foliaire, prudence pesticide, date des prix), chacune avec source et confiance.
 - **Prix des marchés par région** : **81 prix de détail réellement observés** (WFP/PAM VAM Mali, 2025–2026) marqués « Réel (observé) » avec marché, date et lien source ; les autres combinaisons affichent une estimation clairement marquée « Indicatif ».
-- **Météo** : prévisions réelles en direct **Open-Meteo** par défaut aux coordonnées des 20 régions (7 jours), avec repli automatique sur **MET Norway** (`api.met.no`) puis, si le direct est indisponible, sur la normale saisonnière signalée comme telle ; avis officiels = DNM du Mali.
+- **Météo** : prévisions réelles en direct **Open-Meteo** par défaut aux coordonnées des 20 régions (7 jours), avec repli automatique sur **MET Norway** (`api.met.no`) puis, si le direct est indisponible, sur la normale saisonnière signalée comme telle.
+- **Vigilances officielles (v6.3)** : lecture en direct des alertes publiées par l'**Agence Nationale de la Météorologie du Mali (Mali-Météo, ex-DNM)** sur `https://malimeteo.ml/alertes/` (`GET /api/official-alerts`, affichées dans l'onglet Calendrier), avec liens vers les bulletins officiels et l'**Office de Protection des Végétaux (OPV)** via la page IPPC Mali.
+- **Données terrain & validation agronome (v6.3)** : onglet « Explorer → Terrain » + API `/api/field/*` pour déposer des photos de feuilles étiquetées et des relevés parcelliers réels (kg/ha, méthode, observateur, consentement). Le jeu démarre à **0** : une donnée n'est comptée « réelle validée » qu'après revue par un agronome muni de `AGRONOMIST_REVIEW_TOKEN`. `/api/field/status` et `/api/field/evaluation` indiquent honnêtement si les modèles restent « non validés sur terrain ».
 - **Mode hors ligne (PWA)** : service worker + cache local du référentiel, des calendriers, des prix et des derniers résultats ; mention explicite des fonctions nécessitant une connexion (scan photo, RAG, SMS).
 - **Alertes SMS** : inscription avec **consentement explicite** et désinscription, enregistrée en SQLite. Envoi réel uniquement si un fournisseur est configuré (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`) ; sinon l'API et l'UI affichent clairement **« SMS non configuré »** + aperçu du message, sans prétendre l'avoir envoyé.
 
@@ -39,7 +41,16 @@ Pas de `random.choice`, pas de valeurs météo aléatoires, pas de fallback JS q
 | **WFP (PAM) VAM Food Prices Mali (HDX)** | 81 prix de détail réellement observés au kg, marchés nommés, 2025-05 → 2026-10 | Écran Marchés + prix affiché dans la recommandation | https://data.humdata.org/dataset/wfp-food-prices-for-mali |
 | **FAOSTAT 2024 — Mali (HDX)** | Rendements nationaux réels en kg/ha pour les 20 cultures | Base du calibrage des rendements parcelliers et du modèle de rendement | https://data.humdata.org/dataset/mli-faostat-crops-livestock-production |
 
-Les lignes issues de ces sources sont distinguées des estimations indicatives dans l'API (`/api/reference`, `/api/markets`, `/api/weather/{region}`) et dans l'interface. **Reste à acquérir :** un jeu de vraies photos de feuilles maliennes étiquetées par un agronome pour valider le scan sur le terrain.
+| **Mali-Météo (ex-DNM)** | Vigilances officielles actives et bulletins de vigilance nationale | Onglet Calendrier, `GET /api/official-alerts` | https://malimeteo.ml/alertes/ |
+| **IPPC / OPV Mali** | Autorité phytosanitaire officielle (orientation avant tout pesticide) | Liens officiels, `GET /api/referrals` | https://www.ippc.int/fr/countries/mali/ |
+
+Les lignes issues de ces sources sont distinguées des estimations indicatives dans l'API (`/api/reference`, `/api/markets`, `/api/weather/{region}`) et dans l'interface. **Reste à acquérir :** un jeu de vraies photos de feuilles maliennes étiquetées par un agronome et des relevés parcelliers ; le circuit de dépôt et de validation est prêt dans l'onglet « Terrain » (`/api/field/*`), avec `AGRONOMIST_REVIEW_TOKEN` à configurer côté serveur.
+
+### Activation des options serveur
+Copier `.env.example` dans l'environnement du service (Render → Environment) :
+- `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` : active l'envoi réel des SMS aux abonnés ayant consenti ; sans ces variables, `/api/sms/status` affiche « SMS non configuré » et `/api/sms/send` renvoie un aperçu sans rien envoyer.
+- `AGRONOMIST_REVIEW_TOKEN` : active la revue agronome des photos et relevés terrain ; sans ce jeton, les dépôts restent « en attente » et ne sont jamais comptés comme données réelles validées.
+- **Persistance** : sur Render (système de fichiers éphémère), monter un disque persistant sur `backend/data/field_photos` ou brancher un stockage objet pour conserver les photos et relevés entre les déploiements.
 
 ---
 
