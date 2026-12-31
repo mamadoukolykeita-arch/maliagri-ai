@@ -39,9 +39,9 @@ export default function WeatherWidget() {
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Météo" title="Climat et prévisions" subtitle="Données météo réelles en direct (Open-Meteo) par région, avec repli sur la normale saisonnière si le direct est indisponible."
+      <PageHeader eyebrow="Météo" title="Climat et prévisions" subtitle="Données météo réelles en direct (Open-Meteo, repli MET Norway) par région, avec repli sur la normale saisonnière si le direct est indisponible."
         aside={<div className="flex gap-2 items-center">
-          <button onClick={() => setLive(v => !v)} className={`btn-secondary inline-flex items-center gap-1.5 ${live ? '!bg-emerald-700 !text-white !border-emerald-700' : ''}`} title="Basculer entre données réelles en direct (Open-Meteo) et normales saisonnières">
+          <button onClick={() => setLive(v => !v)} className={`btn-secondary inline-flex items-center gap-1.5 ${live ? '!bg-emerald-700 !text-white !border-emerald-700' : ''}`} title="Basculer entre données réelles en direct (Open-Meteo / MET Norway) et normales saisonnières">
             <RefreshCw className="w-3.5 h-3.5" />{live ? 'Données réelles (direct)' : 'Normale saisonnière'}
           </button>
           <select className="input md:w-48" value={region} onChange={e => setRegion(e.target.value)}>
@@ -64,7 +64,7 @@ export default function WeatherWidget() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c] flex items-center gap-1"><Droplets className="w-3 h-3"/>Humidité</div><div className="font-semibold mt-1">{c.humidity_percentage}%</div></div>
-              <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c] flex items-center gap-1"><CloudSun className="w-3 h-3"/>Pluie</div><div className="font-semibold mt-1">{c.rain_probability_pct}%</div></div>
+              <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c] flex items-center gap-1"><CloudSun className="w-3 h-3"/>{c.rain_probability_pct != null ? 'Pluie' : 'Précipitation (jour)'}</div><div className="font-semibold mt-1">{c.rain_probability_pct != null ? `${c.rain_probability_pct}%` : (c.precipitation_mm != null ? `${c.precipitation_mm} mm` : '—')}</div></div>
               <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c] flex items-center gap-1"><Wind className="w-3 h-3"/>Vent</div><div className="font-semibold mt-1">{c.wind_speed_kmh} km/h</div></div>
               <div className="bg-[#f7f9f5] rounded-lg p-3"><div className="text-[11px] text-[#65776c] flex items-center gap-1"><Thermometer className="w-3 h-3"/>UV</div><div className="font-semibold mt-1">{c.uv_index}</div></div>
             </div>
@@ -82,13 +82,13 @@ export default function WeatherWidget() {
           </div>
 
           <div className="lg:col-span-7 card p-5">
-            <h3 className="font-semibold text-[#102a20] mb-4">Prévisions 7 jours</h3>
+            <h3 className="font-semibold text-[#102a20] mb-4">Prévisions {(weather.forecast_7days || []).length || 7} jours</h3>
             <div className="space-y-2">
               {(weather.forecast_7days || []).map((d, i) => (
                 <div key={i} className="flex items-center justify-between gap-3 bg-[#f7f9f5] rounded-lg px-3 py-2.5 text-sm">
                   <div className="w-28 text-[#3f5648]">{d.label || d.day}</div>
-                  <div className="flex-1 text-[#65776c]">{d.condition}</div>
-                  <div className="w-20 text-right text-sky-700">{d.rain_prob}% pluie</div>
+                  <div className="flex-1 text-[#65776c]">{d.condition}{d.estimated ? ' (normale)' : ''}</div>
+                  <div className="w-20 text-right text-sky-700">{d.rain_prob != null ? `${d.rain_prob}% pluie` : (d.precipitation_mm != null ? `${d.precipitation_mm} mm` : '—')}</div>
                   <div className="w-24 text-right text-[#102a20] font-medium">{d.temp_min}° / {d.temp_max}°</div>
                 </div>
               ))}
