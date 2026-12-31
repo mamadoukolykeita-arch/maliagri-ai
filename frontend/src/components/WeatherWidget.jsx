@@ -76,7 +76,7 @@ export default function WeatherWidget() {
               <div className="text-[11px] text-[#65776c] mb-1 flex items-center gap-1"><Calendar className="w-3 h-3"/>Fenêtre de semis (hivernage)</div>
               <div className="text-[#24382c]">{c.planting_window}</div>
             </div>
-            <div className="flex flex-wrap gap-2"><ConfidencePill confidence={weather.confidence} />{weather.live_unavailable && <span className="chip bg-amber-50 border-amber-300 text-amber-900">Direct indisponible, normale saisonnière affichée</span>}</div>
+            <div className="flex flex-wrap gap-2"><ConfidencePill confidence={weather.confidence} />{weather.live_unavailable && <span className="chip bg-amber-50 border-amber-300 text-amber-900" title={weather.live_unavailable_reason || ''}>Direct indisponible{weather.live_unavailable_reason ? ` (${weather.live_unavailable_reason})` : ''} · normale saisonnière affichée</span>}</div>
             <SourceBlock source={weather.source_detail || { 'Source': weather.source }} compact />
             <AgentReferral referral={weather.agent_referral} />
           </div>

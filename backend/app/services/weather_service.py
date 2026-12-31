@@ -5,6 +5,7 @@ de chaque région. Si le réseau est indisponible, un repli déterministe reprod
 à partir de la normale saisonnière est utilisé et signalé comme tel.
 """
 import math
+import time as _time
 from datetime import date, timedelta
 
 import httpx
@@ -39,6 +40,8 @@ class WeatherService:
     def __init__(self):
         self._profiles = None
         self._regions = None
+        self._live_cache = {}  # region -> (timestamp, payload), TTL 10 min
+        self._last_live_error = None
 
     def _load(self):
         if self._profiles is None:
@@ -52,9 +55,14 @@ class WeatherService:
             raise ValueError(f"Région inconnue : {region}")
 
         today = date.today()
+        self._last_live_error = None
         if live:
+            cached = self._live_cache.get(region)
+            if cached and _time.monotonic() - cached[0] < 600:
+                return cached[1]
             live_data = self._fetch_live(regions[region], today)
             if live_data is not None:
+                self._live_cache[region] = (_time.monotonic(), live_data)
                 return live_data
 
         return self._climatology(region, profiles[region], today, live_requested=live)
@@ -99,6 +107,7 @@ class WeatherService:
                 "message": "Pour une décision de semis ou d'irrigation engagée, confirmer avec un agent agricole local et le bulletin DNM.",
             },
             "live_unavailable": live_requested,
+            "live_unavailable_reason": self._last_live_error if live_requested else None,
             "current": {
                 "temperature_celsius": temp,
                 "humidity_percentage": humidity,
@@ -188,7 +197,8 @@ class WeatherService:
                 "forecast_7days": forecast,
                 "advisory": "Prévisions en direct Open-Meteo ; humidité du sol et fenêtre de semis restent des repères régionaux.",
             }
-        except Exception:
+        except Exception as exc:
+            self._last_live_error = f"Open-Meteo indisponible ({type(exc).__name__})"
             return None
 
 
