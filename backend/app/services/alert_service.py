@@ -25,7 +25,7 @@ AGENT_MSG = (
 )
 
 
-def _alert(aid, category, severity, title, message, action, confidence_score, basis, referral=False):
+def _alert(aid, category, severity, title, message, action, confidence_score, basis, referral=False, source_name=None):
     level = "Élevée" if confidence_score >= 80 else ("Moyenne" if confidence_score >= 60 else "Faible")
     return {
         "id": aid,
@@ -35,7 +35,7 @@ def _alert(aid, category, severity, title, message, action, confidence_score, ba
         "message": message,
         "action": action,
         "source": {
-            "name": "Référentiel agronomique & normales saisonnières SENEKELA IA",
+            "name": source_name or "Référentiel agronomique & normales saisonnières SENEKELA IA",
             "updated": data_store.reference()["updated"],
             "official_note": "Compléter avec le bulletin de la Direction Nationale de la Météorologie (DNM) du Mali.",
         },
@@ -52,24 +52,50 @@ def alerts_for_region(region: str, live: bool = False) -> dict:
         raise ValueError(f"Région inconnue : {region}")
     cur = weather["current"]
     forecast = weather["forecast_7days"]
-    max_rain = max((d["rain_prob"] for d in forecast[:3]), default=cur["rain_probability_pct"])
+    is_live = bool(live) and not weather.get("live_unavailable")
+    weather_source_name = weather["source"] if is_live else None
+    source_short = weather["source"].split(" (")[0]
+    live_basis = f"Prévisions en direct ({source_short})"
+
+    rain_probs = [d["rain_prob"] for d in forecast[:3] if isinstance(d.get("rain_prob"), (int, float))]
+    max_rain = max(rain_probs) if rain_probs else cur.get("rain_probability_pct")
+    precip_vals = [d["precipitation_mm"] for d in forecast[:3] if isinstance(d.get("precipitation_mm"), (int, float))]
+    max_precip = max(precip_vals) if precip_vals else None
+    cur_precip = cur.get("precipitation_mm")
+
+    heavy_rain = (max_rain is not None and max_rain >= 65) or (max_precip is not None and max_precip >= 20)
+    moderate_rain = (max_rain is not None and max_rain >= 40) or (max_precip is not None and max_precip >= 5)
+    rain_detail = (
+        f"Probabilité de pluie jusqu'à {max_rain} %" if max_rain is not None
+        else (f"Précipitations prévues jusqu'à {max_precip} mm" if max_precip is not None else "Conditions pluvieuses")
+    )
+    dry = (
+        (cur.get("rain_probability_pct") is not None and cur["rain_probability_pct"] < 20)
+        or (cur_precip is not None and cur_precip < 1 and (max_precip is None or max_precip < 2))
+    )
+    dry_detail = (
+        f"Pluviabilité faible ({cur['rain_probability_pct']} %)" if cur.get("rain_probability_pct") is not None
+        else (f"Précipitations faibles ({cur_precip} mm aujourd'hui)" if cur_precip is not None else "Période sèche")
+    )
     alerts = []
 
-    if max_rain >= 65:
+    if heavy_rain:
         alerts.append(_alert(
             "pluie_forte", "Météo", "Élevé", "Risque de fortes pluies / excès d'eau",
-            f"Probabilité de pluie jusqu'à {max_rain} % sur les prochains jours à {region}.",
+            f"{rain_detail} sur les prochains jours à {region}.",
             "Vérifier le drainage des parcelles, éviter d'épandre engrais ou pesticide avant les averses et protéger les semis.",
-            78 if weather["source"].startswith("Open-Meteo") else 65,
-            "Prévisions 7 jours (Open-Meteo)" if weather["source"].startswith("Open-Meteo") else "Normale saisonnière de la région",
+            78 if is_live else 65,
+            live_basis if is_live else "Normale saisonnière de la région",
+            source_name=weather_source_name,
         ))
-    elif max_rain >= 40:
+    elif moderate_rain:
         alerts.append(_alert(
             "averses", "Météo", "Moyen", "Passages pluvieux attendus",
-            f"Probabilité de pluie jusqu'à {max_rain} % à {region}.",
+            f"{rain_detail} à {region}.",
             "Surveiller l'humidité du sol ; ne pas intervenir sur les cultures par sol détrempé.",
-            70 if weather["source"].startswith("Open-Meteo") else 60,
-            "Prévisions 7 jours" if weather["source"].startswith("Open-Meteo") else "Normale saisonnière",
+            70 if is_live else 60,
+            live_basis if is_live else "Normale saisonnière",
+            source_name=weather_source_name,
         ))
 
     if cur["temperature_celsius"] >= 35:
@@ -77,24 +103,27 @@ def alerts_for_region(region: str, live: bool = False) -> dict:
             "chaleur", "Météo", "Élevé", "Forte chaleur et évaporation",
             f"Température estimée à {cur['temperature_celsius']} °C ({cur['condition']}).",
             "Irriguer tôt le matin ou le soir, pailler le sol et éviter les apports foliaires en pleine chaleur.",
-            78 if weather["source"].startswith("Open-Meteo") else 68,
-            "Température " + ("Open-Meteo" if weather["source"].startswith("Open-Meteo") else "climatologie saisonnière"),
+            78 if is_live else 68,
+            f"Température ({source_short})" if is_live else "Température climatologie saisonnière",
+            source_name=weather_source_name,
         ))
 
-    if cur["rain_probability_pct"] < 20:
+    if dry:
         alerts.append(_alert(
             "secheresse", "Irrigation", "Élevé", "Période sèche : sécuriser l'eau",
-            f"Pluviabilité faible ({cur['rain_probability_pct']} %) à {region}. Humidité du sol : {cur['soil_moisture_level']}.",
+            f"{dry_detail} à {region}. Humidité du sol : {cur['soil_moisture_level']}.",
             "Réserver l'eau aux cultures irriguées (riz, oignon, tomate) ; privilégier mil et niébé en pluvial.",
             72, "Normale saisonnière et humidité du sol régionale",
+            source_name=weather_source_name,
         ))
 
-    if cur["humidity_percentage"] >= 70 and max_rain >= 40:
+    if (cur.get("humidity_percentage") or 0) >= 70 and moderate_rain:
         alerts.append(_alert(
             "maladies_foliaires", "Phytosanitaire", "Moyen", "Risque de maladies foliaires",
             f"Humidité {cur['humidity_percentage']} % et pluies fréquentes : conditions favorables au mildiou et à la rouille.",
             "Inspecter les feuilles (taches, duvet, stries) et utiliser l'onglet Diagnostic (scan feuille) avant tout traitement.",
             62, "Repères agroclimatiques + référentiel phytosanitaire", referral=True,
+            source_name=weather_source_name,
         ))
 
     if cur["wind_speed_kmh"] >= 25:
@@ -102,7 +131,8 @@ def alerts_for_region(region: str, live: bool = False) -> dict:
             "vent", "Météo", "Moyen", "Vent soutenu",
             f"Vent estimé à {cur['wind_speed_kmh']} km/h.",
             "Ne pas pulvériser par vent (dérive des produits) ; protéger les jeunes plants et pailler.",
-            65, "Normales régionales / Open-Meteo", referral=True,
+            65, f"Normales régionales / {source_short}" if is_live else "Normales régionales", referral=True,
+            source_name=weather_source_name,
         ))
 
     month = date.today().month

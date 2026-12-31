@@ -1,6 +1,6 @@
 # SENEKELA IA 🌱
 
-Assistant agronomique du Mali : **recommandation de cultures**, **scan de feuille automatique (OpenCV + ML)**, **assistant vocal documentaire (RAG)**, **calendrier cultural & alertes par zone**, **prix des marchés (81 relevés réels WFP/PAM + estimations indicatives)**, **météo réelle en direct (Open-Meteo)**, **rendements calibrés sur FAOSTAT 2024**, **mode sombre**, **mode hors ligne** et **alertes SMS**.
+Assistant agronomique du Mali : **recommandation de cultures**, **scan de feuille automatique (OpenCV + ML)**, **assistant vocal documentaire (RAG)**, **calendrier cultural & alertes par zone**, **prix des marchés (81 relevés réels WFP/PAM + estimations indicatives)**, **météo réelle en direct (Open-Meteo, repli MET Norway)**, **rendements calibrés sur FAOSTAT 2024**, **mode sombre**, **mode hors ligne** et **alertes SMS**.
 
 Lien public officiel : **https://senekela-ia.onrender.com**
 
@@ -13,7 +13,7 @@ Lien public officiel : **https://senekela-ia.onrender.com**
 - **Assistant vocal RAG** : entrée à la voix (Web Speech API `fr-FR`) ou au clavier, réponse vocale optionnelle ; les réponses sont construites **exclusivement à partir des documents vérifiés et données structurées** du référentiel, avec citations (titre, origine, date, pertinence), niveau de confiance et orientation agent (surtout pesticides). Aucune réponse inventée.
 - **Calendrier cultural & alertes par zone** : fenêtres de semis par région et saison, alertes agroclimatiques/phytosanitaires datées (chaleur, pluie, sécheresse, vent, risque foliaire, prudence pesticide, date des prix), chacune avec source et confiance.
 - **Prix des marchés par région** : **81 prix de détail réellement observés** (WFP/PAM VAM Mali, 2025–2026) marqués « Réel (observé) » avec marché, date et lien source ; les autres combinaisons affichent une estimation clairement marquée « Indicatif ».
-- **Météo** : prévisions réelles en direct **Open-Meteo** par défaut aux coordonnées des 20 régions (7 jours), avec repli explicite sur la normale saisonnière si le direct est indisponible ; avis officiels = DNM du Mali.
+- **Météo** : prévisions réelles en direct **Open-Meteo** par défaut aux coordonnées des 20 régions (7 jours), avec repli automatique sur **MET Norway** (`api.met.no`) puis, si le direct est indisponible, sur la normale saisonnière signalée comme telle ; avis officiels = DNM du Mali.
 - **Mode hors ligne (PWA)** : service worker + cache local du référentiel, des calendriers, des prix et des derniers résultats ; mention explicite des fonctions nécessitant une connexion (scan photo, RAG, SMS).
 - **Alertes SMS** : inscription avec **consentement explicite** et désinscription, enregistrée en SQLite. Envoi réel uniquement si un fournisseur est configuré (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`) ; sinon l'API et l'UI affichent clairement **« SMS non configuré »** + aperçu du message, sans prétendre l'avoir envoyé.
 
@@ -35,6 +35,7 @@ Pas de `random.choice`, pas de valeurs météo aléatoires, pas de fallback JS q
 | Source | Données | Utilisation | Lien |
 | --- | --- | --- | --- |
 | **Open-Meteo** | Prévisions en direct (température, humidité, vent, pluie, 7 jours) aux coordonnées des 20 régions | Écran Météo, par défaut | https://open-meteo.com |
+| **MET Norway (api.met.no)** | Prévisions en direct (température, humidité, vent, précipitations en mm, 7 jours) — repli automatique si Open-Meteo ne répond pas | Écran Météo & alertes, repli | https://www.met.no/en/About-us/API |
 | **WFP (PAM) VAM Food Prices Mali (HDX)** | 81 prix de détail réellement observés au kg, marchés nommés, 2025-05 → 2026-10 | Écran Marchés + prix affiché dans la recommandation | https://data.humdata.org/dataset/wfp-food-prices-for-mali |
 | **FAOSTAT 2024 — Mali (HDX)** | Rendements nationaux réels en kg/ha pour les 20 cultures | Base du calibrage des rendements parcelliers et du modèle de rendement | https://data.humdata.org/dataset/mli-faostat-crops-livestock-production |
 
