@@ -44,7 +44,7 @@ function ModelsPanel() {
 
   return (
     <div className="card p-5">
-      <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-700" />Modèles entraînés · v{models.version || '6.1.0'}</h3>
+      <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><Cpu className="w-4 h-4 text-emerald-700" />Modèles entraînés · v{models.version || '6.2.0'}</h3>
       <p className="text-[11px] text-[#65776c] mb-3">Sélection par validation croisée (3 plis), métriques finales sur jeu de test intact (données synthétiques calibrées).</p>
       <div className="space-y-2.5">
         {rows.map((r) => (
@@ -58,6 +58,34 @@ function ModelsPanel() {
       <p className="text-[11px] text-[#7b8e81] mt-3 leading-relaxed">
         {models.honesty_note || 'Résultats indicatifs : ne remplacent pas de vraies photos étiquetées, des essais de terrain ou l’avis d’un agent agricole.'}
       </p>
+    </div>
+  );
+}
+
+function RealDataPanel() {
+  const [sources, setSources] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/reference')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d?.real_data_sources) setSources(d.real_data_sources); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  if (!sources.length) return null;
+  return (
+    <div className="card p-5">
+      <h3 className="font-semibold text-[#102a20] mb-1 flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-700" />Données réelles intégrées</h3>
+      <p className="text-[11px] text-[#65776c] mb-3">Sources publiques vérifiées, datées et citées dans l’application.</p>
+      <div className="space-y-2.5">
+        {sources.map((s) => (
+          <div key={s.name} className="soft-panel rounded-xl px-3 py-2.5">
+            <div className="text-xs font-semibold text-[#102a20]">{s.name}</div>
+            <div className="text-[11px] text-[#65776c] mt-0.5">{s.scope} · <span className="text-emerald-800 font-medium">{s.updated}</span></div>
+            <a href={s.url} target="_blank" rel="noreferrer" className="text-[11px] text-emerald-800 underline break-all">{s.url}</a>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -80,17 +108,18 @@ export default function Documentation() {
             <h3 className="font-semibold text-[#102a20] mb-4 flex items-center gap-2"><BookOpen className="w-4 h-4 text-emerald-700" />Comment ça marche</h3>
             <div className="space-y-3 text-sm text-[#24382c]">
               <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">1</span><p><span className="font-medium text-[#102a20]">Recommandation :</span> région, sol, surface, budget et saison → score, rendement, coût/revenu/bénéfice, fenêtre de semis, source et confiance, avec enregistrement et export CSV.</p></div>
-              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">2</span><p><span className="font-medium text-[#102a20]">Diagnostic / scan feuille :</span> importez une photo (OpenCV + modèle ML entraîné sur 240 000 échantillons calibrés, validation croisée), ajoutez des symptômes si besoin → probabilités, indicateurs visuels, qualité de la photo, traitements et orientation agent.</p></div>
+              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">2</span><p><span className="font-medium text-[#102a20]">Diagnostic / scan feuille :</span> prenez ou importez une photo (détection automatique, OpenCV + modèle ML entraîné sur 320 000 échantillons calibrés, validation croisée), ajoutez des symptômes si besoin → probabilités, indicateurs visuels, qualité de la photo, traitements et orientation agent.</p></div>
               <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">3</span><p><span className="font-medium text-[#102a20]">Calendrier & alertes :</span> fenêtres de semis par zone, alertes agroclimatiques datées avec source/confiance, inscription SMS avec consentement (aperçu si le service n'est pas configuré).</p></div>
               <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">4</span><p><span className="font-medium text-[#102a20]">Assistant vocal RAG :</span> posez une question à la voix ou au clavier ; les réponses proviennent uniquement des documents vérifiés indexés, avec citations, pertinence et confiance.</p></div>
-              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">5</span><p><span className="font-medium text-[#102a20]">Météo & Marchés :</span> normale saisonnière (option Open-Meteo en direct) et prix indicatifs par région avec marché et date de relevé.</p></div>
+              <div className="flex gap-3"><span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold shrink-0">5</span><p><span className="font-medium text-[#102a20]">Météo & Marchés :</span> prévisions réelles en direct (Open-Meteo) et prix de marché réels observés (WFP/PAM VAM Mali) quand disponibles ; sinon estimation indicative clairement marquée.</p></div>
             </div>
           </div>
 
           <div className="card p-5">
             <h3 className="font-semibold text-[#102a20] mb-3 flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-700" />Sources, confiance et prudence</h3>
             <ul className="text-sm text-[#3f5648] space-y-2 list-disc pl-5">
-              <li>Référentiel structuré et vérifié (SQLite + JSON) : 20 régions du Mali, 5 sols, 20 cultures, scores de compatibilité, calendriers, 8 maladies, relevés de prix indicatifs datés, 9 documents sources.</li>
+              <li>Référentiel structuré et vérifié (SQLite + JSON) : 20 régions du Mali, 5 sols, 20 cultures, scores de compatibilité, calendriers, 8 maladies, 81 prix de détail réels observés (WFP/PAM VAM) + estimations indicatives, 9 documents sources.</li>
+              <li><span className="text-[#172b20]">Données réelles intégrées :</span> météo en direct Open-Meteo, prix marchés observés WFP/PAM (HDX) et rendements nationaux réels 2024 FAOSTAT (base du calibrage parcellier). Les photos de feuilles et les modèles ML restent entraînés sur des jeux synthétiques calibrés, non validés sur photos de terrain.</li>
               <li>Moteur <span className="text-[#172b20]">déterministe et explicable</span> : pas de hasard, pas de météo inventée, pas de réponse générée sans document.</li>
               <li>Chaque conseil indique sa <span className="text-[#172b20]">source</span>, sa <span className="text-[#172b20]">date</span> et un <span className="text-[#172b20]">niveau de confiance</span> motivé.</li>
               <li>En cas de doute — et <span className="text-[#b87b19]">surtout avant tout pesticide</span> — l'application renvoie vers un agent agricole ou le service phytosanitaire local (produit homologué au Mali, dose, délai avant récolte).</li>
@@ -103,7 +132,7 @@ export default function Documentation() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-[#3f5648]">
               <div className="soft-panel rounded-xl px-3 py-2"><span className="font-semibold text-[#102a20]">Recommandation</span> · score, budget, rendement.</div>
               <div className="soft-panel rounded-xl px-3 py-2"><span className="font-semibold text-[#102a20]">Scan feuille</span> · OpenCV + modèle ML.</div>
-              <div className="soft-panel rounded-xl px-3 py-2"><span className="font-semibold text-[#102a20]">Météo / marchés</span> · données datées par zone.</div>
+              <div className="soft-panel rounded-xl px-3 py-2"><span className="font-semibold text-[#102a20]">Météo / marchés</span> · météo réelle + prix observés WFP.</div>
               <div className="soft-panel rounded-xl px-3 py-2"><span className="font-semibold text-[#102a20]">Assistant vocal</span> · RAG, réponses citées.</div>
             </div>
           </div>
@@ -128,13 +157,14 @@ export default function Documentation() {
 
           <div className="card p-5">
             <h3 className="font-semibold text-[#102a20] mb-2 flex items-center gap-2"><BookOpen className="w-4 h-4 text-emerald-700" />Documentation SENEKELA IA</h3>
-            <p className="text-xs text-[#65776c] mb-3">Fiche de synthèse officielle (nommée SENEKELA IA) : modules, architecture, modèles ML v6, limites et prudence.</p>
+            <p className="text-xs text-[#65776c] mb-3">Fiche de synthèse officielle (nommée SENEKELA IA) : modules, architecture, sources réelles, modèles ML v6.2, limites et prudence.</p>
             <div className="flex flex-col gap-2">
               <a href="/docs/SENEKELA_IA_Documentation.pdf" className="btn-secondary inline-flex items-center justify-center gap-2" download>Télécharger le PDF</a>
               <a href="/docs/SENEKELA_IA_Documentation.docx" className="btn-secondary inline-flex items-center justify-center gap-2" download>Télécharger le Word (.docx)</a>
             </div>
           </div>
 
+          <RealDataPanel />
           <ModelsPanel />
         </div>
       </div>

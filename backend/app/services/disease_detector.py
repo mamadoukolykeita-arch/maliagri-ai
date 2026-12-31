@@ -143,7 +143,7 @@ class DiseaseDetectorService:
                 top, confidence, selected, differentials,
                 source={
                     "reference": "Référentiel phytosanitaire SENEKELA IA (table diseases)",
-                    "image_model": ("OpenCV (features couleur/lésions) + RandomForest entraîné sur 24 000 échantillons"
+                    "image_model": ("OpenCV (features couleur/lésions) + modèle ML entraîné sur 320 000 échantillons synthétiques calibrés (v6.1, CV 3 plis). Non validé sur photos terrain réelles."
                                     if scan else "Aucune photo : symptômes déclarés uniquement"),
                     "document": "doc_maladies / doc_pesticides",
                     "updated": "2026-12-28",
@@ -167,7 +167,7 @@ class DiseaseDetectorService:
             "confidence": {
                 "level": level,
                 "score": c,
-                "label": "Indice de correspondance / modèle (indicatif, pas un diagnostic de laboratoire)",
+                "label": "Indice de correspondance / modèle (indicatif, pas un diagnostic de laboratoire). Modèle entraîné sur données synthétiques calibrées, non validé sur photos terrain.",
                 "basis": method or "Référentiel phytosanitaire",
             },
             "confidence_label": "Indice de confiance (indicatif)" if confidence is not None else "Cas de référence",

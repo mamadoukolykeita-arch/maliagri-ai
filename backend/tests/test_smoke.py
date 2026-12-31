@@ -191,7 +191,7 @@ class TestSENEKELAAPI(unittest.TestCase):
         r = self.client.get("/api/models")
         self.assertEqual(r.status_code, 200)
         d = r.json()
-        self.assertIn(d["version"], ("6.0.0","6.1.0"))
+        self.assertIn(d["version"], ("6.0.0","6.1.0","6.2.0"))
         self.assertIn("synthétiques", d["honesty_note"])
         self.assertIn("validation croisée", (d.get("methodology") or "").lower())
         for key in ("leaf_disease", "crop_type", "crop_yield"):

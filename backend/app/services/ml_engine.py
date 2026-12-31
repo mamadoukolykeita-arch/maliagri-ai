@@ -60,6 +60,11 @@ class RecommendationEngine:
                 "reference": f"Référentiel agronomique SENEKELA IA v{db['meta']['version']} (table crop_region_suitability + crops + regions)",
                 "regional_basis": f"{region} : {reg['rainfall_min_mm']}–{reg['rainfall_max_mm']} mm/an, {reg['temp_c']} °C, zone {reg['zone']}",
                 "market_price": prices.get((region, it["crop"])),
+                "faostat_yield_2024": (
+                    f"{chosen.get('faostat_yield_kg_ha_2024')} kg/ha (moyenne nationale Mali 2024, {chosen.get('faostat_item')})"
+                    if (chosen := next((c for c in db["crops"] if c["name"] == it["crop"]), None)) and chosen.get("faostat_yield_kg_ha_2024")
+                    else None
+                ),
                 "updated": db["meta"]["updated"],
                 "note": db["meta"]["source_note"],
             }

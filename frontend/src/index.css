@@ -197,3 +197,8 @@ button:focus-visible, a:focus-visible {
 [data-theme="dark"] .bg-orange-100 { background-color: #3b2414 !important; color: #f4c199 !important; }
 [data-theme="dark"] .bg-red-50 { background-color: #381d1d !important; color: #ffd2d2 !important; }
 [data-theme="dark"] .bg-sky-50 { background-color: #142834 !important; color: #bfe4f7 !important; }
+[data-theme="dark"] .bg-emerald-50 { background-color: #163326 !important; color: #a8e8c8 !important; }
+[data-theme="dark"] .bg-amber-50 { background-color: #382b13 !important; color: #f0cf84 !important; }
+[data-theme="dark"] .text-emerald-800 { color: #9ee7c2 !important; }
+[data-theme="dark"] .text-amber-900 { color: #f0cf84 !important; }
+[data-theme="dark"] .text-sky-700 { color: #a9dbf4 !important; }

@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS crops (
     optimal_rain_max_mm INTEGER NOT NULL CHECK (optimal_rain_max_mm >= optimal_rain_min_mm),
     optimal_temp_min_c REAL NOT NULL, optimal_temp_max_c REAL NOT NULL CHECK (optimal_temp_max_c >= optimal_temp_min_c),
     preferred_soils TEXT NOT NULL, seasons TEXT NOT NULL, irrigation_needed_dry INTEGER NOT NULL CHECK (irrigation_needed_dry IN (0,1)),
-    drought_tolerance TEXT NOT NULL, nitrogen_requirement_kg_ha INTEGER NOT NULL CHECK (nitrogen_requirement_kg_ha >= 0), description TEXT NOT NULL);
+    drought_tolerance TEXT NOT NULL, nitrogen_requirement_kg_ha INTEGER NOT NULL CHECK (nitrogen_requirement_kg_ha >= 0), description TEXT NOT NULL,
+    faostat_yield_kg_ha_2024 REAL, faostat_item TEXT);
 CREATE TABLE IF NOT EXISTS crop_region_suitability (
     region TEXT NOT NULL REFERENCES regions(name) ON DELETE CASCADE,
     crop TEXT NOT NULL REFERENCES crops(name) ON DELETE CASCADE,
@@ -58,6 +59,7 @@ CREATE TABLE IF NOT EXISTS market_prices (
     crop TEXT NOT NULL REFERENCES crops(name) ON DELETE CASCADE,
     market TEXT NOT NULL, price_fcfa_kg INTEGER NOT NULL CHECK (price_fcfa_kg > 0),
     survey_date TEXT NOT NULL, source TEXT NOT NULL, confidence TEXT NOT NULL, note TEXT NOT NULL,
+    url TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (region, crop));
 CREATE TABLE IF NOT EXISTS documents (
     id TEXT PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL, source TEXT NOT NULL,
@@ -112,10 +114,10 @@ def validate_reference(ref):
 
 def _export_csv_files(ref):
     with (DATA_DIR / "crop_data.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["culture","categorie","duree_jours","rendement_base_t_ha","rendement_min_t_ha","rendement_max_t_ha","cout_fcfa_ha","prix_fcfa_kg","pluie_opti_min_mm","pluie_opti_max_mm","temp_opti_min_c","temp_opti_max_c","sols_preferes","saisons","besoin_irrigation_saison_seche","tolerance_secheresse","besoin_azote_kg_ha"])
+        w = csv.DictWriter(f, fieldnames=["culture","categorie","duree_jours","rendement_base_t_ha","rendement_min_t_ha","rendement_max_t_ha","cout_fcfa_ha","prix_fcfa_kg","pluie_opti_min_mm","pluie_opti_max_mm","temp_opti_min_c","temp_opti_max_c","sols_preferes","saisons","besoin_irrigation_saison_seche","tolerance_secheresse","besoin_azote_kg_ha","faostat_yield_kg_ha_2024","faostat_item"])
         w.writeheader()
         for c in ref["crops"]:
-            w.writerow({"culture":c["name"],"categorie":c["category"],"duree_jours":c["duration_days"],"rendement_base_t_ha":c["base_yield_t_ha"],"rendement_min_t_ha":c["yield_min_t_ha"],"rendement_max_t_ha":c["yield_max_t_ha"],"cout_fcfa_ha":c["cost_fcfa_ha"],"prix_fcfa_kg":c["price_fcfa_kg"],"pluie_opti_min_mm":c["optimal_rain_min_mm"],"pluie_opti_max_mm":c["optimal_rain_max_mm"],"temp_opti_min_c":c["optimal_temp_min_c"],"temp_opti_max_c":c["optimal_temp_max_c"],"sols_preferes":"|".join(c["preferred_soils"]),"saisons":"|".join(c["seasons"]),"besoin_irrigation_saison_seche":"oui" if c["irrigation_needed_dry"] else "non","tolerance_secheresse":c["drought_tolerance"],"besoin_azote_kg_ha":c["nitrogen_requirement_kg_ha"]})
+            w.writerow({"culture":c["name"],"categorie":c["category"],"duree_jours":c["duration_days"],"rendement_base_t_ha":c["base_yield_t_ha"],"rendement_min_t_ha":c["yield_min_t_ha"],"rendement_max_t_ha":c["yield_max_t_ha"],"cout_fcfa_ha":c["cost_fcfa_ha"],"prix_fcfa_kg":c["price_fcfa_kg"],"pluie_opti_min_mm":c["optimal_rain_min_mm"],"pluie_opti_max_mm":c["optimal_rain_max_mm"],"temp_opti_min_c":c["optimal_temp_min_c"],"temp_opti_max_c":c["optimal_temp_max_c"],"sols_preferes":"|".join(c["preferred_soils"]),"saisons":"|".join(c["seasons"]),"besoin_irrigation_saison_seche":"oui" if c["irrigation_needed_dry"] else "non","tolerance_secheresse":c["drought_tolerance"],"besoin_azote_kg_ha":c["nitrogen_requirement_kg_ha"],"faostat_yield_kg_ha_2024":c.get("faostat_yield_kg_ha_2024",""),"faostat_item":c.get("faostat_item","")})
     with (DATA_DIR / "soil_data.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["sol","ph_moyen","retention_eau","drainage","matiere_organique","note"])
         w.writeheader()
@@ -124,7 +126,8 @@ def _export_csv_files(ref):
     geo = {"type":"FeatureCollection","name":"centroides_regions_mali","features":[{"type":"Feature","properties":{"name":r["name"],"zone":r["zone"]},"geometry":{"type":"Point","coordinates":[r["lon"],r["lat"]]}} for r in ref["regions"]]}
     (DATA_DIR / "mali_geojson.json").write_text(json.dumps(geo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     with (DATA_DIR / "market_prices.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["region","crop","market","price_fcfa_kg","survey_date","source","confidence","note"])
+        fieldnames=["region","crop","market","price_fcfa_kg","survey_date","source","confidence","note","url"]
+        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction='ignore')
         w.writeheader()
         for p in ref["market_prices"]: w.writerow(p)
 
@@ -140,15 +143,18 @@ def build_database(force=False):
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute("PRAGMA foreign_keys = ON")
         conn.executescript(SCHEMA)
-        conn.executemany("INSERT INTO meta VALUES (?,?)",[("version",ref["version"]),("updated",ref["updated"]),("source_note",ref["source_note"])])
+        meta_rows = [("version",ref["version"]),("updated",ref["updated"]),("source_note",ref["source_note"])]
+        if ref.get("faostat_source"):
+            meta_rows.append(("faostat_source", _dump(ref["faostat_source"])))
+        conn.executemany("INSERT INTO meta VALUES (?,?)", meta_rows)
         conn.executemany("INSERT INTO regions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",[(r["name"],r["zone"],r["lat"],r["lon"],r["rainfall_min_mm"],r["rainfall_max_mm"],r["temp_c"],r["season_start"],r["season_end"],r["growing_days"],_dump(r["dominant_soils"]),_dump(r["main_crops"])) for r in ref["regions"]])
         conn.executemany("INSERT INTO soils VALUES (?,?,?,?,?,?)",[(s["name"],s["ph"],s["water_retention"],s["drainage"],s["organic_matter"],s["note"]) for s in ref["soils"]])
-        conn.executemany("INSERT INTO crops VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",[(c["name"],c["category"],c["duration_days"],c["base_yield_t_ha"],c["yield_min_t_ha"],c["yield_max_t_ha"],c["cost_fcfa_ha"],c["price_fcfa_kg"],c["optimal_rain_min_mm"],c["optimal_rain_max_mm"],c["optimal_temp_min_c"],c["optimal_temp_max_c"],_dump(c["preferred_soils"]),_dump(c["seasons"]),int(c["irrigation_needed_dry"]),c["drought_tolerance"],c["nitrogen_requirement_kg_ha"],c["description"]) for c in ref["crops"]])
+        conn.executemany("INSERT INTO crops VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",[(c["name"],c["category"],c["duration_days"],c["base_yield_t_ha"],c["yield_min_t_ha"],c["yield_max_t_ha"],c["cost_fcfa_ha"],c["price_fcfa_kg"],c["optimal_rain_min_mm"],c["optimal_rain_max_mm"],c["optimal_temp_min_c"],c["optimal_temp_max_c"],_dump(c["preferred_soils"]),_dump(c["seasons"]),int(c["irrigation_needed_dry"]),c["drought_tolerance"],c["nitrogen_requirement_kg_ha"],c["description"],c.get("faostat_yield_kg_ha_2024"),c.get("faostat_item")) for c in ref["crops"]])
         conn.executemany("INSERT INTO crop_region_suitability VALUES (?,?,?)",[(region,crop,score) for region,scores in ref["suitability"].items() for crop,score in scores.items()])
         conn.executemany("INSERT INTO calendars VALUES (?,?,?)",[(region,season,window) for region,cal in ref["calendars"].items() for season,window in cal.items()])
         conn.executemany("INSERT INTO diseases VALUES (?,?,?,?,?,?,?,?,?,?)",[(d["id"],d["name"],d["scientific_name"],_dump(d["crops"]),d["severity"],_dump(d["symptom_weights"]),d["symptoms"],d["organic_treatment"],d["chemical_treatment"],d["prevention"]) for d in ref["diseases"]])
         conn.executemany("INSERT INTO weather_profiles VALUES (?,?,?,?,?,?,?,?)",[(region,p["temp_c"],p["humidity_pct"],p["rain_prob_pct"],p["condition"],p["soil_moisture"],p["wind_kmh"],p["uv_index"]) for region,p in ref["weather_profiles"].items()])
-        conn.executemany("INSERT INTO market_prices VALUES (?,?,?,?,?,?,?,?)",[(p["region"],p["crop"],p["market"],p["price_fcfa_kg"],p["survey_date"],p["source"],p["confidence"],p["note"]) for p in ref["market_prices"]])
+        conn.executemany("INSERT INTO market_prices VALUES (?,?,?,?,?,?,?,?,?)",[(p["region"],p["crop"],p["market"],p["price_fcfa_kg"],p["survey_date"],p["source"],p["confidence"],p["note"],p.get("url","")) for p in ref["market_prices"]])
         conn.executemany("INSERT INTO documents VALUES (?,?,?,?,?,?,?)",[(d["id"],d["title"],d["category"],d["source"],d["date"],d["url"],d["text"]) for d in ref["documents"]])
         conn.commit()
     _export_csv_files(ref)

@@ -6,7 +6,7 @@ router = APIRouter()
 
 
 @router.get("/{region}")
-async def get_region_weather(region: str, live: bool = Query(False, description="Tenter une récupération en direct (Open-Meteo)")):
+async def get_region_weather(region: str, live: bool = Query(True, description="Utiliser les données en direct Open-Meteo (réelles) quand disponible")):
     try:
         return weather_service.get_weather_for_region(region, live=live)
     except ValueError as exc:

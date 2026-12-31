@@ -1,6 +1,6 @@
 {
-  "version": "6.1.0",
-  "trained_at": "2026-12-30T03:07:53.025532+00:00",
+  "version": "6.2.0",
+  "trained_at": "2026-12-30T11:59:22.673709+00:00",
   "methodology": "Validation croisée stratifiée/K-fold (3 plis) pour la sélection des algorithmes, puis métriques finales sur un jeu de test séparé (20 %).",
   "honesty_note": "Modèles réels entraînés sur des jeux synthétiques calibrés par le référentiel agronomique vérifié, avec validation croisée et jeu de test séparé. Résultats indicatifs : ne remplacent pas de vraies photos étiquetées, des essais de terrain ou l'avis d'un agent agricole.",
   "models": {
@@ -110,17 +110,17 @@
         }
       },
       "data_note": "Jeu synthétique calibré : 2 sous-profils par classe, bruit visuel corrélé, 8 % de cas ambigus. Ensemble de plusieurs modèles ML pour robustesse. Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
-      "trained_at_version": "6.1.0",
+      "trained_at_version": "6.2.0",
       "artifact": {
         "file": "leaf_disease_model.pkl",
         "bytes": 123967
       },
-      "seconds": 81.9
+      "seconds": 83.0
     },
     "crop_type": {
       "model": "HistGradientBoosting (240 itérations)",
       "selection": "validation croisée stratifiée (3 plis) puis évaluation sur jeu de test intact",
-      "n_samples": 22500,
+      "n_samples": 45000,
       "n_features": 10,
       "features": [
         "temperature",
@@ -138,71 +138,77 @@
         "Anacarde",
         "Arachide",
         "Coton",
+        "Fonio",
+        "Gombo",
+        "Haricot vert",
         "Igname",
         "Mangue",
         "Maïs",
         "Milet",
         "Niébé",
         "Oignon",
+        "Pastèque",
+        "Patate douce",
         "Riz",
         "Sorgho",
+        "Sésame",
         "Tomate"
       ],
-      "test_size": 4500,
+      "test_size": 9000,
       "accuracy_test": 1.0,
       "macro_f1_test": 1.0,
-      "log_loss_test": 0.0,
-      "cv_macro_f1_mean": 1.0,
-      "cv_macro_f1_std": 0.0,
+      "log_loss_test": 0.0001,
+      "cv_macro_f1_mean": 0.9992,
+      "cv_macro_f1_std": 0.0011,
       "candidates": {
         "HistGradientBoosting (240 itérations)": {
-          "cv_macro_f1_mean": 1.0,
-          "cv_macro_f1_std": 0.0,
+          "cv_macro_f1_mean": 0.9992,
+          "cv_macro_f1_std": 0.0011,
           "cv_folds": 3,
           "cv_samples": 9000,
           "accuracy": 1.0,
           "macro_f1": 1.0,
-          "log_loss": 0.0
+          "log_loss": 0.0001
         },
         "ExtraTrees (140 arbres)": {
-          "cv_macro_f1_mean": 1.0,
-          "cv_macro_f1_std": 0.0,
+          "cv_macro_f1_mean": 0.9986,
+          "cv_macro_f1_std": 0.0009,
           "cv_folds": 3,
           "cv_samples": 9000,
-          "accuracy": 1.0,
-          "macro_f1": 1.0,
-          "log_loss": 0.006
+          "accuracy": 0.9998,
+          "macro_f1": 0.9993,
+          "log_loss": 0.0193
         },
         "RandomForest (140 arbres)": {
-          "cv_macro_f1_mean": 1.0,
-          "cv_macro_f1_std": 0.0,
+          "cv_macro_f1_mean": 0.9906,
+          "cv_macro_f1_std": 0.0047,
           "cv_folds": 3,
           "cv_samples": 9000,
-          "accuracy": 1.0,
-          "macro_f1": 1.0,
-          "log_loss": 0.0055
+          "accuracy": 0.9997,
+          "macro_f1": 0.9983,
+          "log_loss": 0.0162
         },
         "Réseau de neurones (MLP 128-64)": {
-          "cv_macro_f1_mean": 0.9864,
-          "cv_macro_f1_std": 0.0043,
+          "cv_macro_f1_mean": 0.9401,
+          "cv_macro_f1_std": 0.0151,
           "cv_folds": 3,
           "cv_samples": 9000,
-          "accuracy": 0.9991,
-          "macro_f1": 0.9973,
-          "log_loss": 0.0056
+          "accuracy": 0.9993,
+          "macro_f1": 0.9984,
+          "log_loss": 0.005
         }
       },
       "data_note": "Données synthétiques calibrées sur le référentiel vérifié (score déterministe région×culture, sols, pluviométrie interannuelle, saisons).",
-      "trained_at_version": "6.0.0",
+      "trained_at_version": "6.2.0",
       "artifact": {
         "file": "crop_type_model.pkl",
-        "bytes": 908097
+        "bytes": 1539293
       }
     },
     "crop_yield": {
       "model": "ExtraTrees (120 arbres)",
       "selection": "validation croisée K-fold (3 plis) puis évaluation sur jeu de test intact",
-      "n_samples": 22500,
+      "n_samples": 45000,
       "n_features": 10,
       "features": [
         "temperature",
@@ -216,55 +222,55 @@
         "crop_encoded",
         "suitability_base"
       ],
-      "test_size": 4500,
-      "mae_t_ha": 0.1058,
-      "rmse_t_ha": 0.141,
+      "test_size": 9000,
+      "mae_t_ha": 0.1086,
+      "rmse_t_ha": 0.1855,
       "r2": 0.9991,
-      "cv_r2_mean": 0.9988,
-      "cv_r2_std": 0.0001,
+      "cv_r2_mean": 0.996,
+      "cv_r2_std": 0.0016,
       "candidates": {
         "HistGradientBoosting (240 itérations)": {
-          "cv_r2_mean": 0.9986,
-          "cv_r2_std": 0.0003,
+          "cv_r2_mean": 0.9951,
+          "cv_r2_std": 0.0015,
           "cv_folds": 3,
           "cv_samples": 9000,
-          "mae_t_ha": 0.1057,
-          "rmse_t_ha": 0.212,
-          "r2": 0.998
+          "mae_t_ha": 0.1141,
+          "rmse_t_ha": 0.1805,
+          "r2": 0.9991
         },
         "ExtraTrees (120 arbres)": {
-          "cv_r2_mean": 0.9988,
-          "cv_r2_std": 0.0001,
+          "cv_r2_mean": 0.996,
+          "cv_r2_std": 0.0016,
           "cv_folds": 3,
           "cv_samples": 9000,
-          "mae_t_ha": 0.1058,
-          "rmse_t_ha": 0.141,
+          "mae_t_ha": 0.1086,
+          "rmse_t_ha": 0.1855,
           "r2": 0.9991
         },
         "RandomForest (120 arbres)": {
-          "cv_r2_mean": 0.9984,
-          "cv_r2_std": 0.0002,
+          "cv_r2_mean": 0.9951,
+          "cv_r2_std": 0.0041,
           "cv_folds": 3,
           "cv_samples": 9000,
-          "mae_t_ha": 0.108,
-          "rmse_t_ha": 0.2275,
-          "r2": 0.9976
+          "mae_t_ha": 0.1058,
+          "rmse_t_ha": 0.1812,
+          "r2": 0.9991
         },
         "Réseau de neurones (MLP 128-64)": {
-          "cv_r2_mean": 0.9942,
-          "cv_r2_std": 0.0003,
+          "cv_r2_mean": 0.9579,
+          "cv_r2_std": 0.0012,
           "cv_folds": 3,
           "cv_samples": 9000,
-          "mae_t_ha": 0.1531,
-          "rmse_t_ha": 0.2408,
+          "mae_t_ha": 0.1855,
+          "rmse_t_ha": 0.3071,
           "r2": 0.9974
         }
       },
       "data_note": "Cible = rendement vérifié du référentiel × facteur score/90 + bruit interannuel borné. Indicatif, pas une prévision de récolte.",
-      "trained_at_version": "6.0.0",
+      "trained_at_version": "6.2.0",
       "artifact": {
         "file": "crop_yield_model.pkl",
-        "bytes": 32811091
+        "bytes": 55312276
       }
     },
     "agro_scaler": {
@@ -282,11 +288,11 @@
       ],
       "artifact": {
         "file": "scaler.pkl",
-        "bytes": 853
+        "bytes": 850
       }
     },
     "dataset": {
-      "rows": 22500,
+      "rows": 45000,
       "source": "senekela.db / agro_reference.json",
       "samples_per_context": 150
     }

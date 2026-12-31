@@ -4,14 +4,15 @@ import { ConfidencePill, SourceBlock, AgentReferral } from './SourceBadge';
 import PageHeader from './PageHeader';
 import { loadReference, saveReference } from '../lib/referenceCache';
 
-const REGIONS = ["Sikasso","Ségou","Koulikoro","Kayes","Mopti","Tombouctou","Gao","Kidal","Bamako","Ménaka"];
+const FALLBACK_REGIONS = ["Sikasso","Ségou","Koulikoro","Kayes","Mopti","Tombouctou","Gao","Kidal","Bamako","Ménaka"];
 
 export default function WeatherWidget() {
+  const [regions, setRegions] = useState(FALLBACK_REGIONS);
   const [region, setRegion] = useState('Sikasso');
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [live, setLive] = useState(false);
+  const [live, setLive] = useState(true);
 
   const load = async (r, useLive = live) => {
     setLoading(true); setError('');
@@ -25,19 +26,26 @@ export default function WeatherWidget() {
   };
 
   useEffect(() => { load(region, live); }, [region, live]);
-  useEffect(() => { fetch('/api/reference').then(r => r.ok ? r.json() : null).then(d => { if (d) saveReference(d); }).catch(() => {}); }, []);
+  useEffect(() => {
+    fetch('/api/reference').then(r => r.ok ? r.json() : null).then(d => {
+      if (d) {
+        saveReference(d);
+        if (Array.isArray(d.regions) && d.regions.length) setRegions(d.regions.map(r => r.name));
+      }
+    }).catch(() => {});
+  }, []);
 
   const c = weather?.current;
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Météo" title="Climat et prévisions" subtitle="Climatologie saisonnière par région (indicative), avec option de données en direct quand disponible."
+      <PageHeader eyebrow="Météo" title="Climat et prévisions" subtitle="Données météo réelles en direct (Open-Meteo) par région, avec repli sur la normale saisonnière si le direct est indisponible."
         aside={<div className="flex gap-2 items-center">
-          <button onClick={() => setLive(v => !v)} className={`btn-secondary inline-flex items-center gap-1.5 ${live ? '!bg-emerald-700 !text-white' : ''}`} title="Tenter de récupérer les prévisions en direct Open-Meteo">
-            <RefreshCw className="w-3.5 h-3.5" />{live ? 'Direct activé' : 'Essayer le direct'}
+          <button onClick={() => setLive(v => !v)} className={`btn-secondary inline-flex items-center gap-1.5 ${live ? '!bg-emerald-700 !text-white !border-emerald-700' : ''}`} title="Basculer entre données réelles en direct (Open-Meteo) et normales saisonnières">
+            <RefreshCw className="w-3.5 h-3.5" />{live ? 'Données réelles (direct)' : 'Normale saisonnière'}
           </button>
           <select className="input md:w-48" value={region} onChange={e => setRegion(e.target.value)}>
-            {REGIONS.map(r => <option key={r} value={r}>{r}</option>)}
+            {regions.map(r => <option key={r} value={r}>{r}</option>)}
           </select>
         </div>} />
 
@@ -68,7 +76,7 @@ export default function WeatherWidget() {
               <div className="text-[11px] text-[#65776c] mb-1 flex items-center gap-1"><Calendar className="w-3 h-3"/>Fenêtre de semis (hivernage)</div>
               <div className="text-[#24382c]">{c.planting_window}</div>
             </div>
-            <div className="flex flex-wrap gap-2"><ConfidencePill confidence={weather.confidence} />{weather.live_unavailable && <span className="chip bg-slate-100 border-slate-300 text-slate-600">Direct indisponible, normale affichée</span>}</div>
+            <div className="flex flex-wrap gap-2"><ConfidencePill confidence={weather.confidence} />{weather.live_unavailable && <span className="chip bg-amber-50 border-amber-300 text-amber-900">Direct indisponible, normale saisonnière affichée</span>}</div>
             <SourceBlock source={weather.source_detail || { 'Source': weather.source }} compact />
             <AgentReferral referral={weather.agent_referral} />
           </div>

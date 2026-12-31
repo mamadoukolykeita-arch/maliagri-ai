@@ -1,7 +1,8 @@
-"""Climatologie saisonnière déterministe du Mali, avec option météo en direct (Open-Meteo).
+"""Météo réelle en direct du Mali via Open-Meteo, avec repli sur la normale saisonnière.
 
-Sans appel réseau : les prévisions sont reproductibles à partir de la normale
-saisonnière de chaque région (pic pluvieux en août, minimum en février).
+Par défaut, les prévisions proviennent de l'API publique Open-Meteo aux coordonnées
+de chaque région. Si le réseau est indisponible, un repli déterministe reproductible
+à partir de la normale saisonnière est utilisé et signalé comme tel.
 """
 import math
 from datetime import date, timedelta
@@ -45,7 +46,7 @@ class WeatherService:
             self._regions = {r["name"]: r for r in data_store.regions()}
         return self._profiles, self._regions
 
-    def get_weather_for_region(self, region: str, live: bool = False) -> dict:
+    def get_weather_for_region(self, region: str, live: bool = True) -> dict:
         profiles, regions = self._load()
         if region not in profiles:
             raise ValueError(f"Région inconnue : {region}")
@@ -125,10 +126,17 @@ class WeatherService:
                 "timezone": "Africa/Bamako",
                 "forecast_days": 7,
             }
-            with httpx.Client(timeout=3.0) as client:
-                response = client.get(OPEN_METEO_URL, params=params)
-                response.raise_for_status()
-                data = response.json()
+            data = None
+            for attempt in range(2):
+                try:
+                    with httpx.Client(timeout=6.0) as client:
+                        response = client.get(OPEN_METEO_URL, params=params)
+                        response.raise_for_status()
+                        data = response.json()
+                    break
+                except Exception:
+                    if attempt == 1:
+                        raise
             current = data["current"]
             daily = data["daily"]
             codes = ["Ensoleillé", "Partiellement nuageux", "Nuageux", "Couvert",

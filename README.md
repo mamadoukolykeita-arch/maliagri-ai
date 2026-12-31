@@ -1,6 +1,6 @@
 # SENEKELA IA 🌱
 
-Assistant agronomique du Mali : **recommandation de cultures**, **scan de feuille (OpenCV)**, **assistant vocal documentaire (RAG)**, **calendrier cultural & alertes par zone**, **prix des marchés datés**, **météo**, **mode hors ligne** et **alertes SMS**.
+Assistant agronomique du Mali : **recommandation de cultures**, **scan de feuille automatique (OpenCV + ML)**, **assistant vocal documentaire (RAG)**, **calendrier cultural & alertes par zone**, **prix des marchés (81 relevés réels WFP/PAM + estimations indicatives)**, **météo réelle en direct (Open-Meteo)**, **rendements calibrés sur FAOSTAT 2024**, **mode sombre**, **mode hors ligne** et **alertes SMS**.
 
 Lien public officiel : **https://senekela-ia.onrender.com**
 
@@ -9,11 +9,11 @@ Lien public officiel : **https://senekela-ia.onrender.com**
 ## Fonctionnalités
 
 - **Recommandation de culture** : moteur déterministe et explicable (région, sol, saison, pluviométrie, température, budget) → score, rendement, coût, revenu, bénéfice net, ROI, fenêtre de semis, alertes budget/irrigation, **source + niveau de confiance + orientation agent**, historique SQLite et export CSV.
-- **Diagnostic des maladies par photo (OpenCV + modèle entraîné)** : extraction d'indicateurs visuels (vert/jaune/brun, lésions, taches, bords, netteté, HSV) + `HistGradientBoosting` retenu parmi 3 algorithmes sur **320 000 échantillons** (8 classes, précision test ≈ 81,5 %, validation croisée + comparaison ensemble), fusion avec symptômes/culture, contrôle de qualité de la photo, traitements biologique/chimique, prévention, **sources + confiance + orientation vers un agent avant tout pesticide**. Résultat indicatif.
+- **Diagnostic des maladies par photo (OpenCV + modèle entraîné)** : détection automatique dès la prise/import de la photo ; extraction de 12 indicateurs visuels (vert/jaune/brun, lésions, taches, bords, netteté, HSV) + `MLP 128-64` retenu par validation croisée 3 plis et comparaison de 5 algorithmes + ensemble sur **320 000 échantillons** (8 classes, accuracy test 81,53 % · macro-F1 81,55 % · CV F1 80,29 %), fusion avec symptômes/culture, contrôle de qualité de la photo, traitements biologique/chimique, prévention, **sources + confiance + orientation vers un agent avant tout pesticide**. Résultat indicatif (jeu synthétique calibré, non validé sur photos terrain).
 - **Assistant vocal RAG** : entrée à la voix (Web Speech API `fr-FR`) ou au clavier, réponse vocale optionnelle ; les réponses sont construites **exclusivement à partir des documents vérifiés et données structurées** du référentiel, avec citations (titre, origine, date, pertinence), niveau de confiance et orientation agent (surtout pesticides). Aucune réponse inventée.
 - **Calendrier cultural & alertes par zone** : fenêtres de semis par région et saison, alertes agroclimatiques/phytosanitaires datées (chaleur, pluie, sécheresse, vent, risque foliaire, prudence pesticide, date des prix), chacune avec source et confiance.
-- **Prix des marchés par région** : prix producteurs indicatifs FCFA/kg, marché de référence, **date de relevé**, source et mise en garde (vérifier le cours du jour).
-- **Météo** : climatologie saisonnière déterministe par région + option `?live=true` (Open-Meteo si disponible), avec source et confiance ; avis officiels = DNM du Mali.
+- **Prix des marchés par région** : **81 prix de détail réellement observés** (WFP/PAM VAM Mali, 2025–2026) marqués « Réel (observé) » avec marché, date et lien source ; les autres combinaisons affichent une estimation clairement marquée « Indicatif ».
+- **Météo** : prévisions réelles en direct **Open-Meteo** par défaut aux coordonnées des 20 régions (7 jours), avec repli explicite sur la normale saisonnière si le direct est indisponible ; avis officiels = DNM du Mali.
 - **Mode hors ligne (PWA)** : service worker + cache local du référentiel, des calendriers, des prix et des derniers résultats ; mention explicite des fonctions nécessitant une connexion (scan photo, RAG, SMS).
 - **Alertes SMS** : inscription avec **consentement explicite** et désinscription, enregistrée en SQLite. Envoi réel uniquement si un fournisseur est configuré (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`) ; sinon l'API et l'UI affichent clairement **« SMS non configuré »** + aperçu du message, sans prétendre l'avoir envoyé.
 
@@ -23,14 +23,26 @@ Pas de `random.choice`, pas de valeurs météo aléatoires, pas de fallback JS q
 
 ## Base de données
 
-- Source de référence : `backend/data/agro_reference.json` (v3.1).
+- Source de référence : `backend/data/agro_reference.json` (v6.2.0).
 - Base SQLite : `backend/data/senekela.db`, générée et validée par `backend/scripts/build_database.py` :
-  - 20 régions du Mali, 5 sols, 20 cultures, 120 scores région/culture, 30 calendriers, 8 maladies, 8 tags de symptômes, 10 profils météo, **47 prix de marché datés**, **9 documents sources RAG**, historique des analyses et abonnés SMS.
+  - **20 régions du Mali**, 5 sols, **20 cultures**, 400 scores région/culture, 60 calendriers, 8 maladies, 8 tags de symptômes, 20 profils météo, **400 prix de marché datés (81 réels + 319 indicatifs)**, rendements nationaux réels FAOSTAT 2024 par culture, **9 documents sources RAG**, historique des analyses et abonnés SMS.
 - Exports CSV/GeoJSON : `crop_data.csv`, `soil_data.csv`, `market_prices.csv`, `mali_geojson.json`.
 
 ---
 
-## Entraînement de tous les modèles (v6.1)
+## Données réelles intégrées (v6.2)
+
+| Source | Données | Utilisation | Lien |
+| --- | --- | --- | --- |
+| **Open-Meteo** | Prévisions en direct (température, humidité, vent, pluie, 7 jours) aux coordonnées des 20 régions | Écran Météo, par défaut | https://open-meteo.com |
+| **WFP (PAM) VAM Food Prices Mali (HDX)** | 81 prix de détail réellement observés au kg, marchés nommés, 2025-05 → 2026-10 | Écran Marchés + prix affiché dans la recommandation | https://data.humdata.org/dataset/wfp-food-prices-for-mali |
+| **FAOSTAT 2024 — Mali (HDX)** | Rendements nationaux réels en kg/ha pour les 20 cultures | Base du calibrage des rendements parcelliers et du modèle de rendement | https://data.humdata.org/dataset/mli-faostat-crops-livestock-production |
+
+Les lignes issues de ces sources sont distinguées des estimations indicatives dans l'API (`/api/reference`, `/api/markets`, `/api/weather/{region}`) et dans l'interface. **Reste à acquérir :** un jeu de vraies photos de feuilles maliennes étiquetées par un agronome pour valider le scan sur le terrain.
+
+---
+
+## Entraînement de tous les modèles (v6.2)
 
 ```bash
 cd backend
@@ -42,13 +54,13 @@ Trois modèles réels sont entraînés, comparés (RandomForest, ExtraTrees, His
 | Artefact | Rôle | Jeu | Résultat test | CV |
 | --- | --- | --- | --- | --- |
 | `leaf_disease_model.pkl` | Scan de feuille (12 features OpenCV, 8 classes) | 320 000 | accuracy 0,8153 · macro-F1 0,8155 | macro-F1 0,8029 |
-| `crop_type_model.pkl` | Choix de culture (10 features agro) | 22 500 | accuracy 1,0000 · macro-F1 1,0000 | macro-F1 1,0000 |
-| `crop_yield_model.pkl` | Rendement indicatif (t/ha) | 22 500 | MAE 0,1058 · RMSE 0,1410 · R² 0,9991 | R² 0,9988 |
+| `crop_type_model.pkl` | Choix de culture (10 features agro) | 45 000 | accuracy 1,0000 · macro-F1 1,0000 | macro-F1 0,9992 |
+| `crop_yield_model.pkl` | Rendement indicatif (t/ha, base FAOSTAT 2024) | 45 000 | MAE 0,1086 · R² 0,9991 | R² 0,9960 |
 
 - Script complet : `backend/scripts/train_all_models.py` ; détails : `backend/models_trained/README.md`.
 - Rapport machine-readable : `backend/models_trained/training_report.json`, consultable via `GET /api/models`.
 - Features OpenCV : `backend/app/services/leaf_scanner.py` ; wrapper agro : `backend/app/models/crop_predictor.py`.
-- Jeux synthétiques calibrés sur le référentiel vérifié : résultats **indicatifs**. Pour une précision terrain maximale, remplacer par de **vraies photos étiquetées** et des relevés de rendement réels puis ré-entraîner.
+- Jeux synthétiques calibrés sur le référentiel vérifié (dont les rendements réels FAOSTAT 2024) : résultats **indicatifs**, pas une validation terrain. Pour une validation agronomique complète, collecter des **vraies photos de feuilles étiquetées** et des **relevés de rendement parcellaires** puis ré-entraîner.
 
 ---
 

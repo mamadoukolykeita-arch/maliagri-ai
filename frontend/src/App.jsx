@@ -176,7 +176,7 @@ export default function App() {
       <footer className="app-footer py-5 px-4 text-xs pb-28">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="font-bold" style={{color:'var(--ink)'}}>SENEKELA IA · Conseil agronomique du Mali</span>
-          <span style={{color:'var(--muted)'}}>v6.1.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
+          <span style={{color:'var(--muted)'}}>v6.2.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
         </div>
       </footer>
 

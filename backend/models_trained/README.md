@@ -9,8 +9,8 @@ Ces modèles sont réels (entraînés avec scikit-learn), comparés entre plusie
 | Artefact | Rôle | Taille | Entraînement |
 | --- | --- | --- | --- |
 | `leaf_disease_model.pkl` | Diagnostic foliaire (12 features OpenCV) | ~0,1 Mo | 320 000 échantillons (40 000/classe, 8 classes), MLP 128-64 sélectionné vs ensemble soft-voting des 3 meilleurs, test acc 0,8153 / macro-F1 0,8155 / CV F1 0,8029 |
-| `crop_type_model.pkl` | Choix de culture (10 features agro) | ~0,9 Mo | 22 500 échantillons calibrés, HistGradientBoosting 240 it., test acc/F1 1,0000 / CV F1 1,0000 |
-| `crop_yield_model.pkl` | Rendement indicatif (t/ha) | ~31 Mo | 22 500 échantillons calibrés, ExtraTrees 120 arbres, test R² 0,9991 / MAE 0,1058 / RMSE 0,1410 / CV R² 0,9988 |
+| `crop_type_model.pkl` | Choix de culture (10 features agro) | ~0,9 Mo | 45 000 échantillons calibrés, HistGradientBoosting 240 it., test acc/F1 1,0000 / CV F1 0,9992 |
+| `crop_yield_model.pkl` | Rendement indicatif (t/ha) | ~31 Mo | 45 000 échantillons calibrés (base FAOSTAT 2024), ExtraTrees 120 arbres, test R² 0,9991 / MAE 0,1086 / CV R² 0,9960 |
 | `scaler.pkl` | Standardisation features agronomiques | < 1 Ko | Fit sur le jeu agro |
 | `training_report.json` | Rapport complet + métriques par candidat | — | Généré par le script |
 

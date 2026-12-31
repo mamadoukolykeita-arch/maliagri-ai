@@ -145,7 +145,8 @@ export default function PredictionForm({ embedded = false }) {
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <ConfidencePill confidence={primary.confidence} />
-                  {primary.source?.market_price && <span className="chip bg-slate-100 border-slate-300 text-slate-700">Prix marché {primary.source.market_price.region} : {num(primary.source.market_price.price_fcfa_kg)} FCFA/kg · relevé {primary.source.market_price.survey_date}</span>}
+                  {primary.source?.market_price && <span className={`chip ${String(primary.source.market_price.confidence || '').includes('Réel') ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-100 border-slate-300 text-slate-700'}`}>Prix {String(primary.source.market_price.confidence || '').includes('Réel') ? 'observé' : 'indicatif'} {primary.source.market_price.region} : {num(primary.source.market_price.price_fcfa_kg)} FCFA/kg · relevé {primary.source.market_price.survey_date}</span>}
+                  {primary.source?.faostat_yield_2024 && <span className="chip bg-emerald-50 border-emerald-300 text-emerald-800">Rendement réel FAOSTAT 2024 : {primary.source.faostat_yield_2024}</span>}
                 </div>
 
                 <div className="mt-3 space-y-2">

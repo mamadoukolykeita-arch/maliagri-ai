@@ -93,7 +93,7 @@ from app.services import data_store
 
 MODEL_DIR = ROOT / "models_trained"
 REPORT_PATH = MODEL_DIR / "training_report.json"
-VERSION = "6.1.0"
+VERSION = "6.2.0"
 SEED = 2026
 CV_FOLDS = 3
 

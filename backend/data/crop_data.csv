@@ -1,21 +1,21 @@
-culture,categorie,duree_jours,rendement_base_t_ha,rendement_min_t_ha,rendement_max_t_ha,cout_fcfa_ha,prix_fcfa_kg,pluie_opti_min_mm,pluie_opti_max_mm,temp_opti_min_c,temp_opti_max_c,sols_preferes,saisons,besoin_irrigation_saison_seche,tolerance_secheresse,besoin_azote_kg_ha
-Maïs,Céréale,110,3.5,2.0,5.0,180000,220,700,1200,23,32,Argilo-limoneux|Limoneux|Argileux,Hivernage (Saison des pluies)|Saison sèche fraîche,oui,Moyen,120
-Riz,Céréale,130,4.5,2.5,6.0,300000,350,600,1300,24,34,Argileux|Limoneux|Argilo-limoneux,Hivernage (Saison des pluies)|Saison sèche fraîche|Saison sèche chaude,oui,Faible,100
-Sorgho,Céréale,105,2.2,1.0,3.5,90000,200,400,800,25,36,Argilo-limoneux|Limoneux|Sablonneux,Hivernage (Saison des pluies),non,Bon,60
-Milet,Céréale,95,1.6,0.8,2.5,75000,210,200,600,26,39,Sablonneux|Argilo-limoneux,Hivernage (Saison des pluies),non,Très bon,40
-Coton,Culture de rente,160,2.1,1.2,3.2,220000,300,700,1200,24,33,Argilo-limoneux|Ferrugineux|Argileux,Hivernage (Saison des pluies),non,Moyen,90
-Niébé,Légumineuse,75,1.3,0.7,2.0,85000,450,300,800,25,36,Sablonneux|Argilo-limoneux|Limoneux,Hivernage (Saison des pluies),non,Bon,15
-Arachide,Oléagineux,110,1.8,1.0,2.6,140000,400,450,900,25,35,Sablonneux|Argilo-limoneux,Hivernage (Saison des pluies),non,Moyen,20
-Anacarde,Culture pérenne,365,2.2,1.0,3.5,160000,650,800,1400,24,34,Ferrugineux|Argilo-limoneux|Sablonneux,Hivernage (Saison des pluies),non,Bon,40
-Oignon,Maraîchage,120,16.0,10.0,25.0,450000,300,100,600,18,30,Limoneux|Argilo-limoneux,Saison sèche fraîche|Hivernage (Saison des pluies),oui,Faible,100
-Tomate,Maraîchage,85,20.0,12.0,30.0,500000,350,100,500,20,32,Limoneux|Argilo-limoneux,Saison sèche fraîche|Saison sèche chaude,oui,Faible,110
-Mangue,Arboriculture,365,12.0,6.0,18.0,350000,350,700,1300,24,36,Ferrugineux|Argilo-limoneux,Hivernage (Saison des pluies),non,Bon,50
-Igname,Tuberculaire,200,12.0,7.0,18.0,320000,250,900,1400,24,32,Argilo-limoneux|Ferrugineux|Limoneux,Hivernage (Saison des pluies),non,Faible,80
-Fonio,Céréale,90,0.8,0.4,1.2,70000,500,500,1000,24,34,Sablonneux|Ferrugineux|Limoneux,Hivernage (Saison des pluies),non,Élevé,25
-Sésame,Oléagineux,100,0.7,0.3,1.2,90000,700,400,900,24,35,Sablonneux|Limoneux|Ferrugineux,Hivernage (Saison des pluies),non,Élevé,35
-Pomme de terre,Tubercule,95,18.0,10.0,28.0,650000,300,300,800,15,25,Limoneux|Argilo-limoneux,Saison sèche fraîche,oui,Faible,120
-Gombo,Maraîchage,75,7.0,4.0,12.0,180000,350,500,1000,24,35,Limoneux|Argilo-limoneux|Sablonneux,Hivernage (Saison des pluies)|Saison sèche fraîche,oui,Moyen,60
-Pastèque,Maraîchage,85,20.0,10.0,35.0,300000,150,300,700,24,36,Sablonneux|Limoneux,Saison sèche fraîche|Saison sèche chaude,oui,Moyen,80
-Patate douce,Tubercule,120,12.0,6.0,20.0,150000,200,600,1100,22,33,Sablonneux|Limoneux|Ferrugineux,Hivernage (Saison des pluies),non,Moyen,50
-Chou,Maraîchage,90,25.0,12.0,40.0,420000,200,300,800,15,26,Argilo-limoneux|Limoneux,Saison sèche fraîche,oui,Faible,150
-Haricot vert,Maraîchage,65,6.0,3.0,10.0,260000,450,300,800,18,30,Limoneux|Argilo-limoneux|Sablonneux,Saison sèche fraîche|Hivernage (Saison des pluies),oui,Faible,40
+culture,categorie,duree_jours,rendement_base_t_ha,rendement_min_t_ha,rendement_max_t_ha,cout_fcfa_ha,prix_fcfa_kg,pluie_opti_min_mm,pluie_opti_max_mm,temp_opti_min_c,temp_opti_max_c,sols_preferes,saisons,besoin_irrigation_saison_seche,tolerance_secheresse,besoin_azote_kg_ha,faostat_yield_kg_ha_2024,faostat_item
+Maïs,Céréale,110,2.47,1.61,3.58,180000,220,700,1200,23,32,Argilo-limoneux|Limoneux|Argileux,Hivernage (Saison des pluies)|Saison sèche fraîche,oui,Moyen,120,2473.3,Maize (corn)
+Riz,Céréale,130,3.49,2.27,5.06,300000,350,600,1300,24,34,Argileux|Limoneux|Argilo-limoneux,Hivernage (Saison des pluies)|Saison sèche fraîche|Saison sèche chaude,oui,Faible,100,3491.1,Rice
+Sorgho,Céréale,105,0.97,0.63,1.41,90000,200,400,800,25,36,Argilo-limoneux|Limoneux|Sablonneux,Hivernage (Saison des pluies),non,Bon,60,968.8,Sorghum
+Milet,Céréale,95,0.94,0.61,1.36,75000,210,200,600,26,39,Sablonneux|Argilo-limoneux,Hivernage (Saison des pluies),non,Très bon,40,935.0,Millet
+Coton,Culture de rente,160,1.03,0.67,1.49,220000,300,700,1200,24,33,Argilo-limoneux|Ferrugineux|Argileux,Hivernage (Saison des pluies),non,Moyen,90,1027.2,"Seed cotton, unginned"
+Niébé,Légumineuse,75,0.49,0.32,0.71,85000,450,300,800,25,36,Sablonneux|Argilo-limoneux|Limoneux,Hivernage (Saison des pluies),non,Bon,15,494.5,"Cow peas, dry"
+Arachide,Oléagineux,110,0.95,0.62,1.38,140000,400,450,900,25,35,Sablonneux|Argilo-limoneux,Hivernage (Saison des pluies),non,Moyen,20,945.4,"Groundnuts, excluding shelled"
+Anacarde,Culture pérenne,365,1.1,0.72,1.59,160000,650,800,1400,24,34,Ferrugineux|Argilo-limoneux|Sablonneux,Hivernage (Saison des pluies),non,Bon,40,1104.8,"Cashew nuts, in shell"
+Oignon,Maraîchage,120,19.45,12.64,28.2,450000,300,100,600,18,30,Limoneux|Argilo-limoneux,Saison sèche fraîche|Hivernage (Saison des pluies),oui,Faible,100,19447.7,"Onions and shallots, dry (excluding dehydrated)"
+Tomate,Maraîchage,85,18.59,12.08,26.96,500000,350,100,500,20,32,Limoneux|Argilo-limoneux,Saison sèche fraîche|Saison sèche chaude,oui,Faible,110,18594.7,Tomatoes
+Mangue,Arboriculture,365,13.43,8.73,19.47,350000,350,700,1300,24,36,Ferrugineux|Argilo-limoneux,Hivernage (Saison des pluies),non,Bon,50,13434.6,"Mangoes, guavas and mangosteens"
+Igname,Tuberculaire,200,17.52,11.39,25.4,320000,250,900,1400,24,32,Argilo-limoneux|Ferrugineux|Limoneux,Hivernage (Saison des pluies),non,Faible,80,17520.0,Yams
+Fonio,Céréale,90,0.76,0.49,1.1,70000,500,500,1000,24,34,Sablonneux|Ferrugineux|Limoneux,Hivernage (Saison des pluies),non,Élevé,25,759.8,Fonio
+Sésame,Oléagineux,100,0.5,0.33,0.72,90000,700,400,900,24,35,Sablonneux|Limoneux|Ferrugineux,Hivernage (Saison des pluies),non,Élevé,35,497.3,Sesame seed
+Pomme de terre,Tubercule,95,22.51,14.63,32.64,650000,300,300,800,15,25,Limoneux|Argilo-limoneux,Saison sèche fraîche,oui,Faible,120,22506.5,Potatoes
+Gombo,Maraîchage,75,11.82,7.68,17.14,180000,350,500,1000,24,35,Limoneux|Argilo-limoneux|Sablonneux,Hivernage (Saison des pluies)|Saison sèche fraîche,oui,Moyen,60,11818.0,Okra
+Pastèque,Maraîchage,85,20.7,13.46,30.01,300000,150,300,700,24,36,Sablonneux|Limoneux,Saison sèche fraîche|Saison sèche chaude,oui,Moyen,80,20704.4,Watermelons
+Patate douce,Tubercule,120,16.15,10.5,23.42,150000,200,600,1100,22,33,Sablonneux|Limoneux|Ferrugineux,Hivernage (Saison des pluies),non,Moyen,50,16148.8,Sweet potatoes
+Chou,Maraîchage,90,18.72,12.17,27.14,420000,200,300,800,15,26,Argilo-limoneux|Limoneux,Saison sèche fraîche,oui,Faible,150,18715.7,Cabbages
+Haricot vert,Maraîchage,65,6.81,4.43,9.87,260000,450,300,800,18,30,Limoneux|Argilo-limoneux|Sablonneux,Saison sèche fraîche|Hivernage (Saison des pluies),oui,Faible,40,6808.3,"Other beans, green"

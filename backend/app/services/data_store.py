@@ -102,7 +102,7 @@ def remove_sms_subscriber(phone):
 
 def reference():
     ref = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
-    return {"version":ref["version"],"updated":ref["updated"],"source_note":ref["source_note"],"seasons":ref["seasons"],"irrigation_seasons":ref["irrigation_seasons"],"symptom_tags":ref["symptom_tags"],"regions":regions(),"soils":soils(),"crops":crops(),"suitability":suitability(),"calendars":calendars(),"diseases":[{k:v for k,v in d.items() if k!="symptom_weights"} for d in diseases()],"market_prices":market_prices(),"documents":documents()}
+    return {"version":ref["version"],"updated":ref["updated"],"source_note":ref["source_note"],"real_data_sources":ref.get("real_data_sources",[]),"faostat_source":ref.get("faostat_source"),"seasons":ref["seasons"],"irrigation_seasons":ref["irrigation_seasons"],"symptom_tags":ref["symptom_tags"],"regions":regions(),"soils":soils(),"crops":crops(),"suitability":suitability(),"calendars":calendars(),"diseases":[{k:v for k,v in d.items() if k!="symptom_weights"} for d in diseases()],"market_prices":market_prices(),"documents":documents()}
 
 def save_analysis(payload):
     created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")

@@ -105,7 +105,7 @@
       }
     },
     "data_note": "Jeu synthétique calibré : 2 sous-profils par classe, bruit visuel corrélé, 8 % de cas ambigus. Ensemble de plusieurs modèles ML pour robustesse. Résultat indicatif : ré-entraîner sur de vraies photos étiquetées pour un usage terrain.",
-    "trained_at_version": "6.0.0"
+    "trained_at_version": "6.2.0"
   },
   "candidates": {
     "RandomForest (120 arbres)": {

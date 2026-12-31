@@ -49,7 +49,7 @@ export default function MarketPrices() {
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Marchés" title="Prix des marchés par région" subtitle="Prix producteurs indicatifs en FCFA/kg, avec marché de référence et date de relevé indiqués pour chaque ligne." />
+      <PageHeader eyebrow="Marchés" title="Prix des marchés par région" subtitle="Prix réels observés (WFP/PAM VAM Mali) quand disponibles, sinon estimation indicative — avec marché, date et source pour chaque ligne." />
 
       <div className="card p-4 flex flex-col sm:flex-row gap-3 items-end">
         <div className="flex-1">
@@ -89,7 +89,12 @@ export default function MarketPrices() {
                   <td className="py-2.5 pr-3 text-[#3f5648]">{p.market}</td>
                   <td className="py-2.5 pr-3 text-[#102a20] font-semibold">{fmt(p.price_fcfa_kg)}</td>
                   <td className="py-2.5 pr-3 text-[#3f5648] flex items-center gap-1"><CalendarClock className="w-3.5 h-3.5 text-[#7b8e81]" />{p.survey_date}</td>
-                  <td className="py-2.5 text-xs text-[#65776c]">{p.source}</td>
+                  <td className="py-2.5 text-xs text-[#65776c]">
+                    <div className="flex items-center gap-2">
+                      {String(p.confidence).includes('Réel') ? <span className="chip bg-emerald-50 border-emerald-300 text-emerald-800">Réel</span> : <span className="chip bg-amber-50 border-amber-300 text-amber-900">Indicatif</span>}
+                      <span className="line-clamp-2">{p.url ? <a className="underline" href={p.url} target="_blank" rel="noreferrer">{p.source}</a> : p.source}</span>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -99,8 +104,11 @@ export default function MarketPrices() {
 
       <div className="card p-4 space-y-3">
         <div className="text-xs text-[#3f5648] flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-[#b87b19] mt-0.5 shrink-0" />{data?.source_note || 'Prix indicatifs de planification ; vérifier le cours du jour au marché local.'}</div>
+        {typeof data?.real_count === 'number' && (
+          <div className="text-xs text-[#3f5648]"><span className="font-semibold text-emerald-800">{data.real_count} réel(s) observé(s)</span> (WFP/PAM VAM Mali) · <span className="font-semibold">{data.indicative_count}</span> indicatif(s). Les lignes réelles affichent la date et le marché du relevé.</div>
+        )}
         <AgentReferral referral={{ required: true, message: data?.agent_referral || 'Avant une vente importante, confirmer le cours du jour auprès d\'une coopérative, d\'un commerçant agréé ou d\'un agent agricole local.' }} />
-        <p className="text-[11px] text-[#7b8e81]">Méthode : référentiel de planification v3.1 (ajustements indicatifs par zone par rapport aux prix de base des cultures). Pas un relevé officiel en temps réel.</p>
+        <p className="text-[11px] text-[#7b8e81]">Sources : <a className="underline" href="https://data.humdata.org/dataset/wfp-food-prices-for-mali" target="_blank" rel="noreferrer">WFP/PAM VAM Food Prices Mali (HDX)</a> pour les relevés observés ; estimations de planification calibrées pour les combinaisons non couvertes.</p>
       </div>
     </div>
   );
