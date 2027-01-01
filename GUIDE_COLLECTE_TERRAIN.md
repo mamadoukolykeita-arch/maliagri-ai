@@ -81,4 +81,36 @@ Aucune de ces institutions ne publie de jeu de photos foliaires librement télé
 | **ICRISAT Afrique de l’Ouest** | Séries mil/sorgho/arachide/niébé : mildiou, rouille, anthracnose, essais rendement |
 | **USTTB / INP-HB** | Travaux de imagerie et pathologie végétale (contacter directement les auteurs pour les jeux non publiés) |
 
-Demander à chaque fournisseur : **lieu (région), date, culture, symptôme confirmé par qui, consentement de diffusion, et droit d’usage pour la recherche** — sans ces éléments, une photo ne peut pas être comptée comme « réel validé ».
+Demander à chaque fournisseur : **lieu (région), date, culture, symptôme confirmé par qui, consentement de diffusion, et droit d’usage pour la recherche** — sans ces éléments, une photo ne peut pas être comptée comme « réel validé ». Modèle de courriel prêt à l’emploi : `DEMANDES_ARCHIVES_MALI.md`.
+
+## 7. Import par lot (quand les vraies données arrivent en archive)
+
+Fiche imprimable à emporter au champ : `FICHE_TERRAIN_IMPRIMABLE.md`.
+
+Pour déposer 120+ photos et 30+ relevés d’un coup, sans les saisir une par une :
+
+```bash
+# 1. Créer un dossier avec les en-têtes CSV vierges et photos/
+python3 backend/scripts/import_terrain_lot.py --init-templates ./lot_terrain
+
+# 2. Copier les vrais JPG dans ./lot_terrain/photos/ et remplir photos.csv / yields.csv
+#    photos.csv : filename,region,crop,label,observed_date,observer,organization,consent
+#    yields.csv : region,crop,season,year,area_ha,measured_yield_kg_ha,measurement_method,observed_date,observer,organization,consent
+
+# 3. Vérifier localement (aucun envoi)
+python3 backend/scripts/import_terrain_lot.py --dir ./lot_terrain --consent-declared --dry-run
+
+# 4. Déposer (statut pending), puis exporter une sauvegarde ZIP
+python3 backend/scripts/import_terrain_lot.py --dir ./lot_terrain --consent-declared \
+    --backup ./sauvegarde_terrain.zip
+
+# 5. Revue agronome (uniquement si un agronome a réellement vérifié chaque ligne)
+AGRONOMIST_REVIEW_TOKEN=<jeton> python3 backend/scripts/import_terrain_lot.py \
+    --dir ./lot_terrain --consent-declared --review --reviewer "Dr Nom" \
+    --backup ./sauvegarde_terrain.zip
+
+# 6. À tout moment, télécharger la sauvegarde ZIP avant un redéploiement Render Free
+python3 backend/scripts/import_terrain_lot.py --export-only ./sauvegarde_terrain.zip
+```
+
+Le script **ne génère aucune donnée** : il refuse tout départ sans `--consent-declared`, valide les 20 régions, les 20 cultures, les 8 étiquettes et les dates avant envoi, et laisse chaque élément en `pending` sauf appel explicite de `--review` avec le jeton serveur.

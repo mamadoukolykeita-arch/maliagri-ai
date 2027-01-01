@@ -47,6 +47,8 @@ Pas de `random.choice`, pas de valeurs météo aléatoires, pas de fallback JS q
 
 Les lignes issues de ces sources sont distinguées des estimations indicatives dans l'API (`/api/reference`, `/api/markets`, `/api/weather/{region}`) et dans l'interface. **Reste à acquérir :** un jeu de vraies photos de feuilles maliennes étiquetées par un agronome et des relevés parcelliers ; le circuit de dépôt et de validation est prêt dans l'onglet « Terrain » (`/api/field/*`), avec `AGRONOMIST_REVIEW_TOKEN` à configurer côté serveur.
 
+**Kit de collecte terrain (aucune donnée inventée) :** `GUIDE_COLLECTE_TERRAIN.md` (protocole + seuils), `FICHE_TERRAIN_IMPRIMABLE.md` (fiche à imprimer), `DEMANDES_ARCHIVES_MALI.md` (modèles de demande à l'IER, l'OPV, AfricaRice, ICRISAT, USTTB/INP-HB) et `backend/scripts/import_terrain_lot.py` (import par lot avec contrôle des références, consentement explicite et sauvegarde ZIP).
+
 ### Activation des options serveur (configuration réelle)
 Définir ces variables dans Render → Environment (ne jamais les committer) :
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` : active l'envoi réel des SMS aux abonnés ayant consenti ; sans ces variables, `/api/sms/status` affiche « SMS non configuré » et `/api/sms/send` renvoie un aperçu sans rien envoyer.
