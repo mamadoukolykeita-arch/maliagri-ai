@@ -1,9 +1,10 @@
 """Construit et vérifie la base SQLite SENEKELA à partir du référentiel JSON."""
-import csv, json, sqlite3
+import csv, json, os, sqlite3
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-REFERENCE_PATH = DATA_DIR / "agro_reference.json"
+_DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DATA_DIR = Path(os.environ.get("SENEKELA_DATA_DIR", str(_DEFAULT_DATA_DIR)))
+REFERENCE_PATH = _DEFAULT_DATA_DIR / "agro_reference.json"
 DB_PATH = DATA_DIR / "senekela.db"
 
 SCHEMA = """
@@ -152,6 +153,7 @@ def _export_csv_files(ref):
 def build_database(force=False):
     ref = json.loads(REFERENCE_PATH.read_text(encoding="utf-8"))
     validate_reference(ref)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     if DB_PATH.exists() and not force:
         with sqlite3.connect(DB_PATH) as conn:
             row = conn.execute("SELECT value FROM meta WHERE key='version'").fetchone()

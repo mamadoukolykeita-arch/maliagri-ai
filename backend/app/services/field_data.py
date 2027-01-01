@@ -17,9 +17,10 @@ from pathlib import Path
 from app.services import data_store
 from app.services.leaf_scanner import CLASSES, extract_features
 
-DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+DATA_DIR = Path(os.environ.get("SENEKELA_DATA_DIR", str(DEFAULT_DATA_DIR)))
 PHOTO_DIR = DATA_DIR / "field_photos"
-EVAL_PATH = Path(__file__).resolve().parents[2] / "models_trained" / "field_evaluation.json"
+EVAL_PATH = DATA_DIR / "field_evaluation.json"
 
 MIN_PHOTOS_PER_CLASS = 20
 MIN_YIELD_RECORDS = 30

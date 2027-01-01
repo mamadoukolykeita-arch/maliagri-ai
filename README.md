@@ -46,11 +46,11 @@ Pas de `random.choice`, pas de valeurs météo aléatoires, pas de fallback JS q
 
 Les lignes issues de ces sources sont distinguées des estimations indicatives dans l'API (`/api/reference`, `/api/markets`, `/api/weather/{region}`) et dans l'interface. **Reste à acquérir :** un jeu de vraies photos de feuilles maliennes étiquetées par un agronome et des relevés parcelliers ; le circuit de dépôt et de validation est prêt dans l'onglet « Terrain » (`/api/field/*`), avec `AGRONOMIST_REVIEW_TOKEN` à configurer côté serveur.
 
-### Activation des options serveur
-Copier `.env.example` dans l'environnement du service (Render → Environment) :
+### Activation des options serveur (configuration réelle)
+Définir ces variables dans Render → Environment (ne jamais les committer) :
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` : active l'envoi réel des SMS aux abonnés ayant consenti ; sans ces variables, `/api/sms/status` affiche « SMS non configuré » et `/api/sms/send` renvoie un aperçu sans rien envoyer.
 - `AGRONOMIST_REVIEW_TOKEN` : active la revue agronome des photos et relevés terrain ; sans ce jeton, les dépôts restent « en attente » et ne sont jamais comptés comme données réelles validées.
-- **Persistance** : sur Render (système de fichiers éphémère), monter un disque persistant sur `backend/data/field_photos` ou brancher un stockage objet pour conserver les photos et relevés entre les déploiements.
+- `SENEKELA_DATA_DIR` : dossier de données (base SQLite, photos terrain, évaluation). Pour une persistance Render, monter un disque persistant (ex. `/var/data`) puis définir `SENEKELA_DATA_DIR=/var/data`. **Important :** sur le plan Render Free, le disque persistant n'est pas disponible ; sans disque, les photos/relevés déposés peuvent être perdus au redéploiement/redémarrage (le statut l'affiche).
 
 ---
 
