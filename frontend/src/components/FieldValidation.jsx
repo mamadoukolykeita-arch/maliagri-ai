@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Camera, Sprout, ShieldCheck, AlertTriangle, ExternalLink, RefreshCw } from 'lucide-react';
+import { Camera, Sprout, ShieldCheck, AlertTriangle, ExternalLink, RefreshCw, Download, Upload, HardDrive } from 'lucide-react';
 import PageHeader from './PageHeader';
 import { loadReference, saveReference } from '../lib/referenceCache';
 
@@ -34,6 +34,8 @@ export default function FieldValidation() {
     observer: '', organization: '', consent: false,
   });
   const [review, setReview] = useState({ reviewer: '', token: '' });
+  const [backupFile, setBackupFile] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   const refresh = async () => {
     try {
@@ -111,6 +113,40 @@ export default function FieldValidation() {
     } catch (err) { setError(err.message); }
   };
 
+  const exportBundle = async () => {
+    setError(''); setNotice(''); setBusy(true);
+    try {
+      const r = await fetch('/api/field/export');
+      if (!r.ok) throw new Error('Export impossible');
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `senekela_terrain_${new Date().toISOString().slice(0, 10)}.zip`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      setNotice('Sauvegarde ZIP téléchargée : photos + métadonnées. Conservez-la avant tout redéploiement.');
+    } catch (err) { setError(err.message); } finally { setBusy(false); }
+  };
+
+  const importBundle = async (e) => {
+    e.preventDefault(); setError(''); setNotice('');
+    if (!backupFile) { setError('Sélectionnez une sauvegarde ZIP.'); return; }
+    setBusy(true);
+    try {
+      const data = new FormData();
+      data.append('file', backupFile);
+      if (review.reviewer) data.append('reviewer', review.reviewer);
+      if (review.token) data.append('token', review.token);
+      const r = await fetch('/api/field/import', { method: 'POST', body: data });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.detail || 'Réimport impossible');
+      setNotice(`Réimport terminé : ${d.imported_photos} photo(s), ${d.imported_yields} relevé(s) ajoutés ; ${d.skipped_photos + d.skipped_yields} doublon(s) ignorés. ${d.note}`);
+      setBackupFile(null);
+      refresh();
+    } catch (err) { setError(err.message); } finally { setBusy(false); }
+  };
+
   const mv = status?.model_validation;
   const pendingPhotos = photos.filter(p => p.status === 'pending');
   const pendingYields = yields.filter(y => y.status === 'pending');
@@ -144,6 +180,22 @@ export default function FieldValidation() {
             )}
             <p className="text-[11px] text-[var(--muted)] mt-2">{status?.storage_note}</p>
           </div>
+        </div>
+      </div>
+
+      <div className="card p-5">
+        <h3 className="font-semibold text-[var(--ink)] mb-1 flex items-center gap-2"><HardDrive className="w-4 h-4 text-emerald-700" />Sauvegarde & restauration du jeu terrain (sans disque payant)</h3>
+        <p className="text-xs text-[var(--muted)] mb-3">Sur Render Free, le disque est éphémère : <strong>exportez le ZIP avant chaque redéploiement ou redémarrage</strong>, puis réimportez-le pour retrouver photos, relevés et statuts de revue. Le réimport de données « validées » exige le jeton agronome ci-dessous.</p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="bg-[var(--bg)] rounded-lg p-3">
+            <div className="text-xs font-semibold mb-2 flex items-center gap-1.5"><Download className="w-3.5 h-3.5" />Exporter le jeu complet</div>
+            <button onClick={exportBundle} disabled={busy} className="btn-secondary text-xs">Télécharger le ZIP (photos + métadonnées)</button>
+          </div>
+          <form onSubmit={importBundle} className="bg-[var(--bg)] rounded-lg p-3 space-y-2">
+            <div className="text-xs font-semibold flex items-center gap-1.5"><Upload className="w-3.5 h-3.5" />Réimporter une sauvegarde ZIP</div>
+            <input type="file" accept=".zip,application/zip" className="input" onChange={e => setBackupFile(e.target.files?.[0] || null)} required />
+            <button type="submit" disabled={busy} className="btn-secondary text-xs">Réimporter (doublons ignorés)</button>
+          </form>
         </div>
       </div>
 

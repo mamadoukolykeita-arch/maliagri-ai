@@ -22,7 +22,7 @@ INDEX_HTML = os.path.join(STATIC_DIR, "index.html")
 app = FastAPI(
     title="SENEKELA IA",
     description="Assistant agronomique du Mali : référentiel vérifié, recommandations explicables, scan feuille OpenCV, RAG documentaire, calendriers, alertes et prix des marchés.",
-    version="6.3.0"
+    version="6.4.0"
 )
 
 # Configuration CORS
@@ -56,14 +56,14 @@ async def root():
         return FileResponse(INDEX_HTML)
     return {
         "message": "Bienvenue sur SENEKELA IA",
-        "version": "6.3.0",
+        "version": "6.4.0",
         "status": "online",
         "reference": "/api/reference"
     }
 
 @app.get("/health")
 async def health_check():
-    return {"status": "healthy", "service": "SENEKELA IA", "version": "6.3.0"}
+    return {"status": "healthy", "service": "SENEKELA IA", "version": "6.4.0"}
 
 
 @app.get("/api/models")

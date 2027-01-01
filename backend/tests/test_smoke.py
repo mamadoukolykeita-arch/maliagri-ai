@@ -107,7 +107,9 @@ class TestSENEKELAAPI(unittest.TestCase):
         for p in ["/api/reference", "/api/prediction/predict", "/api/disease/analyze",
                   "/api/disease/diagnose", "/api/weather/{region}", "/api/analyses",
                   "/api/markets", "/api/alerts", "/api/assistant/ask", "/api/assistant/documents",
-                  "/api/sms/status", "/api/sms/subscribe", "/api/sms/send"]:
+                  "/api/sms/status", "/api/sms/subscribe", "/api/sms/send",
+                  "/api/official-alerts", "/api/referrals", "/api/field/status",
+                  "/api/field/export", "/api/field/import"]:
             self.assertIn(p, paths)
 
     def test_08_source_et_confiance(self):
@@ -237,6 +239,98 @@ class TestSENEKELAAPI(unittest.TestCase):
         rev = self.client.post("/api/field/photos/1/review", json={
             "reviewer": "Agronome", "token": "faux", "decision": "validated"})
         self.assertEqual(rev.status_code, 403)
+
+
+    def test_16_export_import_terrain_et_pwa(self):
+        import io, json, os, zipfile
+        import cv2
+        import numpy as np
+        from unittest.mock import patch
+        from app.services import field_data
+
+        # Petite image JPEG réelle en mémoire (vérifie le chemin image complet)
+        img = np.full((64, 64, 3), (40, 120, 50), dtype=np.uint8)
+        ok, encoded = cv2.imencode(".jpg", img)
+        self.assertTrue(ok)
+        jpg = encoded.tobytes()
+
+        photo_res = self.client.post("/api/field/photos", data={
+            "region": "Sikasso", "crop": "Maïs", "label": "mildiou",
+            "observed_date": "2026-10-01", "observer": "Test Export", "consent": "true",
+        }, files={"file": ("feuille.jpg", jpg, "image/jpeg")})
+        self.assertEqual(photo_res.status_code, 201, photo_res.text)
+        pid = photo_res.json()["id"]
+
+        yield_res = self.client.post("/api/field/yields", json={
+            "region": "Sikasso", "crop": "Maïs", "season": "Hivernage", "year": 2026,
+            "area_ha": 1.25, "measured_yield_kg_ha": 2500, "measurement_method": "Pesée sur parcelle délimitée",
+            "observed_date": "2026-10-01", "observer": "Test Export", "consent": True,
+        })
+        self.assertEqual(yield_res.status_code, 201, yield_res.text)
+        rid = yield_res.json()["id"]
+
+        def cleanup():
+            with field_data.data_store.connection() as conn:
+                rows = conn.execute("SELECT file_path FROM field_photos WHERE observer='Test Export'").fetchall()
+                for r in rows:
+                    (field_data.DATA_DIR / r["file_path"]).unlink(missing_ok=True)
+                conn.execute("DELETE FROM field_photos WHERE observer='Test Export'")
+                conn.execute("DELETE FROM field_yields WHERE observer='Test Export'")
+                conn.commit()
+
+        try:
+            exp = self.client.get("/api/field/export")
+            self.assertEqual(exp.status_code, 200)
+            self.assertIn("application/zip", exp.headers["content-type"])
+            with zipfile.ZipFile(io.BytesIO(exp.content)) as zf:
+                names = set(zf.namelist())
+                self.assertIn("manifest.json", names)
+                self.assertIn("photos.json", names)
+                self.assertIn("yields.json", names)
+                self.assertTrue(any(n.startswith("photos/photo_") for n in names))
+                manifest = json.loads(zf.read("manifest.json"))
+                self.assertEqual(manifest["schema"], "senekela-field-v1")
+
+            cleanup()
+            imp = self.client.post("/api/field/import", files={"file": ("backup.zip", exp.content, "application/zip")})
+            self.assertEqual(imp.status_code, 200, imp.text)
+            self.assertGreaterEqual(imp.json()["imported_photos"], 1)
+            self.assertGreaterEqual(imp.json()["imported_yields"], 1)
+            self.assertFalse(imp.json()["validated_status_preserved"])
+
+            again = self.client.post("/api/field/import", files={"file": ("backup.zip", exp.content, "application/zip")})
+            self.assertEqual(again.status_code, 200)
+            self.assertEqual(again.json()["imported_photos"], 0)
+            self.assertEqual(again.json()["imported_yields"], 0)
+
+            # Un archive contenant une donnée « validated » ne peut pas être importée sans jeton agronome
+            with zipfile.ZipFile(io.BytesIO(exp.content)) as zin:
+                photos = json.loads(zin.read("photos.json"))
+                photos[0]["status"] = "validated"
+                photos[0]["reviewer"] = "Agronome"
+                buf = io.BytesIO()
+                with zipfile.ZipFile(buf, "w") as zout:
+                    for name in zin.namelist():
+                        if name == "photos.json":
+                            zout.writestr(name, json.dumps(photos))
+                        else:
+                            zout.writestr(name, zin.read(name))
+            with patch.dict(os.environ, {"AGRONOMIST_REVIEW_TOKEN": "jeton-test"}):
+                blocked = self.client.post("/api/field/import", files={"file": ("validated.zip", buf.getvalue(), "application/zip")})
+                self.assertEqual(blocked.status_code, 403)
+                allowed = self.client.post("/api/field/import", data={"reviewer": "Agronome", "token": "jeton-test"},
+                                           files={"file": ("validated.zip", buf.getvalue(), "application/zip")})
+                self.assertEqual(allowed.status_code, 200, allowed.text)
+                self.assertTrue(allowed.json()["validated_status_preserved"])
+        finally:
+            cleanup()
+
+        sw = self.client.get("/sw.js")
+        self.assertEqual(sw.status_code, 200)
+        self.assertIn("notificationclick", sw.text)
+        manifest = self.client.get("/manifest.webmanifest")
+        self.assertEqual(manifest.status_code, 200)
+        self.assertEqual(manifest.json()["short_name"], "SENEKELA")
 
 
 if __name__ == "__main__":

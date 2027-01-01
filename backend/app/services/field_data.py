@@ -6,13 +6,16 @@ agronome muni du jeton AGRONOMIST_REVIEW_TOKEN configuré côté serveur.
 """
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import math
 import os
 import sqlite3
+import zipfile
 from collections import Counter
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from app.services import data_store
 from app.services.leaf_scanner import CLASSES, extract_features
@@ -24,6 +27,8 @@ EVAL_PATH = DATA_DIR / "field_evaluation.json"
 
 MIN_PHOTOS_PER_CLASS = 20
 MIN_YIELD_RECORDS = 30
+EXPORT_SCHEMA = "senekela-field-v1"
+MAX_IMPORT_BYTES = 100 * 1024 * 1024
 
 TABLES = """
 CREATE TABLE IF NOT EXISTS field_photos (
@@ -219,6 +224,149 @@ def review_yield(record_id: int, *, reviewer: str, token: str | None, decision: 
     return get_yield(record_id)
 
 
+def _yield_fingerprint(row: dict) -> tuple:
+    return (
+        str(row.get("observed_date", "")), str(row.get("region", "")), str(row.get("crop", "")),
+        str(row.get("season", "")), int(row.get("year", 0)), round(float(row.get("area_ha", 0)), 4),
+        round(float(row.get("measured_yield_kg_ha", 0)), 4), str(row.get("measurement_method", "")).strip(),
+        str(row.get("observer", "")).strip(), str(row.get("organization", "")).strip(),
+    )
+
+
+def export_bundle() -> bytes:
+    """Exporte le jeu terrain réel (métadonnées + photos) en archive ZIP réimportable."""
+    ensure_tables()
+    with data_store.connection() as conn:
+        photos = [dict(r) for r in conn.execute("SELECT * FROM field_photos ORDER BY id")]
+        yields = [dict(r) for r in conn.execute("SELECT * FROM field_yields ORDER BY id")]
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("manifest.json", json.dumps({
+            "schema": EXPORT_SCHEMA,
+            "exported_at": _now(),
+            "counts": {"photos": len(photos), "yields": len(yields)},
+            "note": "Sauvegarde du jeu terrain réel SENEKELA IA. Les données validées ne le restent "
+                    "au réimport que si un agronome muni du jeton serveur réimporte l'archive.",
+        }, ensure_ascii=False, indent=2))
+        zf.writestr("photos.json", json.dumps(photos, ensure_ascii=False, indent=2))
+        zf.writestr("yields.json", json.dumps(yields, ensure_ascii=False, indent=2))
+        for p in photos:
+            path = DATA_DIR / p["file_path"]
+            if path.is_file():
+                arcname = "photos/" + PurePosixPath(p["file_path"]).name
+                zf.write(path, arcname=arcname)
+        if EVAL_PATH.is_file():
+            zf.write(EVAL_PATH, arcname="evaluation.json")
+    return buf.getvalue()
+
+
+def import_bundle(zip_bytes: bytes, *, reviewer: str = "", token: str | None = None) -> dict:
+    """Réimporte une archive exportée par /api/field/export, sans doublons.
+
+    Si l'archive contient des données « validated », le jeton agronome serveur est
+    obligatoire : l'import ne peut jamais contourner la revue agronome.
+    """
+    if not zip_bytes or len(zip_bytes) > MAX_IMPORT_BYTES:
+        raise ValueError("Archive ZIP requise (maximum 100 Mo)")
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(zip_bytes))
+        names = set(zf.namelist())
+        manifest = json.loads(zf.read("manifest.json"))
+        photos = json.loads(zf.read("photos.json"))
+        yields = json.loads(zf.read("yields.json"))
+    except (zipfile.BadZipFile, KeyError, ValueError) as exc:
+        raise ValueError(f"Archive terrain invalide : {exc}") from exc
+    if manifest.get("schema") != EXPORT_SCHEMA:
+        raise ValueError(f"Schéma d'archive non reconnu (attendu {EXPORT_SCHEMA})")
+    if not isinstance(photos, list) or not isinstance(yields, list) or len(photos) + len(yields) > 5000:
+        raise ValueError("Contenu de l'archive invalide ou trop volumineux")
+    if any(row.get("status") == "validated" for row in photos + yields):
+        _check_token(token)
+        if not reviewer.strip():
+            raise ValueError("Nom de l'agronome réviseur requis pour réimporter des données validées")
+
+    regions, crops = _valid_refs()
+    ensure_tables()
+    with data_store.connection() as conn:
+        existing_hashes = set()
+        for (fp,) in conn.execute("SELECT file_path FROM field_photos"):
+            path = DATA_DIR / fp
+            if path.is_file():
+                existing_hashes.add(hashlib.sha256(path.read_bytes()).hexdigest())
+        existing_yields = {_yield_fingerprint(dict(r)) for r in conn.execute("SELECT * FROM field_yields")}
+
+    staged_photos, staged_yields = [], []
+    seen_hashes, seen_yields = set(), set()
+    for p in photos:
+        if p.get("consent") != 1 or p.get("status") not in ("pending", "validated", "rejected"):
+            raise ValueError("Métadonnée photo invalide (consentement ou statut)")
+        if p.get("region") not in regions or p.get("crop") not in crops or p.get("label") not in CLASSES:
+            raise ValueError("Région, culture ou étiquette invalide dans l'archive")
+        name = PurePosixPath(str(p.get("file_path", ""))).name
+        if not name.startswith("photo_") or not name.endswith(".jpg") or "photos/" + name not in names:
+            raise ValueError(f"Fichier photo absent de l'archive : {name}")
+        image_bytes = zf.read("photos/" + name)
+        if not image_bytes or len(image_bytes) > 8 * 1024 * 1024:
+            raise ValueError(f"Image illisible ou trop volumineuse : {name}")
+        extract_features(image_bytes)
+        digest = hashlib.sha256(image_bytes).hexdigest()
+        if digest in existing_hashes or digest in seen_hashes:
+            continue
+        seen_hashes.add(digest)
+        staged_photos.append((p, image_bytes))
+    for y in yields:
+        if y.get("consent") != 1 or y.get("status") not in ("pending", "validated", "rejected"):
+            raise ValueError("Métadonnée relevé invalide (consentement ou statut)")
+        if y.get("region") not in regions or y.get("crop") not in crops:
+            raise ValueError("Région ou culture invalide dans l'archive")
+        fp = _yield_fingerprint(y)
+        if fp in existing_yields or fp in seen_yields:
+            continue
+        seen_yields.add(fp)
+        staged_yields.append(y)
+
+    written = []
+    try:
+        with data_store.connection() as conn:
+            for p, image_bytes in staged_photos:
+                cur = conn.execute(
+                    """INSERT INTO field_photos (created_at,observed_date,region,crop,label,observer,organization,consent,file_path,status,reviewer,reviewed_at,review_note)
+                       VALUES (?,?,?,?,?,?,?,1,'',?,?,?,?)""",
+                    (p.get("created_at") or _now(), p["observed_date"], p["region"], p["crop"], p["label"],
+                     p["observer"], p.get("organization") or "", p["status"], p.get("reviewer"),
+                     p.get("reviewed_at"), p.get("review_note") or ""),
+                )
+                pid = int(cur.lastrowid)
+                rel = f"field_photos/photo_{pid}.jpg"
+                target = DATA_DIR / rel
+                target.write_bytes(image_bytes)
+                written.append(target)
+                conn.execute("UPDATE field_photos SET file_path=? WHERE id=?", (rel, pid))
+            for y in staged_yields:
+                conn.execute(
+                    """INSERT INTO field_yields (created_at,observed_date,region,crop,season,year,area_ha,measured_yield_kg_ha,
+                       measurement_method,observer,organization,consent,status,reviewer,reviewed_at)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,1,?,?,?)""",
+                    (y.get("created_at") or _now(), y["observed_date"], y["region"], y["crop"], y["season"],
+                     int(y["year"]), float(y["area_ha"]), float(y["measured_yield_kg_ha"]),
+                     y["measurement_method"], y["observer"], y.get("organization") or "",
+                     y["status"], y.get("reviewer"), y.get("reviewed_at")),
+                )
+            conn.commit()
+    except Exception:
+        for path in written:
+            path.unlink(missing_ok=True)
+        raise
+    evaluate_validated(force=True)
+    return {
+        "imported_photos": len(staged_photos), "skipped_photos": len(photos) - len(staged_photos),
+        "imported_yields": len(staged_yields), "skipped_yields": len(yields) - len(staged_yields),
+        "validated_status_preserved": any(row.get("status") == "validated" for row in photos + yields),
+        "note": "Doublons ignorés ; aucune donnée n'a été générée. Le statut « validé » n'est conservé "
+                "que si le jeton agronome serveur a été fourni.",
+    }
+
+
 def status() -> dict:
     ensure_tables()
     with data_store.connection() as conn:
@@ -258,8 +406,9 @@ def status() -> dict:
             "evaluation_available": leaf_ready or yield_ready,
         },
         "storage_note": (
-            "Photos et relevés sont conservés sur le disque du service ; pour une conservation "
-            "permanente en production, brancher un volume persistant ou un stockage objet."
+            "Sans disque persistant (Render Free), exporter le jeu terrain en ZIP avant chaque "
+            "redéploiement puis le réimporter ensuite ; un disque persistant ou un stockage objet "
+            "reste recommandé pour une conservation automatique."
         ),
     }
 

@@ -1,5 +1,6 @@
 """API de collecte et validation de données terrain réelles (photos + relevés parcelliers)."""
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from app.services import field_data
@@ -36,6 +37,33 @@ async def get_status():
 @router.get("/evaluation")
 async def get_evaluation(force: bool = Query(False)):
     return field_data.evaluate_validated(force=force)
+
+
+@router.get("/export")
+async def export_field_bundle():
+    """Télécharge le jeu terrain réel (métadonnées + photos) en ZIP réimportable."""
+    from datetime import datetime, timezone
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    return Response(
+        content=field_data.export_bundle(),
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="senekela_terrain_{stamp}.zip"'},
+    )
+
+
+@router.post("/import")
+async def import_field_bundle(
+    file: UploadFile = File(...),
+    reviewer: str = Form(""),
+    token: str = Form(""),
+):
+    """Réimporte une sauvegarde ZIP ; exige le jeton agronome si des données validées sont présentes."""
+    try:
+        return field_data.import_bundle(await file.read(), reviewer=reviewer, token=token)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
 @router.get("/photos")

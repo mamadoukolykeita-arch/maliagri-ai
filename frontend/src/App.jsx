@@ -79,7 +79,7 @@ export default function App() {
 
       {!online && (
         <div className="bg-sky-50 border-b border-sky-200 text-sky-900 text-xs px-4 py-2 flex items-center justify-center gap-2">
-          <WifiOff className="w-3.5 h-3.5" />Mode hors ligne : fiches, calendriers et prix déjà chargés restent accessibles. Scan photo, assistant et SMS nécessitent une connexion.
+          <WifiOff className="w-3.5 h-3.5" />Mode hors ligne : fiches, calendriers et prix déjà chargés restent accessibles. Scan photo, assistant, alertes en direct, export/import terrain et SMS nécessitent une connexion.
         </div>
       )}
 
@@ -178,7 +178,7 @@ export default function App() {
       <footer className="app-footer py-5 px-4 text-xs pb-28">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="font-bold" style={{color:'var(--ink)'}}>SENEKELA IA · Conseil agronomique du Mali</span>
-          <span style={{color:'var(--muted)'}}>v6.3.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
+          <span style={{color:'var(--muted)'}}>v6.4.0 · sources & confiance affichées · senekela-ia.onrender.com</span>
         </div>
       </footer>
 

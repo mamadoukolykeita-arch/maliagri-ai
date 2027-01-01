@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import PageHeader from './PageHeader';
-import { CalendarDays, Bell, MessageSquare, CloudRain, Thermometer, MapPin, CheckCircle2, AlertTriangle, WifiOff } from 'lucide-react';
+import { CalendarDays, Bell, MessageSquare, CloudRain, Thermometer, MapPin, CheckCircle2, AlertTriangle, WifiOff, Smartphone } from 'lucide-react';
 import { ConfidencePill, AgentReferral, SourceBlock } from './SourceBadge';
 import MaliMap from './MaliMap';
 import { loadReference, saveReference } from '../lib/referenceCache';
+import { pwaSupported, pwaEnabled, pwaPermission, enablePwaAlerts, disablePwaAlerts, checkAndNotify } from '../lib/pwaAlerts';
 
 const SEVERITY = {
   'Critique': 'bg-red-50 border-red-300 text-red-900',
@@ -31,6 +32,7 @@ export default function CalendarAlerts() {
   const [preview, setPreview] = useState('');
   const [error, setError] = useState('');
   const [offline, setOffline] = useState(!navigator.onLine);
+  const [pwa, setPwa] = useState(() => ({ enabled: pwaEnabled(), permission: pwaPermission(), message: '' }));
 
   useEffect(() => {
     const on = () => setOffline(false), off = () => setOffline(true);
@@ -59,6 +61,37 @@ export default function CalendarAlerts() {
     })();
     return () => { alive = false; };
   }, [region]);
+
+  useEffect(() => {
+    if (!pwa.enabled) return;
+    let alive = true;
+    const poll = async () => {
+      try {
+        const [a, o] = await Promise.all([
+          fetch(`/api/alerts?region=${encodeURIComponent(region)}`).then(r => r.ok ? r.json() : null),
+          fetch('/api/official-alerts').then(r => r.ok ? r.json() : null),
+        ]);
+        if (!alive) return;
+        if (a) setAlerts(a);
+        if (o) setOfficial(o);
+        await checkAndNotify({ region, alerts: a, official: o });
+      } catch {}
+    };
+    poll();
+    const timer = setInterval(poll, 600000);
+    document.addEventListener('visibilitychange', poll);
+    return () => { alive = false; clearInterval(timer); document.removeEventListener('visibilitychange', poll); };
+  }, [pwa.enabled, region]);
+
+  const togglePwa = async () => {
+    if (pwa.enabled) {
+      disablePwaAlerts();
+      setPwa({ enabled: false, permission: pwaPermission(), message: 'Notifications PWA désactivées sur cet appareil.' });
+      return;
+    }
+    const res = await enablePwaAlerts();
+    setPwa({ enabled: res.enabled, permission: pwaPermission(), message: res.message });
+  };
 
   const reg = (ref.regions || []).find(r => r.name === region);
   const calendar = (ref.calendars || {})[region] || {};
@@ -195,6 +228,22 @@ export default function CalendarAlerts() {
         </div>
 
         <div className="lg:col-span-6 space-y-4">
+          <div className="card p-5">
+            <h3 className="font-semibold text-[#102a20] mb-2 flex items-center gap-2"><Smartphone className="w-4 h-4 text-emerald-700" />Notifications PWA · alternative gratuite aux SMS</h3>
+            <p className="text-xs text-[#65776c] mb-3">Alertes de votre zone et vigilances officielles Mali-Météo affichées <strong>sur cet appareil lorsque l'application est ouverte</strong> (vérification toutes les 10 min). Aucun SMS, aucun coût, aucune donnée envoyée à un fournisseur.</p>
+            <div className={`rounded-lg p-3 text-xs mb-3 border flex items-start gap-2 ${pwa.enabled ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-sky-50 border-sky-300 text-sky-900'}`}>
+              {pwa.enabled ? <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" /> : <Bell className="w-4 h-4 mt-0.5 shrink-0" />}
+              <div>
+                <div className="font-semibold">Notifications {pwa.enabled ? 'activées' : 'désactivées'}</div>
+                <div className="mt-0.5">{pwa.message || (pwaSupported() ? `Permission : ${pwa.permission}. Ne remplace pas les bulletins officiels Mali-Météo consultés ci-contre.` : 'Ce navigateur ne prend pas en charge les notifications PWA.')}</div>
+              </div>
+            </div>
+            <button type="button" onClick={togglePwa} disabled={!pwaSupported()} className="btn-secondary text-xs">
+              {pwa.enabled ? 'Désactiver les notifications PWA' : 'Activer les notifications PWA'}
+            </button>
+            <p className="text-[11px] text-[#7b8e81] mt-2">Limite honnête : pas de réveil du téléphone ni d'envoi en arrière-plan fermé ; pour une alerte critique, vérifiez aussi le bulletin officiel Mali-Météo.</p>
+          </div>
+
           <div className="card p-5">
             <h3 className="font-semibold text-[#102a20] mb-2 flex items-center gap-2"><MessageSquare className="w-4 h-4 text-emerald-700" />Alertes par SMS</h3>
             <p className="text-xs text-[#65776c] mb-3">Recevez les alertes de votre zone sur votre téléphone. Consentement explicite obligatoire, désinscription à tout moment.</p>

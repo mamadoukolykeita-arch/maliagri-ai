@@ -1,7 +1,7 @@
 // Service worker PWA SENEKELA IA : installation + mode hors ligne sans casser l'API ni les mises à jour.
-const CACHE = 'senekela-v6.1.0';
+const CACHE = 'senekela-v6.4.0';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
-const OFFLINE_API = ['/api/reference', '/api/markets', '/api/alerts', '/api/weather/', '/api/assistant/documents'];
+const OFFLINE_API = ['/api/reference', '/api/markets', '/api/alerts', '/api/official-alerts', '/api/weather/', '/api/assistant/documents'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -14,6 +14,18 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.url) || '/#explore/calendar';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      const existing = clients.find((c) => c.url.includes(self.location.origin));
+      if (existing) return existing.focus();
+      return self.clients.openWindow(target);
+    })
   );
 });
 
